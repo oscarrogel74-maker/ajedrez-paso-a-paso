@@ -1,0 +1,184 @@
+{
+  "id": "3-12-rehusado-plan",
+  "concepto": "rehusado-plan",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 12,
+  "titulo": "Rehusado: planes y una trampa",
+  "corto": "Rehusado 2",
+  "pieza": "bN",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Lee la estructura",
+      "texto": "Hubo cambios en d5 y recapturaste con el peón de e. Cada bando tiene una columna para sus torres.",
+      "ejercicio": {
+        "id": "n3l12-p1",
+        "tema": "rehusado-plan",
+        "posicion": "reh-estructura",
+        "enunciado": "¿Qué columna está semiabierta para las negras?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna c",
+            "La columna d",
+            "La columna e"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "b",
+            "valores": [
+              "c",
+              "d",
+              "e"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca la columna sin peones negros.",
+          "Tu peón de e6 capturó en d5."
+        ],
+        "exito": "La columna e es tuya. Las blancas usarán la columna c."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tu plan",
+      "texto": "Saca el alfil por b7 y ataca d4 con el peón de c. Ese avance te da espacio y despierta a tus piezas. Hazlo cuando tengas las piezas afuera.",
+      "posicion": "reh-plan",
+      "flechas": [
+        "c7c5",
+        "b7d5"
+      ],
+      "marcas": [
+        "d4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l12-e1",
+        "tema": "rehusado-plan",
+        "posicion": "reh-plan",
+        "enunciado": "Tus piezas ya salieron. Haz la ruptura contra el centro blanco.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "ruptura"
+          },
+          "soluciones": [
+            "c5"
+          ]
+        },
+        "pistas": [
+          "Tu objetivo es el peón de d4.",
+          "Avanza el peón de c7 dos casillas."
+        ],
+        "exito": "Atacas d4 y ganas espacio. Es el avance más importante de esta apertura."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El plan de las blancas",
+      "texto": "Las blancas presionan por la columna c con una torre y atacan d5. Si te quedas quieto, el peón de c7 será un blanco. Por eso conviene avanzarlo.",
+      "posicion": "reh-estructura",
+      "flechas": [
+        "a1c1"
+      ],
+      "marcas": [
+        "c7"
+      ]
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x3",
+      "titulo": "Una trampa: el peón que no se gana",
+      "texto": "Tu caballo de f6 parece clavado contra la dama. Las blancas pueden pensar que d5 está indefenso y capturarlo con el caballo.",
+      "posicion": "reh-trampa-0",
+      "flechas": [
+        "g5f6",
+        "c3d5"
+      ],
+      "marcas": [
+        "d8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l12-e2",
+        "tema": "rehusado-plan",
+        "posicion": "reh-trampa-1",
+        "enunciado": "Las blancas capturaron en d5. Rompe la clavada.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Nxd5"
+          ]
+        },
+        "pistas": [
+          "Puedes capturar aunque pierdas la dama por un momento.",
+          "Captura en d5 con el caballo de f6."
+        ],
+        "exito": "Entregas la dama, pero tienes preparado un jaque que la recupera."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l12-e3",
+        "tema": "rehusado-plan",
+        "posicion": "reh-trampa-2",
+        "enunciado": "Capturaron tu dama. Recupérala y quédate con una pieza de más.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Bb4+"
+          ]
+        },
+        "pistas": [
+          "Un jaque obliga a la dama blanca a taparlo.",
+          "Da jaque con el alfil en b4."
+        ],
+        "exito": "La única defensa es poner la dama en d2. La capturas y después capturas el alfil de d8."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l12-e4",
+        "tema": "rehusado-plan",
+        "posicion": "li-2cygm",
+        "enunciado": "Otra clavada falsa en una partida real. Capturaron tu dama: da jaque mate.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c5f2"
+          ],
+          "mate": 1
+        },
+        "pistas": [
+          "El punto débil de las blancas es f2.",
+          "Captura en f2 con el alfil."
+        ],
+        "exito": "El caballo de e4 protege al alfil y el rey blanco no tiene salida."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Ataca d4 con el peón de c y desconfía de los peones regalados."
+    }
+  ],
+  "bando": "b"
+}

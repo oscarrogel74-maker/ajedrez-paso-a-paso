@@ -10,12 +10,13 @@ import { Glosario } from './screens/Glosario.tsx';
 import { Inicio } from './screens/Inicio.tsx';
 import { Leccion } from './screens/Leccion.tsx';
 import { Nivel } from './screens/Nivel.tsx';
+import { Partida, Partidas } from './screens/Partidas.tsx';
 import { Perfiles } from './screens/Perfiles.tsx';
 import { Repaso } from './screens/Repaso.tsx';
 import { Tactica } from './screens/Tactica.tsx';
 
 /** Aquí no se interrumpe: el aviso de versión nueva espera a la siguiente pantalla. */
-const EN_EJERCICIO = new Set(['leccion', 'examen', 'repaso', 'tactica']);
+const EN_EJERCICIO = new Set(['leccion', 'examen', 'repaso', 'tactica', 'partida']);
 
 export function App() {
   const { cargando, perfil } = useEstado();
@@ -36,6 +37,8 @@ export function App() {
     : pantalla === 'nivel' ? <Nivel nivel={Number(parametro)} />
     : pantalla === 'repaso' ? <Repaso />
     : pantalla === 'tactica' ? <Tactica />
+    : pantalla === 'partidas' ? <Partidas />
+    : pantalla === 'partida' ? <Partida id={parametro} />
     : pantalla === 'coordenadas' ? <Coordenadas />
     : pantalla === 'glosario' ? <Glosario />
     : pantalla === 'ajustes' ? <Ajustes key={perfil.id} />

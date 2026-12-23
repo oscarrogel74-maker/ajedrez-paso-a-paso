@@ -1,0 +1,237 @@
+{
+  "id": "5-05-philidor",
+  "concepto": "philidor",
+  "audience": "adult",
+  "nivel": 5,
+  "orden": 5,
+  "titulo": "Defender con torre: Philidor",
+  "corto": "Philidor",
+  "pieza": "bR",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una muralla en la fila 6",
+      "texto": "Las negras tienen un peón menos, pero hacen tablas. La {t:philidor|posición de Philidor} consiste en cortarle el paso al rey rival con la torre.",
+      "ejercicio": {
+        "id": "n5l05-p1",
+        "tema": "philidor",
+        "posicion": "phi-1",
+        "enunciado": "Juega con las negras. Lleva la torre a la fila 6 y mantenla ahí.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a1a6",
+            "h7b7",
+            "a6g6"
+          ],
+          "conserva": "tablas",
+          "notas": [
+            "El rey blanco no puede pasar de la fila 5."
+          ],
+          "tambien": [
+            [
+              "Kd8",
+              "Kf8",
+              "Ra2",
+              "Ra3",
+              "Ra4",
+              "Ra5+",
+              "Rb1",
+              "Rc1",
+              "Re1",
+              "Rf1",
+              "Rg1"
+            ],
+            [
+              "Kd8",
+              "Kf8",
+              "Ra1",
+              "Ra2",
+              "Ra3",
+              "Ra4",
+              "Ra5+",
+              "Ra8",
+              "Rh6"
+            ]
+          ]
+        },
+        "pistas": [
+          "El rey blanco quiere entrar en la fila 6. No lo dejes.",
+          "Lleva la torre a a6."
+        ],
+        "exito": "Mientras la torre siga en esa fila, las blancas no progresan. Solo tienes que esperar."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Dos pasos",
+      "texto": "Paso uno: torre en la fila 6 mientras el peón no llegue ahí. Paso dos: cuando el peón avance a la fila 6, tu torre va a la fila 1 y da jaques desde atrás.",
+      "posicion": "phi-2",
+      "flechas": [
+        "g6a6",
+        "e5e6"
+      ],
+      "marcas": [
+        "e6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n5l05-e1",
+        "tema": "philidor",
+        "posicion": "phi-3",
+        "enunciado": "El peón avanzó a e6 y el rey blanco ya no tiene dónde esconderse. Lleva la torre a la fila 1 y da jaques desde atrás.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g6g1",
+            "d5d6",
+            "g1d1",
+            "d6e5",
+            "d1e1"
+          ],
+          "conserva": "tablas",
+          "notas": [
+            "La torre se prepara para dar jaques.",
+            "El primer jaque, desde lejos."
+          ],
+          "tambien": [
+            [
+              "Rg2",
+              "Rg3",
+              "Rg4"
+            ],
+            [],
+            [
+              "Kd8",
+              "Kf8",
+              "Ra1",
+              "Rc1",
+              "Rd2",
+              "Rd3",
+              "Rf1",
+              "Rg1",
+              "Rh1"
+            ]
+          ]
+        },
+        "pistas": [
+          "La torre debe ir a la fila 1.",
+          "Lleva la torre a g1."
+        ],
+        "exito": "El peón en e6 ya no protege al rey de los jaques. Son tablas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El error típico",
+      "texto": "Si la torre deja la fila 6 antes de tiempo, el rey blanco entra en la fila 6 y su peón le tapa los jaques desde atrás. Espera a que el peón avance.",
+      "posicion": "phi-1",
+      "flechas": [
+        "d5d6",
+        "d5e6"
+      ],
+      "marcas": [
+        "d6",
+        "e6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n5l05-e2",
+        "tema": "philidor",
+        "posicion": "phi-4",
+        "enunciado": "Las blancas amenazan mate en la fila 8. Solo una jugada salva la partida.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Rd1+"
+          ]
+        },
+        "pistas": [
+          "Necesitas un jaque.",
+          "Da jaque desde d1."
+        ],
+        "exito": "El jaque desde atrás obliga al rey a alejarse. Cualquier otra jugada pierde."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n5l05-e3",
+        "tema": "philidor",
+        "posicion": "phi-1",
+        "enunciado": "Ahora completo y sin ayuda. Haz tablas con las negras.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a1a6",
+            "h7b7",
+            "a6g6",
+            "e5e6",
+            "g6g1",
+            "d5d6",
+            "g1d1"
+          ],
+          "conserva": "tablas",
+          "notas": [
+            "Muralla en la fila 6.",
+            "Esperas sin dejar la fila.",
+            "El peón avanzó: la torre va a la fila 1."
+          ],
+          "tambien": [
+            [
+              "Kd8",
+              "Kf8",
+              "Ra2",
+              "Ra3",
+              "Ra4",
+              "Ra5+",
+              "Rb1",
+              "Rc1",
+              "Re1",
+              "Rf1",
+              "Rg1"
+            ],
+            [
+              "Kd8",
+              "Kf8",
+              "Ra1",
+              "Ra2",
+              "Ra3",
+              "Ra4",
+              "Ra5+",
+              "Ra8",
+              "Rh6"
+            ],
+            [
+              "Rg2",
+              "Rg3",
+              "Rg4"
+            ],
+            []
+          ]
+        },
+        "pistas": [
+          "Empieza cerrando la fila 6.",
+          "Lleva la torre a a6."
+        ],
+        "exito": "Dos pasos: muralla y jaques desde atrás. Con eso salvas medio punto."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Torre en la fila 6; cuando el peón avance, jaques desde atrás."
+    }
+  ]
+}

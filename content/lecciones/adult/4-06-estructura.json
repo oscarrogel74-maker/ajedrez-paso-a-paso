@@ -1,0 +1,146 @@
+{
+  "id": "4-06-estructura",
+  "concepto": "estructura",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 6,
+  "titulo": "Peones doblados y aislados",
+  "corto": "Estructura",
+  "pieza": "wP",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dos en la misma columna",
+      "texto": "Dos peones del mismo color en una columna son {t:peones-doblados|peones doblados}. No pueden defenderse entre ellos.",
+      "ejercicio": {
+        "id": "n4l06-p1",
+        "tema": "estructura",
+        "posicion": "lp-02qun",
+        "enunciado": "Partida real. Toca los peones blancos doblados.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "c2",
+            "c3"
+          ],
+          "regla": {
+            "tipo": "doblados",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Busca una columna con dos peones blancos.",
+          "Mira la columna c."
+        ],
+        "exito": "Los peones de c2 y c3 están doblados: ninguno puede proteger al otro."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Un peón sin vecinos",
+      "texto": "Un {t:peon-aislado|peón aislado} no tiene peones propios en las columnas de al lado. Si lo atacan, solo las piezas lo pueden defender, y esas piezas dejan de atacar.",
+      "posicion": "lp-03dtp",
+      "marcas": [
+        "a3"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l06-e1",
+        "tema": "estructura",
+        "posicion": "lp-02efq",
+        "enunciado": "Partida real. Toca el peón negro aislado.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "g6"
+          ],
+          "regla": {
+            "tipo": "aislados",
+            "bando": "b"
+          }
+        },
+        "pistas": [
+          "Revisa cada peón negro: ¿tiene un compañero en la columna de al lado?",
+          "Los peones de a, b y c se acompañan."
+        ],
+        "exito": "El peón de g6 no tiene vecinos en las columnas f y h."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l06-e2",
+        "tema": "estructura",
+        "posicion": "lp-01xc6",
+        "enunciado": "Partida real. Toca los peones blancos doblados.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "c2",
+            "c5"
+          ],
+          "regla": {
+            "tipo": "doblados",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Busca una columna con dos peones blancos.",
+          "Mira la columna c."
+        ],
+        "exito": "Están en c2 y c5. Además, son un blanco fácil para las torres."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "No siempre es malo",
+      "texto": "Al doblar un peón se abre una columna para tus torres. Un peón doblado o aislado es débil solo si el rival puede atacarlo. Si hay ataque al rey, importa poco.",
+      "posicion": "g-smyslov-44",
+      "flechas": [
+        "f3f6"
+      ],
+      "marcas": [
+        "f7",
+        "f6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l06-e3",
+        "tema": "estructura",
+        "posicion": "lp-03vki",
+        "enunciado": "Partida real. Toca el peón blanco aislado.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "a4"
+          ],
+          "regla": {
+            "tipo": "aislados",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Revisa los peones de a, d, e, f, g y h.",
+          "Solo uno no tiene compañero en la columna de al lado."
+        ],
+        "exito": "El peón de a4 está solo: no hay peón blanco en la columna b."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Un peón es débil si ningún otro peón puede defenderlo y el rival puede atacarlo."
+    }
+  ]
+}

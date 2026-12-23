@@ -1,0 +1,153 @@
+{
+  "id": "5-04-rey-y-peon",
+  "concepto": "rey-y-peon",
+  "audience": "adult",
+  "nivel": 5,
+  "orden": 4,
+  "titulo": "Rey y peón contra rey",
+  "corto": "Rey y peón",
+  "pieza": "bK",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "El rey va delante",
+      "texto": "Este es el final más importante. Con tu rey delante del peón, casi siempre se gana.",
+      "ejercicio": {
+        "id": "n5l04-p1",
+        "tema": "rey-y-peon",
+        "posicion": "rey-1",
+        "enunciado": "Corona el peón en 6 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 6,
+          "meta": "coronar"
+        },
+        "pistas": [
+          "Tu rey debe apartarse hacia un lado y seguir adelante.",
+          "Lleva el rey a d6 o a f6."
+        ],
+        "exito": "El rey controló la casilla de coronación antes que el peón."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Si te toca defender",
+      "texto": "Quédate delante del peón. Cuando tengas que retroceder, retrocede en línea recta, por la columna del peón. Así, cuando el rey rival avance, tomas la oposición.",
+      "posicion": "rey-2",
+      "flechas": [
+        "e7e8"
+      ],
+      "marcas": [
+        "e8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n5l04-e1",
+        "tema": "rey-y-peon",
+        "posicion": "rey-2",
+        "enunciado": "Juega con las negras. Solo una jugada salva la partida. Resiste 4 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 4,
+          "meta": "tablas"
+        },
+        "pistas": [
+          "Tu rey debe quedar en la columna del peón.",
+          "Retrocede a e8."
+        ],
+        "exito": "Retroceder recto te dejó tomar la oposición en el momento justo."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n5l04-e2",
+        "tema": "rey-y-peon",
+        "posicion": "rey-3",
+        "enunciado": "Juegas con blancas. El rey negro se equivocó de casilla. Corona en 3 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 3,
+          "meta": "coronar"
+        },
+        "pistas": [
+          "Avanza el peón sin dar jaque.",
+          "Lleva el peón a e7."
+        ],
+        "exito": "Si el peón llega a la séptima fila sin dar jaque, normalmente se gana."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n5l04-e3",
+        "tema": "rey-y-peon",
+        "posicion": "rey-5",
+        "enunciado": "Juegan las blancas. El rey negro está en d8. ¿Qué pasa con el mejor juego?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "Si el peón avanza a e7, da jaque.",
+          "El rey negro va a e8 y tu única defensa del peón lo ahoga."
+        ],
+        "exito": "Con jaque en la séptima, son tablas: el rey negro se queda delante o termina ahogado."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n5l04-e4",
+        "tema": "rey-y-peon",
+        "posicion": "rey-4",
+        "enunciado": "El peón de la columna a es distinto. Juegan las blancas. ¿Qué pasa?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "El rey negro quiere llegar a la esquina.",
+          "Desde la esquina, el rey negro nunca puede ser expulsado."
+        ],
+        "exito": "Con un peón de la orilla, el rey defensor llega a la esquina y son tablas."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Para ganar, el rey delante. Para defender, retrocede en línea recta."
+    }
+  ]
+}

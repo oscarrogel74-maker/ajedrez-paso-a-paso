@@ -21,6 +21,8 @@ function soloNivel(n: number, lecciones?: string[]): Contenido {
   c.glosario = c.glosario.filter((t) => c.lecciones.some((l) => l.id === t.leccion));
   c.respuestas = n === 0 ? {} : Object.fromEntries(Object.entries(c.respuestas).filter(([id]) => usadas.has(id)));
   c.tactica = [];
+  c.partidas = [];
+  c.aperturas = [];
   return c;
 }
 

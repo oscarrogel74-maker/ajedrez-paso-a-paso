@@ -1,0 +1,374 @@
+{
+  "id": "3-05-londres",
+  "concepto": "londres",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 5,
+  "titulo": "El sistema Londres",
+  "corto": "Londres",
+  "pieza": "wB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un esquema que casi siempre sirve",
+      "texto": "En el Londres pones tus piezas en los mismos lugares contra casi todo. Es cómodo cuando tienes poco tiempo para estudiar.",
+      "ejercicio": {
+        "id": "n3l05-p1",
+        "tema": "londres",
+        "posicion": "inicial",
+        "enunciado": "Juega las tres primeras jugadas: peón de dama, caballo de rey y alfil a f4.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d2d4",
+            "d7d5",
+            "g1f3",
+            "g8f6",
+            "c1f4"
+          ],
+          "apertura": "londres-3",
+          "notas": [
+            "El peón ocupa el centro.",
+            "El caballo controla e5."
+          ],
+          "tambien": [
+            [
+              "Nc3",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "d3",
+              "e3",
+              "e4",
+              "f4",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Bg5",
+              "Nc3",
+              "Nd2",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "e3",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Be3",
+              "Bg5",
+              "Nbd2",
+              "Nc3",
+              "Ne5",
+              "a3",
+              "a4",
+              "b3",
+              "c3",
+              "c4",
+              "e3",
+              "g3",
+              "h3",
+              "h4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con el peón de dama.",
+          "Avanza el peón de d2 dos casillas."
+        ],
+        "exito": "El alfil sale antes de que un peón le cierre el paso."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué buscas",
+      "texto": "La idea central: sacar este alfil antes de mover el peón de e. Después armas una pirámide de peones en c3, d4 y e3, sólida y fácil de recordar.",
+      "posicion": "lon-3",
+      "flechas": [
+        "e2e3",
+        "c2c3"
+      ],
+      "marcas": [
+        "d4",
+        "f4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l05-e1",
+        "tema": "londres",
+        "posicion": "lon-3b",
+        "enunciado": "Arma la pirámide: peón a e3, caballo de b1 a d2 y peón a c3.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e2e3",
+            "b8c6",
+            "b1d2",
+            "e7e6",
+            "c2c3"
+          ],
+          "apertura": "londres-6",
+          "notas": [
+            "El peón protege d4 y abre paso al otro alfil.",
+            "El caballo sale sin tapar al peón de c."
+          ],
+          "tambien": [
+            [
+              "Be5",
+              "Nc3",
+              "Ne5",
+              "c3",
+              "c4",
+              "dxc5",
+              "g3"
+            ],
+            [
+              "Bb5",
+              "Bd3",
+              "Be2",
+              "Be5",
+              "Bg3",
+              "Nc3",
+              "Ne5",
+              "Qe2",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "dxc5",
+              "h3",
+              "h4"
+            ],
+            [
+              "Bb5",
+              "Bd3",
+              "Be2",
+              "Bg5",
+              "Ne5",
+              "Qc1",
+              "Rb1",
+              "Rc1",
+              "a4",
+              "dxc5",
+              "h3",
+              "h4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Protege d4 con un peón.",
+          "Avanza el peón de e2 una casilla."
+        ],
+        "exito": "La pirámide está completa: c3 y e3 sostienen d4."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Por qué el caballo va a d2",
+      "texto": "En c3, el caballo taparía al peón de c. En d2 lo deja libre para apoyar d4 y además ayuda a un futuro avance a e4.",
+      "posicion": "lon-6",
+      "flechas": [
+        "d2e4"
+      ],
+      "marcas": [
+        "c3",
+        "d4",
+        "e3"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l05-e2",
+        "tema": "londres",
+        "posicion": "inicial",
+        "enunciado": "Ahora sin ayuda: juega las seis jugadas del Londres.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d2d4",
+            "d7d5",
+            "g1f3",
+            "g8f6",
+            "c1f4",
+            "c7c5",
+            "e2e3",
+            "b8c6",
+            "b1d2",
+            "e7e6",
+            "c2c3"
+          ],
+          "apertura": "londres-6",
+          "notas": [
+            "Peón de dama.",
+            "Caballo que controla e5.",
+            "El alfil, antes que el peón de e.",
+            "Base de la pirámide.",
+            "Caballo a d2, sin tapar al peón de c."
+          ],
+          "tambien": [
+            [
+              "Nc3",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "d3",
+              "e3",
+              "e4",
+              "f4",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Bg5",
+              "Nc3",
+              "Nd2",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "e3",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Be3",
+              "Bg5",
+              "Nbd2",
+              "Nc3",
+              "Ne5",
+              "a3",
+              "a4",
+              "b3",
+              "c3",
+              "c4",
+              "e3",
+              "g3",
+              "h3",
+              "h4"
+            ],
+            [
+              "Be5",
+              "Nc3",
+              "Ne5",
+              "c3",
+              "c4",
+              "dxc5",
+              "g3"
+            ],
+            [
+              "Bb5",
+              "Bd3",
+              "Be2",
+              "Be5",
+              "Bg3",
+              "Nc3",
+              "Ne5",
+              "Qe2",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "dxc5",
+              "h3",
+              "h4"
+            ],
+            [
+              "Bb5",
+              "Bd3",
+              "Be2",
+              "Bg5",
+              "Ne5",
+              "Qc1",
+              "Rb1",
+              "Rc1",
+              "a4",
+              "dxc5",
+              "h3",
+              "h4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con el peón de dama.",
+          "Avanza el peón de d2 dos casillas."
+        ],
+        "exito": "Ya tienes tu esquema. Faltan el alfil a d3 y el enroque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l05-e3",
+        "tema": "londres",
+        "posicion": "li-1vuaz",
+        "enunciado": "Partida real. El peón de f6 ataca a tu caballo de e5. Encuentra algo mejor que retirarlo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d1h5",
+            "g7g6",
+            "e5g6",
+            "h7g6",
+            "h5h8"
+          ]
+        },
+        "pistas": [
+          "El avance del peón abrió una diagonal hacia el rey.",
+          "Da jaque con la dama en h5."
+        ],
+        "exito": "Primero el jaque, después el caballo en g6. Cuando lo capturan, la torre de h8 cae."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l05-e4",
+        "tema": "londres",
+        "posicion": "li-48cta",
+        "enunciado": "Otra partida real. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d1h5",
+            "e8f8",
+            "h5f7"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "La misma diagonal hacia el rey.",
+          "Da jaque con la dama en h5."
+        ],
+        "exito": "El caballo de e5 protege f7, y la dama da mate ahí."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Londres: alfil afuera primero y luego la pirámide de peones."
+    }
+  ]
+}

@@ -22,6 +22,8 @@ export const Fuente = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('lichess'), id: z.string(), rating: z.number().int() }),
   /** lichess-org/chess-openings (CC0): el validador reproduce `pgn` y exige llegar al mismo FEN. */
   z.strictObject({ tipo: z.literal('apertura'), eco: z.string(), nombre: z.string(), pgn: z.string() }),
+  /** Posición de una partida real: `jugada` es la última que se había hecho. */
+  z.strictObject({ tipo: z.literal('partida'), blancas: z.string(), negras: z.string(), anio: z.number().int(), jugada: z.string(), origen: z.string() }),
   /** Posición inicial reglamentaria. */
   z.strictObject({ tipo: z.literal('reglas') }),
 ]);
@@ -39,6 +41,28 @@ export const Posicion = z.strictObject({
 const Soluciones = z.array(San).min(1);
 const PiezaColor = z.string().regex(/^[wb][KQRBNP]$/);
 const Bando = z.enum(['w', 'b']);
+
+/** Metas de estrategia. En todas, la jugada no puede perder material en la respuesta. */
+export const MetaPlan = z.discriminatedUnion('tipo', [
+  /** Un caballo o un alfil llega a un puesto avanzado. */
+  z.strictObject({ tipo: z.literal('puesto') }),
+  /** Una torre o la dama llega a una columna sin peones, desde otra columna. */
+  z.strictObject({ tipo: z.literal('columna-abierta') }),
+  /** Una torre llega a la fila donde el rival tenía sus peones. */
+  z.strictObject({ tipo: z.literal('septima') }),
+  /** Una pieza se pone justo delante de un peón pasado rival. */
+  z.strictObject({ tipo: z.literal('bloqueo') }),
+  /** Queda un peón pasado propio que antes no lo era. */
+  z.strictObject({ tipo: z.literal('crear-pasado') }),
+  /** Avanza un peón pasado. */
+  z.strictObject({ tipo: z.literal('avanzar-pasado') }),
+  /** La pieza de `desde` pasa a atacar al menos `minimo` casillas. */
+  z.strictObject({ tipo: z.literal('activar'), desde: Casilla, minimo: z.number().int() }),
+  /** Cambio parejo: captura una pieza de este tipo y la recapturan. */
+  z.strictObject({ tipo: z.literal('cambio'), pieza: z.enum(['n', 'b', 'r', 'q']) }),
+  /** Un peón avanza y ataca a un peón rival. */
+  z.strictObject({ tipo: z.literal('ruptura'), contra: Casilla.optional() }),
+]);
 
 export const Objetivo = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('jugada'), soluciones: Soluciones }),
@@ -63,10 +87,27 @@ export const Objetivo = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('a-salvo'), pieza: Casilla, metodo: z.enum(['mover', 'defender', 'capturar']).optional(), soluciones: Soluciones }),
   /** El rival amenaza mate en una: impedirlo sin mover el rey y sin perder material en la jugada siguiente. */
   z.strictObject({ tipo: z.literal('evitar-mate'), soluciones: Soluciones }),
+  /** Estrategia: una jugada segura que además cumple una meta que se comprueba en el tablero. */
+  z.strictObject({ tipo: z.literal('plan'), meta: MetaPlan, soluciones: Soluciones }),
+  /** Adivina la jugada de una partida modelo. `tambien`: otras igual de buenas, que no cuentan como error. */
+  z.strictObject({ tipo: z.literal('partida'), soluciones: Soluciones, tambien: z.array(San) }),
   /** Varias jugadas seguidas: las pares son del alumno y las impares, del rival (se juegan solas). */
-  z.strictObject({ tipo: z.literal('linea'), jugadas: z.array(Uci).min(1).max(7), mate: z.union([z.literal(1), z.literal(2)]).optional() }),
-  /** Dar mate con dama o torre contra rey solo; el rival se defiende con la tabla exacta. */
-  z.strictObject({ tipo: z.literal('tecnica'), tope: z.number().int().min(1).max(40) }),
+  z.strictObject({
+    tipo: z.literal('linea'), jugadas: z.array(Uci).min(1).max(17), mate: z.union([z.literal(1), z.literal(2)]).optional(),
+    /** Línea principal del catálogo de aperturas (content/aperturas.json). */
+    apertura: Id.optional(),
+    /** Final de torres: qué conserva la línea para quien aprende. */
+    conserva: z.enum(['victoria', 'tablas']).optional(),
+    /** Qué logra cada jugada propia, menos la última (esa la explica el texto de acierto). */
+    notas: z.array(z.string()).optional(),
+    /** Por cada jugada propia, otras que también sirven según Stockfish: avisan, no cuentan como error. */
+    tambien: z.array(z.array(San)).optional(),
+  }),
+  /**
+   * Final contra la defensa exacta. mate: dama o torre contra rey. coronar: llevar el peón a coronar.
+   * tablas: con el rey solo, que el peón no corone.
+   */
+  z.strictObject({ tipo: z.literal('tecnica'), tope: z.number().int().min(1).max(40), meta: z.enum(['mate', 'coronar', 'tablas']).optional() }),
   z.strictObject({
     tipo: z.literal('recorrido'),
     /** Casilla de la pieza que se practica: solo ella puede moverse. */
@@ -90,6 +131,13 @@ export const Objetivo = z.discriminatedUnion('tipo', [
       z.strictObject({ tipo: z.literal('atacadas-por'), desde: Casilla }),
       z.strictObject({ tipo: z.literal('clavadas'), bando: Bando }),
       z.strictObject({ tipo: z.literal('sin-desarrollar'), bando: Bando }),
+      z.strictObject({ tipo: z.literal('pasados'), bando: Bando }),
+      z.strictObject({ tipo: z.literal('aislados'), bando: Bando }),
+      z.strictObject({ tipo: z.literal('doblados'), bando: Bando }),
+      /** Puestos avanzados de un bando. */
+      z.strictObject({ tipo: z.literal('puestos'), bando: Bando }),
+      /** Casillas clave de un peón blanco, según la tabla exacta de rey y peón. */
+      z.strictObject({ tipo: z.literal('clave'), peon: Casilla }),
     ]),
   }),
   z.strictObject({
@@ -110,6 +158,17 @@ export const Objetivo = z.discriminatedUnion('tipo', [
       /** Resultado de una captura contando las recapturas. */
       z.strictObject({ tipo: z.literal('cambio'), jugada: Uci, valores: z.array(z.enum(['gana', 'pierde', 'igual'])) }),
       z.strictObject({ tipo: z.literal('amenaza-mate'), valores: z.array(z.boolean()) }),
+      /** La única columna de la lista que está abierta, o semiabierta para un bando. */
+      z.strictObject({ tipo: z.literal('columna'), clase: z.enum(['abierta', 'semiabierta']), bando: Bando, valores: z.array(z.string().regex(/^[a-h]$/)) }),
+      /** La única casilla de la lista que ningún peón de `bando` puede llegar a defender. */
+      z.strictObject({ tipo: z.literal('debil'), bando: Bando, valores: z.array(Casilla) }),
+      /** Qué alfil tiene menos peones propios en su color. */
+      z.strictObject({ tipo: z.literal('mejor-alfil'), valores: z.array(z.enum(['w', 'b', 'igual'])) }),
+      /** La pieza de la lista que ataca más casillas. */
+      z.strictObject({ tipo: z.literal('mas-activa'), valores: z.array(Casilla) }),
+      /** Rey y peón contra rey, con la tabla exacta. */
+      z.strictObject({ tipo: z.literal('final-peon'), valores: z.array(z.enum(['gana', 'tablas'])) }),
+      z.strictObject({ tipo: z.literal('oposicion'), valores: z.array(z.enum(['w', 'b', 'nadie'])) }),
     ]),
   }),
 ]);
@@ -159,6 +218,8 @@ export const Leccion = z.strictObject({
   /** Pieza que ocupa la casilla del mapa al terminar la lección. */
   pieza: PiezaColor,
   minutos: z.number().int().min(5).max(8),
+  /** Lado desde el que se mira el tablero en las explicaciones. Por defecto, las blancas. */
+  bando: Bando.optional(),
   pasos: z.array(Paso).min(5),
 });
 
@@ -186,6 +247,37 @@ export const Termino = z.strictObject({
   leccion: Id,
 });
 
+/** Línea del catálogo lichess-org/chess-openings (CC0), copiada tal cual. */
+export const Apertura = z.strictObject({ id: Id, eco: z.string().regex(/^[A-E]\d\d$/), nombre: z.string(), pgn: z.string() });
+
+/** Partida clásica con paradas: en unas se explica y en otras se adivina la jugada. */
+export const Partida = z.strictObject({
+  id: Id,
+  orden: z.number().int().min(1),
+  titulo: z.string(),
+  blancas: z.string(),
+  negras: z.string(),
+  lugar: z.string(),
+  anio: z.number().int(),
+  resultado: z.enum(['1-0', '0-1', '1/2-1/2']),
+  apertura: z.string(),
+  tema: z.string(),
+  /** Bando cuyas jugadas se adivinan. */
+  bando: Bando,
+  /** Jugadas en SAN separadas por espacios, sin números. */
+  jugadas: z.string(),
+  /** Dos fuentes públicas que coinciden jugada por jugada. */
+  fuentes: z.array(z.strictObject({ nombre: z.string(), url: z.url() })).min(2),
+  intro: z.string(),
+  paradas: z.array(z.discriminatedUnion('tipo', [
+    /** Se detiene DESPUÉS de esta media jugada (1 = primera de las blancas). */
+    z.strictObject({ tipo: z.literal('nota'), tras: z.number().int().min(1), titulo: z.string(), texto: z.string(), flechas: z.array(Uci).optional(), marcas: z.array(Casilla).optional() }),
+    /** Hay que adivinar ESTA media jugada. */
+    z.strictObject({ tipo: z.literal('adivina'), jugada: z.number().int().min(1), pregunta: z.string(), pistas: z.tuple([z.string(), z.string()]), exito: z.string(), tambien: z.array(San) }),
+  ])).min(5),
+  conclusion: z.string(),
+});
+
 /** Temas del entrenador de táctica. Cada problema tiene uno solo. */
 export const TemaTactica = z.enum([
   'mate-1', 'colgada', 'doble', 'clavada', 'enfilada', 'descubierto', 'jaque-doble', 'quitar-defensor', 'desviacion', 'pasillo', 'mate-2',
@@ -204,9 +296,16 @@ export const Problema = z.strictObject({
 export const Respuestas = z.record(Id, z.record(San, z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?\*?$/)));
 
 export type Casilla = string;
+export type Apertura = z.infer<typeof Apertura>;
+export type Partida = z.infer<typeof Partida>;
+export type MetaPlan = z.infer<typeof MetaPlan>;
 export type Audiencia = z.infer<typeof Audiencia>;
 /** `respuestas` no se escribe en los archivos de posiciones: se agrega al cargar el contenido. */
-export type Posicion = z.infer<typeof Posicion> & { respuestas?: Record<string, string> };
+export type Posicion = z.infer<typeof Posicion> & {
+  respuestas?: Record<string, string>;
+  /** Posiciones que se muestran en secuencia antes de empezar (las partidas modelo avanzan solas hasta la parada). */
+  antes?: string[];
+};
 export type Objetivo = z.infer<typeof Objetivo>;
 export type Ejercicio = z.infer<typeof Ejercicio>;
 export type Paso = z.infer<typeof Paso>;
@@ -226,4 +325,6 @@ export interface Contenido {
   glosario: Termino[];
   tactica: Problema[];
   respuestas: Respuestas;
+  aperturas: Apertura[];
+  partidas: Partida[];
 }

@@ -1,0 +1,367 @@
+{
+  "id": "3-07-peon-rey",
+  "concepto": "peon-rey",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 7,
+  "titulo": "Con negras: responde con el peón de rey",
+  "corto": "Peón de rey",
+  "pieza": "bP",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Ocupa tu parte del centro",
+      "texto": "Ahora juegas con negras. La respuesta más directa al peón de rey es poner el tuyo enfrente: ocupas el centro y abres paso a tus piezas.",
+      "ejercicio": {
+        "id": "n3l07-p1",
+        "tema": "peon-rey",
+        "posicion": "ap-e4",
+        "enunciado": "Responde con el peón de rey y después defiéndelo con un caballo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e7e5",
+            "g1f3",
+            "b8c6"
+          ],
+          "apertura": "espanola-2",
+          "notas": [
+            "Los dos peones de rey quedan frente a frente."
+          ],
+          "tambien": [
+            [
+              "Nc6",
+              "Nf6",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "d5",
+              "d6",
+              "e6",
+              "g6",
+              "h6"
+            ],
+            [
+              "Bd6",
+              "Nf6",
+              "d5",
+              "d6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Avanza el peón que está delante de tu rey.",
+          "Lleva el peón de e7 a e5."
+        ],
+        "exito": "El caballo defiende e5 y sale hacia el centro."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué buscas",
+      "texto": "Quieres mantener el peón de e5, sacar tus piezas y enrocar. Las blancas atacarán e5 casi siempre. Mientras lo sostengas, tendrás una posición firme.",
+      "posicion": "esp-2",
+      "flechas": [
+        "c6e5",
+        "c6d4"
+      ],
+      "marcas": [
+        "e5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l07-e1",
+        "tema": "peon-rey",
+        "posicion": "esp-3",
+        "enunciado": "Es la apertura española: el alfil ataca al defensor de e5. Pregúntale con el peón de a, y saca caballo y alfil.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a7a6",
+            "b5a4",
+            "g8f6",
+            "e1g1",
+            "f8e7"
+          ],
+          "apertura": "espanola-5",
+          "notas": [
+            "El alfil tiene que decidir: cambiarse o retirarse.",
+            "El caballo ataca e4."
+          ],
+          "tambien": [
+            [
+              "Bb4",
+              "Bc5",
+              "Bd6",
+              "Be7",
+              "Nd4",
+              "Nf6",
+              "Nge7",
+              "Qf6",
+              "a5",
+              "d6",
+              "f5",
+              "g6",
+              "h5"
+            ],
+            [
+              "Bc5",
+              "Bd6",
+              "Be7",
+              "Nge7",
+              "Rb8",
+              "b5",
+              "d5",
+              "d6",
+              "f5",
+              "g6",
+              "h6"
+            ],
+            [
+              "Bc5",
+              "Bd6",
+              "Nxe4",
+              "b5",
+              "d6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Un peón puede atacar al alfil.",
+          "Avanza el peón de a7 una casilla."
+        ],
+        "exito": "Ya puedes enrocar cuando quieras."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Un peón de e5 que no se gana",
+      "texto": "Si las blancas cambian en c6 y capturan en e5, tu dama puede ir a d4 y recuperar el peón. Por eso el peón de a6 es posible desde el principio.",
+      "posicion": "esp-5",
+      "marcas": [
+        "e5",
+        "a6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l07-e2",
+        "tema": "peon-rey",
+        "posicion": "esp-6",
+        "enunciado": "Ahora el peón de e5 sí está en peligro. Echa al alfil, protege e5 y enroca.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b7b5",
+            "a4b3",
+            "d7d6",
+            "c2c3",
+            "e8g8"
+          ],
+          "apertura": "espanola-8",
+          "notas": [
+            "El alfil deja de atacar al caballo de c6.",
+            "El peón de d6 protege e5."
+          ],
+          "tambien": [
+            [
+              "d6"
+            ],
+            [
+              "Bb7",
+              "Bc5",
+              "O-O",
+              "Rb8",
+              "a5",
+              "h6"
+            ],
+            [
+              "Bb7",
+              "Bd7",
+              "Be6",
+              "Bg4",
+              "Na5",
+              "Nb8",
+              "Nd7",
+              "Qd7",
+              "Rb8",
+              "a5",
+              "h6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Ataca otra vez al alfil con un peón.",
+          "Avanza el peón de b7 dos casillas."
+        ],
+        "exito": "Rey seguro, centro firme y piezas afuera. Es la posición base de la española cerrada."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l07-e3",
+        "tema": "peon-rey",
+        "posicion": "ap-e4",
+        "enunciado": "Ahora sin ayuda: juega las ocho jugadas con negras.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1b5",
+            "a7a6",
+            "b5a4",
+            "g8f6",
+            "e1g1",
+            "f8e7",
+            "f1e1",
+            "b7b5",
+            "a4b3",
+            "d7d6",
+            "c2c3",
+            "e8g8"
+          ],
+          "apertura": "espanola-8",
+          "notas": [
+            "Peón al centro.",
+            "Caballo que defiende e5.",
+            "Le preguntas al alfil.",
+            "Caballo contra e4.",
+            "Alfil afuera, listo para enrocar.",
+            "Echas al alfil antes de que haga daño.",
+            "Proteges e5."
+          ],
+          "tambien": [
+            [
+              "Nc6",
+              "Nf6",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "d5",
+              "d6",
+              "e6",
+              "g6",
+              "h6"
+            ],
+            [
+              "Bd6",
+              "Nf6",
+              "d5",
+              "d6"
+            ],
+            [
+              "Bb4",
+              "Bc5",
+              "Bd6",
+              "Be7",
+              "Nd4",
+              "Nf6",
+              "Nge7",
+              "Qf6",
+              "a5",
+              "d6",
+              "f5",
+              "g6",
+              "h5"
+            ],
+            [
+              "Bc5",
+              "Bd6",
+              "Be7",
+              "Nge7",
+              "Rb8",
+              "b5",
+              "d5",
+              "d6",
+              "f5",
+              "g6",
+              "h6"
+            ],
+            [
+              "Bc5",
+              "Bd6",
+              "Nxe4",
+              "b5",
+              "d6"
+            ],
+            [
+              "d6"
+            ],
+            [
+              "Bb7",
+              "Bc5",
+              "O-O",
+              "Rb8",
+              "a5",
+              "h6"
+            ],
+            [
+              "Bb7",
+              "Bd7",
+              "Be6",
+              "Bg4",
+              "Na5",
+              "Nb8",
+              "Nd7",
+              "Qd7",
+              "Rb8",
+              "a5",
+              "h6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza por el peón de rey.",
+          "Lleva el peón de e7 a e5."
+        ],
+        "exito": "Ocho jugadas y ninguna debilidad. Buen comienzo con negras."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l07-e4",
+        "tema": "peon-rey",
+        "posicion": "li-02mzb",
+        "enunciado": "Partida real. El alfil de g5 ataca a tu dama. Encuentra algo mejor que huir.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h5f3",
+            "g5f6",
+            "f3d1",
+            "f6g7",
+            "f8g7"
+          ]
+        },
+        "pistas": [
+          "Tu alfil puede capturar y atacar también a la dama rival.",
+          "Captura en f3 con el alfil."
+        ],
+        "exito": "Cayeron las dos damas, pero tú capturaste además un caballo."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Con negras: ocupa e5, defiéndelo y enroca."
+    }
+  ],
+  "bando": "b"
+}

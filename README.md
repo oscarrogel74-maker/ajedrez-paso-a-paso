@@ -2,7 +2,7 @@
 
 App web para aprender ajedrez en español, desde cero. Funciona sin conexión, sin cuentas y sin servidor: el progreso se guarda solo en el dispositivo.
 
-Estado: fase 2 de 5. Incluye los niveles 0, 1 y 2 (37 lecciones y 3 exámenes), entrenador de táctica, repaso espaciado, perfiles, glosario, entrenador de coordenadas y copia de seguridad.
+Estado: fase 3 de 5. Incluye los niveles 0 a 5 (65 lecciones y 6 exámenes), 10 partidas modelo con «adivina la jugada», entrenador de táctica, repaso espaciado, perfiles, glosario, entrenador de coordenadas y copia de seguridad.
 
 ## Desarrollo
 
@@ -23,13 +23,14 @@ Recorrido en navegador (requiere Playwright con Chromium en el equipo; no es dep
 npm run build && npx vite preview --port 4173 &
 node e2e/recorrido.ts carpeta-de-capturas   # nivel 0 y su examen, a 390 y 1280 px
 node e2e/fase2.ts carpeta-de-capturas       # niveles 1 y 2, exámenes, táctica y repaso; admite practica|nivel1|nivel2|examen
+node e2e/fase3.ts carpeta-de-capturas       # niveles 3 a 5, exámenes y partidas; admite nivel3|nivel4|nivel5|examen|partidas
 node e2e/recarga-inmediata.ts               # ninguna jugada se pierde al cerrar
 node e2e/extras.ts                          # dedo, pausa, coordenadas, perfiles, voz
 ```
 
 ## Organización
 
-- `content/`: lecciones, posiciones, exámenes, problemas de táctica y glosario en JSON. No hay contenido dentro del código.
+- `content/`: lecciones, posiciones, exámenes, aperturas, partidas modelo, problemas de táctica y glosario en JSON. No hay contenido dentro del código.
 - `src/domain/`: reglas, corrección de ejercicios, lección y examen. Sin React y sin navegador.
 - `src/data/`: perfiles, progreso y copia de seguridad en IndexedDB.
 - `src/ui/`: tablero y pantallas.
@@ -46,6 +47,10 @@ curl -s https://database.lichess.org/lichess_db_puzzle.csv.zst | zstd -dc | node
 ```
 
 El importador lee solo hasta llenar cada grupo; no guarda la base completa. En esa base, la posición es anterior a la jugada del rival: la app hace esa jugada y la persona resuelve desde la segunda.
+
+### Partidas modelo
+
+`content/partidas/todas.json` guarda las jugadas, las fuentes y las paradas (notas y jugadas para adivinar). La app convierte cada partida en una lección, así que se guarda después de cada jugada. El campo `tambien` lista otras jugadas igual de buenas según Stockfish; el validador lo comprueba.
 
 ### Repaso espaciado
 
@@ -72,5 +77,6 @@ Cada cambio en `main` se valida, se prueba y se publica en GitHub Pages (`.githu
 
 - Código: GPL-3.0-or-later (ver `LICENSE`), compatible con Stockfish.
 - Problemas: [base de datos de Lichess](https://database.lichess.org/), CC0.
+- Partidas modelo: las jugadas son hechos históricos de dominio público; cada partida cita sus fuentes. Las notas son propias.
 - Nombres y líneas de aperturas: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings), CC0.
 - Tipografías Alegreya y Alegreya Sans: SIL Open Font License.

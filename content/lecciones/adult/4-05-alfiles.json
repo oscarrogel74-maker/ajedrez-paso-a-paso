@@ -1,0 +1,188 @@
+{
+  "id": "4-05-alfiles",
+  "concepto": "alfiles",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 5,
+  "titulo": "Alfil bueno y alfil malo",
+  "corto": "Alfiles",
+  "pieza": "wB",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Mira el color de los peones",
+      "texto": "Un alfil solo pisa casillas de un color. Si tus peones están en ese color, le cierran el paso: es un {t:alfil-malo|alfil malo}.",
+      "ejercicio": {
+        "id": "n4l05-p1",
+        "tema": "alfiles",
+        "posicion": "alf-cadena",
+        "enunciado": "¿Quién tiene el mejor alfil?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Son iguales"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "mejor-alfil",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Los dos alfiles van por casillas claras.",
+          "Cuenta los peones negros en casillas claras."
+        ],
+        "exito": "Casi todos los peones negros están en casillas claras y encierran a su propio alfil."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué hacer con un alfil malo",
+      "texto": "Tienes tres remedios: cambiarlo por una pieza rival, sacarlo fuera de tus peones, o mover los peones a casillas del otro color.",
+      "posicion": "alf-cadena",
+      "flechas": [
+        "d7b5"
+      ],
+      "marcas": [
+        "e6",
+        "d5",
+        "b7",
+        "a6",
+        "f7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l05-e1",
+        "tema": "alfiles",
+        "posicion": "alf-cambio",
+        "enunciado": "Juegan las negras. Cambia tu alfil malo por el alfil bueno rival.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "b"
+          },
+          "soluciones": [
+            "Bxd3"
+          ]
+        },
+        "pistas": [
+          "Tu alfil de a6 ya está en contacto con el blanco.",
+          "Captura en d3."
+        ],
+        "exito": "Te deshaces de tu peor pieza y las blancas pierden la mejor."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l05-e2",
+        "tema": "alfiles",
+        "posicion": "lp-01yqt",
+        "enunciado": "Partida real. ¿Quién tiene el mejor alfil?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Son iguales"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "mejor-alfil",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Mira el color de la casilla de cada alfil.",
+          "Los dos van por casillas oscuras. Cuenta los peones en ese color."
+        ],
+        "exito": "Ningún peón blanco le estorba a su alfil. Al negro le estorban tres."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l05-e3",
+        "tema": "alfiles",
+        "posicion": "lp-05gbu",
+        "enunciado": "Otra partida real. ¿Quién tiene el mejor alfil?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Son iguales"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "mejor-alfil",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Los dos van por casillas oscuras.",
+          "Cuenta los peones blancos en casillas oscuras."
+        ],
+        "exito": "Los peones blancos están todos en el color de su alfil."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n4l05-e4",
+        "tema": "alfiles",
+        "posicion": "g-smyslov-34",
+        "enunciado": "Aquí hay un caballo contra un alfil malo. ¿Qué pieza menor ataca más casillas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El caballo de d5",
+            "El alfil de d8"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "mas-activa",
+            "valores": [
+              "d5",
+              "d8"
+            ]
+          }
+        },
+        "pistas": [
+          "Cuenta las casillas de cada uno.",
+          "El caballo está en el centro."
+        ],
+        "exito": "El caballo ataca ocho y nadie lo puede echar. El alfil solo defiende."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Pon tus peones en el color contrario al de tu alfil."
+    }
+  ]
+}

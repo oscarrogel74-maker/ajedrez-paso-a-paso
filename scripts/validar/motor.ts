@@ -19,34 +19,58 @@ export interface Linea {
 /** Todas las jugadas legales, de mejor a peor. */
 export type Analizar = (fen: string) => Promise<Linea[]>;
 
+/**
+ * Lee la salida de Stockfish y se queda con la última vuelta completa. Al llegar al límite de nodos, Stockfish
+ * vuelve a imprimir la lista con la vuelta a medias: mezcla dos profundidades y una jugada queda con un valor truncado.
+ */
+export function crearLector(limite = NODOS) {
+  let vuelta = new Map<number, Linea>();
+  let profundidades = new Set<string>();
+  let nodos = 0;
+  let completa: Linea[] = [];
+  const cerrar = () => {
+    if (vuelta.size && vuelta.size >= completa.length && profundidades.size === 1 && nodos < limite) completa = [...vuelta.values()];
+    vuelta = new Map();
+    profundidades = new Set();
+  };
+  return {
+    linea(l: string) {
+      const m = /multipv (\d+) score (cp|mate) (-?\d+)(?! (?:lower|upper)bound).* pv (\S+)(?: (\S+))?/.exec(l);
+      if (!m) return;
+      const n = Number(m[3]);
+      // Cada vuelta empieza en multipv 1.
+      if (m[1] === '1') cerrar();
+      const v = / depth (\d+) .* nodes (\d+) /.exec(l);
+      if (v) {
+        profundidades.add(v[1]!);
+        nodos = Number(v[2]);
+      }
+      vuelta.set(Number(m[1]), { uci: m[4]!, valor: m[2] === 'cp' ? n : n > 0 ? 100_000 - n : -100_000 - n, ...(m[5] ? { respuesta: m[5] } : {}) });
+    },
+    fin(): Linea[] {
+      cerrar();
+      return completa.sort((a, b) => b.valor - a.valor);
+    },
+  };
+}
+
 function consultar(fen: string): Promise<Linea[]> {
   return new Promise((resolve, reject) => {
     const p = spawn(process.execPath, [require.resolve('stockfish/bin/stockfish-19-lite-single.js')], { stdio: ['pipe', 'pipe', 'ignore'] });
     const limite = setTimeout(() => { p.kill(); reject(new Error(`Stockfish no respondió para ${fen}`)); }, 180_000);
+    const lector = crearLector();
     let resto = '';
-    let vuelta = new Map<number, Linea>();
-    let completa: Linea[] = [];
     p.on('error', reject);
     p.stdout.on('data', (d) => {
       const partes = (resto + d).split('\n');
       resto = partes.pop() ?? '';
       for (const l of partes) {
-        const m = /multipv (\d+) score (cp|mate) (-?\d+)(?! (?:lower|upper)bound).* pv (\S+)(?: (\S+))?/.exec(l);
-        if (m) {
-          const n = Number(m[3]);
-          // Cada profundidad empieza en multipv 1: solo cuenta la última que llegó completa.
-          if (m[1] === '1') {
-            if (vuelta.size >= completa.length) completa = [...vuelta.values()];
-            vuelta = new Map();
-          }
-          vuelta.set(Number(m[1]), { uci: m[4]!, valor: m[2] === 'cp' ? n : n > 0 ? 100_000 - n : -100_000 - n, ...(m[5] ? { respuesta: m[5] } : {}) });
-        }
+        lector.linea(l);
         if (l.startsWith('bestmove')) {
           clearTimeout(limite);
           p.stdin.write('quit\n');
           p.kill();
-          if (vuelta.size >= completa.length) completa = [...vuelta.values()];
-          resolve(completa.sort((a, b) => b.valor - a.valor));
+          resolve(lector.fin());
         }
       }
     });
@@ -83,7 +107,7 @@ export function crearMotor(cache: string): { analizar: Analizar; guardar: (o?: {
   return {
     nuevos: () => nuevos,
     analizar: async (fen) => {
-      const clave = createHash('sha256').update(`${VERSION}|${NODOS}|todas|${fen}`).digest('hex').slice(0, 16);
+      const clave = createHash('sha256').update(`${VERSION}|${NODOS}|vueltas completas|${fen}`).digest('hex').slice(0, 16);
       usadas.add(clave);
       const previo = datos[clave];
       if (previo) return aLineas(previo.lineas);

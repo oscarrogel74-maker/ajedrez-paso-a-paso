@@ -1,0 +1,190 @@
+{
+  "id": "3-04-gambito-dama-plan",
+  "concepto": "gambito-dama-plan",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 4,
+  "titulo": "Gambito de dama: planes y una trampa",
+  "corto": "Gambito 2",
+  "pieza": "wQ",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Lee la estructura",
+      "texto": "Una columna está {t:semiabierta} para ti si no tiene peones tuyos, pero sí del rival. Por ahí, tus torres presionan al peón que quedó.",
+      "ejercicio": {
+        "id": "n3l04-p1",
+        "tema": "gambito-dama-plan",
+        "posicion": "gam-estructura",
+        "enunciado": "¿Qué columna está semiabierta para las blancas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna c",
+            "La columna d",
+            "La columna e"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "w",
+            "valores": [
+              "c",
+              "d",
+              "e"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca una columna sin peones blancos.",
+          "Cambiaste tu peón de c en d5."
+        ],
+        "exito": "En la columna c solo queda el peón negro de c6. Ahí van tus torres."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tu plan: avanzar con menos peones",
+      "texto": "Del lado de dama tienes dos peones contra tres. Avanza el de b hasta b5: si lo cambian, a las negras les quedará un peón débil en c6. Se llama ataque de minorías.",
+      "posicion": "gam-estructura",
+      "flechas": [
+        "b2b4"
+      ],
+      "marcas": [
+        "a2",
+        "b2",
+        "c6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l04-e1",
+        "tema": "gambito-dama-plan",
+        "posicion": "gam-minoria",
+        "enunciado": "Todo está listo. Haz la ruptura del lado de dama: ataca c6 con un peón.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "ruptura",
+            "contra": "c6"
+          },
+          "soluciones": [
+            "b5"
+          ]
+        },
+        "pistas": [
+          "Tienes dos peones de ese lado. Uno ya está en b4.",
+          "Avanza el peón de b4."
+        ],
+        "exito": "El peón ataca c6. Cambie quien cambie, las negras quedan con un peón débil."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El plan de las negras",
+      "texto": "Las negras tienen la columna e semiabierta. Ponen ahí una torre, saltan con un caballo a e4 y atacan a tu rey. Es una carrera: tú por un lado y ellas por el otro.",
+      "posicion": "gam-estructura",
+      "flechas": [
+        "f6e4"
+      ],
+      "marcas": [
+        "e4"
+      ]
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x3",
+      "titulo": "Una trampa: aferrarse al peón",
+      "texto": "Si las negras capturan en c4, el peón de e3 abre paso a tu alfil para recuperarlo. Si intentan defenderlo con el peón de b, se meten en problemas.",
+      "posicion": "gam-aceptado",
+      "flechas": [
+        "f1c4"
+      ],
+      "marcas": [
+        "c4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l04-e2",
+        "tema": "gambito-dama-plan",
+        "posicion": "gam-codicia",
+        "enunciado": "Las negras defienden c4 con el peón de b5. Ataca esa cadena.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "ruptura"
+          },
+          "soluciones": [
+            "a4",
+            "b3"
+          ]
+        },
+        "pistas": [
+          "Ataca al peón de b5 con otro peón.",
+          "Avanza el peón de a2 dos casillas."
+        ],
+        "exito": "El peón de b5 no puede sostenerse sin crear otra debilidad."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l04-e3",
+        "tema": "gambito-dama-plan",
+        "posicion": "gam-codicia-2",
+        "enunciado": "Cambiaron peones en b5. Gana material.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Qf3"
+          ]
+        },
+        "pistas": [
+          "La torre de a8 no tiene ninguna defensa.",
+          "La dama puede atacarla desde f3."
+        ],
+        "exito": "La dama ataca la torre de a8 por la diagonal. Las negras pierden una pieza para salvarla."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l04-e4",
+        "tema": "gambito-dama-plan",
+        "posicion": "li-04axr",
+        "enunciado": "Partida real con el gambito aceptado. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c4f7",
+            "e8d7",
+            "b3e6"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "El alfil y la dama apuntan a f7.",
+          "Captura en f7 con el alfil."
+        ],
+        "exito": "El rey sale y la dama da mate en e6."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Presiona la columna c; si se aferran al peón de c4, ataca con el peón de a."
+    }
+  ]
+}

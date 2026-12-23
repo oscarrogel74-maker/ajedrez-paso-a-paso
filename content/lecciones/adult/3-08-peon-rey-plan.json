@@ -1,0 +1,206 @@
+{
+  "id": "3-08-peon-rey-plan",
+  "concepto": "peon-rey-plan",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 8,
+  "titulo": "Peón de rey: planes y una trampa",
+  "corto": "Peón rey 2",
+  "pieza": "bP",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Recupera el peón",
+      "texto": "Las blancas cambiaron en c6 y capturaron en e5. Parece que ganaron un peón, pero tu dama ya puede salir.",
+      "ejercicio": {
+        "id": "n3l08-p1",
+        "tema": "peon-rey-plan",
+        "posicion": "esp-cambio",
+        "enunciado": "Recupera el peón con una jugada de dama.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Qd4",
+            "Qe7",
+            "Qg5"
+          ]
+        },
+        "pistas": [
+          "La dama puede atacar al caballo de e5.",
+          "Prueba d4: desde ahí ataca dos cosas."
+        ],
+        "exito": "El caballo tiene que irse y el peón de e4 cae. El material queda igual."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "La estructura y tu plan",
+      "texto": "Tus peones de e5 y d6 sostienen el centro. Tu plan: caballo a a5 para echar al alfil de b3, peón de c a c5 y, cuando puedas, el avance del peón de d.",
+      "posicion": "esp-8",
+      "flechas": [
+        "c6a5"
+      ],
+      "marcas": [
+        "c7",
+        "d6",
+        "e5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l08-e1",
+        "tema": "peon-rey-plan",
+        "posicion": "esp-plan",
+        "enunciado": "El caballo ya echó al alfil. Gana espacio con el peón de c y después protege e5 con la dama.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c7c5",
+            "d2d4",
+            "d8c7"
+          ],
+          "apertura": "espanola-11",
+          "notas": [
+            "Le discutes d4 a las blancas."
+          ],
+          "tambien": [
+            [
+              "Bb7",
+              "Bd7",
+              "Be6",
+              "Nc4",
+              "Nc6",
+              "Nd7",
+              "Rb8",
+              "Re8",
+              "c6",
+              "d5",
+              "g6",
+              "h6"
+            ],
+            [
+              "Bb7",
+              "Nc6",
+              "Nd7",
+              "cxd4",
+              "d5",
+              "exd4",
+              "h6"
+            ]
+          ]
+        },
+        "pistas": [
+          "El caballo de a5 dejó libre al peón de c.",
+          "Avanza el peón de c7 dos casillas."
+        ],
+        "exito": "La dama protege e5 y ocupa la columna c, que puede abrirse."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El plan de las blancas",
+      "texto": "Las blancas quieren avanzar a d4 con apoyo del peón de c3 y llevar el caballo de b1 hacia el lado del rey. Tú respondes en el centro o por el lado de dama.",
+      "posicion": "esp-8",
+      "flechas": [
+        "d2d4"
+      ],
+      "marcas": [
+        "c3"
+      ]
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x3",
+      "titulo": "Una trampa: el arca de Noé",
+      "texto": "Si las blancas avanzan a d4 sin prepararlo y recapturan con la dama, su alfil de b3 queda sin salida. Tus peones pueden encerrarlo.",
+      "posicion": "esp-arca-0",
+      "flechas": [
+        "d1d4"
+      ],
+      "marcas": [
+        "b3"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l08-e2",
+        "tema": "peon-rey-plan",
+        "posicion": "esp-arca-1",
+        "enunciado": "La dama recapturó en d4. Empieza a encerrar al alfil de b3.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "c5"
+          ]
+        },
+        "pistas": [
+          "Ataca a la dama con un peón.",
+          "Avanza el peón de c7 dos casillas."
+        ],
+        "exito": "La dama tiene que moverse y tu siguiente avance atacará al alfil."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l08-e3",
+        "tema": "peon-rey-plan",
+        "posicion": "esp-arca-2",
+        "enunciado": "Termina la trampa.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "c4"
+          ]
+        },
+        "pistas": [
+          "El alfil de b3 no tiene casillas libres.",
+          "Avanza el peón de c5."
+        ],
+        "exito": "El peón ataca al alfil y a la dama. El alfil está perdido."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l08-e4",
+        "tema": "peon-rey-plan",
+        "posicion": "li-0ybfh",
+        "enunciado": "La misma idea en una partida real.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c6d4",
+            "d1d4",
+            "c7c5",
+            "d4f2",
+            "c5c4",
+            "b3c4",
+            "b5c4"
+          ]
+        },
+        "pistas": [
+          "Primero, cambia el caballo que está en d4.",
+          "Captura en d4 con el caballo de c6."
+        ],
+        "exito": "El cambio atrajo a la dama, y tus peones encerraron al alfil."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Sostén e5, rompe en el centro y encierra al alfil si puedes."
+    }
+  ],
+  "bando": "b"
+}

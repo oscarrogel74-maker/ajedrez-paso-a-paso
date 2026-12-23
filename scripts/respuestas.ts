@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { aUci, inicioDe } from '../src/domain/board.ts';
+import { comoLeccion } from '../src/domain/partida.ts';
 import type { Respuestas } from '../src/domain/schema.ts';
 import { leerContenido } from './validar/leer.ts';
 import { crearMotor } from './validar/motor.ts';
@@ -11,7 +12,10 @@ const dir = join(import.meta.dirname, '..', 'content');
 const { contenido: c, errores } = leerContenido(dir);
 if (errores.length) throw new Error(errores.join('\n'));
 const motor = crearMotor(join(dir, 'motor-cache.json'));
+const partidas = c.partidas.map(comoLeccion);
+for (const p of partidas) for (const [id, pos] of p.posiciones) c.posiciones.set(id, pos);
 const ejercicios = [
+  ...partidas.flatMap(({ leccion }) => leccion.pasos.flatMap((p) => ('ejercicio' in p ? [p.ejercicio] : []))),
   ...c.lecciones.filter((l) => l.nivel > 0).flatMap((l) => l.pasos.flatMap((p) => ('ejercicio' in p ? [p.ejercicio] : []))),
   ...c.examenes.filter((x) => x.nivel > 0).flatMap((x) => x.secciones.flatMap((s) => s.ejercicios)),
 ];

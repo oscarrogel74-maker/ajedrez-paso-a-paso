@@ -1,0 +1,151 @@
+{
+  "id": "4-08-peon-pasado",
+  "concepto": "peon-pasado",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 8,
+  "titulo": "Peones pasados",
+  "corto": "Pasado",
+  "pieza": "wP",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Sin nadie que lo frene",
+      "texto": "Un {t:peon-pasado|peón pasado} no tiene peones rivales por delante, ni en su columna ni en las de al lado. Solo las piezas pueden frenarlo.",
+      "ejercicio": {
+        "id": "n4l08-p1",
+        "tema": "peon-pasado",
+        "posicion": "lp-03vki",
+        "enunciado": "Partida real. Toca el peón blanco pasado.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "d4"
+          ],
+          "regla": {
+            "tipo": "pasados",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Para cada peón, mira hacia adelante en tres columnas.",
+          "Está en el centro."
+        ],
+        "exito": "Delante del peón de d4 no hay peones negros en las columnas c, d ni e."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tres ideas",
+      "texto": "Si es tuyo: apóyalo y avánzalo. Si es del rival: pon una pieza justo delante; eso es un {t:bloqueo}. Los caballos bloquean mejor, porque siguen atacando.",
+      "posicion": "g-botvinnik-54",
+      "flechas": [
+        "e6e7"
+      ],
+      "marcas": [
+        "e7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l08-e1",
+        "tema": "peon-pasado",
+        "posicion": "g-botvinnik-52",
+        "enunciado": "Partida Botvinnik–Capablanca. Las negras cambiaron en e6. Consigue un peón pasado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "crear-pasado"
+          },
+          "soluciones": [
+            "fxe6"
+          ]
+        },
+        "pistas": [
+          "Tu peón de f5 puede recapturar.",
+          "Captura en e6."
+        ],
+        "exito": "Ningún peón negro puede frenar al de e6. Ese peón decidió la partida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l08-e2",
+        "tema": "peon-pasado",
+        "posicion": "lp-05qw2",
+        "enunciado": "Partida real. Juegan las negras. Bloquea el peón de e7.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "bloqueo"
+          },
+          "soluciones": [
+            "Re8"
+          ]
+        },
+        "pistas": [
+          "La casilla de adelante es e8.",
+          "Lleva ahí la torre."
+        ],
+        "exito": "El peón quedó detenido a un paso de coronar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l08-e3",
+        "tema": "peon-pasado",
+        "posicion": "lp-0284p",
+        "enunciado": "Partida real. Juegan las negras. Consigue un peón pasado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "crear-pasado"
+          },
+          "soluciones": [
+            "d4"
+          ]
+        },
+        "pistas": [
+          "Uno de tus dos peones centrales puede dejar atrás al de e4.",
+          "Avanza el peón de d5."
+        ],
+        "exito": "El peón de d4 ya no tiene peones blancos por delante, y además ataca a la dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n4l08-e4",
+        "tema": "peon-pasado",
+        "posicion": "g-capablanca-72",
+        "enunciado": "Partida Capablanca–Tartakower. Tienes un peón pasado y un rey cerca. Avanza.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "g6"
+          ]
+        },
+        "pistas": [
+          "Tu peón pasado está en la columna g.",
+          "Avanza el peón de g5."
+        ],
+        "exito": "Capablanca entregó dos peones a cambio de este avance. El rey irá a f6 para apoyarlo."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "El peón pasado se avanza con apoyo; el del rival se bloquea."
+    }
+  ]
+}

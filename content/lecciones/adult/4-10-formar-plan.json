@@ -1,0 +1,166 @@
+{
+  "id": "4-10-formar-plan",
+  "concepto": "formar-plan",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 10,
+  "titulo": "Cómo formar un plan",
+  "corto": "Plan",
+  "pieza": "wK",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Cuatro preguntas",
+      "texto": "Para hacer un plan, pregunta en orden: ¿quién tiene más material?, ¿qué rey está más seguro?, ¿qué pieza trabaja menos?, ¿qué dicen los peones?",
+      "ejercicio": {
+        "id": "n4l10-p1",
+        "tema": "formar-plan",
+        "posicion": "g-fischer-34",
+        "enunciado": "Partida Fischer–Spassky. Empieza por los peones. ¿Qué columna está semiabierta para las blancas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna a",
+            "La columna b",
+            "La columna c"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "w",
+            "valores": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca una columna sin peones blancos.",
+          "Las blancas cambiaron su peón en esa columna."
+        ],
+        "exito": "La columna c. Ahí está la torre blanca, frente al peón de c5."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "De la respuesta al plan",
+      "texto": "Los peones de c5 y d5 no tienen vecinos que los defiendan. El plan sale solo: torres a la columna c, un caballo que los presione y cambios de las piezas que los protegen.",
+      "posicion": "g-fischer-34",
+      "flechas": [
+        "c1c5",
+        "a3c5"
+      ],
+      "marcas": [
+        "c5",
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l10-e1",
+        "tema": "formar-plan",
+        "posicion": "g-fischer-36",
+        "enunciado": "Sigue el plan: cambia al alfil que defiende d5.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "b"
+          },
+          "soluciones": [
+            "Nxe6"
+          ]
+        },
+        "pistas": [
+          "El alfil negro está en e6.",
+          "Captúralo con el caballo."
+        ],
+        "exito": "Los peones negros pierden un defensor y el rey, un escudo."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l10-e2",
+        "tema": "formar-plan",
+        "posicion": "lp-01ggh",
+        "enunciado": "Partida real. Juegan las negras. ¿Qué dicen los peones? Consigue un peón pasado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "crear-pasado"
+          },
+          "soluciones": [
+            "Kxd5"
+          ]
+        },
+        "pistas": [
+          "Tu rey está al lado de un peón blanco.",
+          "Captura en d5."
+        ],
+        "exito": "Con el peón de d5 fuera, tus peones quedan libres para avanzar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l10-e3",
+        "tema": "formar-plan",
+        "posicion": "lp-041in",
+        "enunciado": "Partida real. Juegan las negras. ¿Qué pieza puede trabajar más? Llévala a un puesto avanzado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "puesto"
+          },
+          "soluciones": [
+            "Nc3"
+          ]
+        },
+        "pistas": [
+          "Mira qué casilla defiende tu peón de b4.",
+          "Lleva el caballo a c3."
+        ],
+        "exito": "El caballo queda junto al rey blanco y nadie lo puede echar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n4l10-e4",
+        "tema": "formar-plan",
+        "posicion": "lp-05xh6",
+        "enunciado": "Partida real. Juegan las blancas. Tu torre de a5 puede hacer más. Llévala a la séptima.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "septima"
+          },
+          "soluciones": [
+            "Ra7+"
+          ]
+        },
+        "pistas": [
+          "La columna a está libre hacia arriba.",
+          "Lleva la torre a a7."
+        ],
+        "exito": "La torre da jaque y ataca desde la séptima. Un plan simple y útil."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Material, reyes, piezas y peones: cuatro preguntas y tendrás un plan."
+    }
+  ]
+}

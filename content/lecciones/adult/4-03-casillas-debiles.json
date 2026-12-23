@@ -1,0 +1,184 @@
+{
+  "id": "4-03-casillas-debiles",
+  "concepto": "casillas-debiles",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 3,
+  "titulo": "Casillas débiles",
+  "corto": "Débiles",
+  "pieza": "bP",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Lo que un peón ya no defiende",
+      "texto": "Los peones no retroceden. Cada avance deja casillas que ningún peón podrá defender. Se llaman {t:casilla-debil|casillas débiles}.",
+      "ejercicio": {
+        "id": "n4l03-p1",
+        "tema": "casillas-debiles",
+        "posicion": "g-smyslov-24",
+        "enunciado": "Mira los peones negros. ¿Qué casilla ya no puede defender ninguno?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "d5",
+            "c6",
+            "f5"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "debil",
+            "bando": "b",
+            "valores": [
+              "d5",
+              "c6",
+              "f5"
+            ]
+          }
+        },
+        "pistas": [
+          "Un peón defiende en diagonal hacia adelante.",
+          "Los peones de e5 y d6 ya pasaron de largo o no llegan."
+        ],
+        "exito": "Ni el peón de d6 ni el de e5 pueden volver para defender d5."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Por qué importan",
+      "texto": "En una {t:casilla-debil|casilla débil} del rival, tu pieza se queda a vivir: ningún peón la puede echar. Solo otra pieza puede cambiarla. Por eso, primero se cambian esas piezas.",
+      "posicion": "g-smyslov-24",
+      "flechas": [
+        "c3d5",
+        "e6d5",
+        "f6d5"
+      ],
+      "marcas": [
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l03-e1",
+        "tema": "casillas-debiles",
+        "posicion": "g-smyslov-26",
+        "enunciado": "Partida Smyslov–Rudakovsky. Cambia un guardián de d5: el alfil negro.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "b"
+          },
+          "soluciones": [
+            "Bxc4"
+          ]
+        },
+        "pistas": [
+          "El alfil negro está en c4.",
+          "Captúralo con tu alfil de e2."
+        ],
+        "exito": "Un guardián menos."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l03-e2",
+        "tema": "casillas-debiles",
+        "posicion": "g-smyslov-30",
+        "enunciado": "Cambia al otro guardián: el caballo.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "n"
+          },
+          "soluciones": [
+            "Bxf6"
+          ]
+        },
+        "pistas": [
+          "El caballo negro está en f6.",
+          "Captúralo con tu alfil de g5."
+        ],
+        "exito": "Ya no queda ninguna pieza menor que pueda cuidar d5."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l03-e3",
+        "tema": "casillas-debiles",
+        "posicion": "g-menchik-17",
+        "enunciado": "Ahora mira tus propios peones. ¿Qué casilla ya no puede defender ningún peón blanco?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "d4",
+            "b4",
+            "g3"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "debil",
+            "bando": "w",
+            "valores": [
+              "d4",
+              "b4",
+              "g3"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca una casilla entre peones que ya avanzaron.",
+          "Los peones de c4 y e4 no pueden volver."
+        ],
+        "exito": "La casilla d4 quedó atrás de tus peones. Avanzar gana espacio, pero deja huecos."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n4l03-e4",
+        "tema": "casillas-debiles",
+        "posicion": "g-fischer-30",
+        "enunciado": "Partida Fischer–Spassky. ¿Qué casilla negra ya no puede defender ningún peón negro?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "c6",
+            "b5",
+            "e5"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "debil",
+            "bando": "b",
+            "valores": [
+              "c6",
+              "b5",
+              "e5"
+            ]
+          }
+        },
+        "pistas": [
+          "Los peones negros defienden hacia abajo.",
+          "Mira detrás de los peones de c5 y d5."
+        ],
+        "exito": "La casilla c6 quedó detrás de los dos peones que avanzaron."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Antes de avanzar un peón, mira qué casillas deja sin defensa."
+    }
+  ]
+}

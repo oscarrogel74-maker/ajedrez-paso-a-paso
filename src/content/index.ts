@@ -1,4 +1,4 @@
-import type { Concepto, Ejercicio, Examen, Leccion, Posicion, Problema, Respuestas, Termino } from '../domain/schema.ts';
+import type { Concepto, Ejercicio, Examen, Leccion, Partida, Posicion, Problema, Respuestas, Termino } from '../domain/schema.ts';
 
 /* El contenido ya pasó por `validate:content` antes del build: aquí solo se carga. */
 const lec = import.meta.glob<Leccion>('../../content/lecciones/**/*.json', { eager: true, import: 'default' });
@@ -25,6 +25,11 @@ export function ejercicioDeLeccion(id: string): { ej: Ejercicio; pos: Posicion }
 
 /** Los problemas de táctica pesan más que el resto del contenido: se cargan al abrir una pantalla que los usa. */
 export const cargarTactica = async (): Promise<Problema[]> => (await import('../../content/tactica.json')).default as Problema[];
+
+/** Las partidas modelo también se cargan solo cuando se abren. */
+const par = import.meta.glob<Partida[]>('../../content/partidas/todas.json', { import: 'default' });
+export const cargarPartidas = async (): Promise<Partida[]> => (await Promise.all(Object.values(par).map((f) => f()))).flat();
+export const respuestasDe = (id: string): Record<string, string> | undefined => respuestas[id];
 
 /** Niveles que ya tienen lecciones y examen para este público. */
 export const nivelesListos = (audience: Leccion['audience']): number[] => examenes.filter((x) => x.audience === audience).map((x) => x.nivel).sort((a, b) => a - b);

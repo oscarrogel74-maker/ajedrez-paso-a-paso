@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "reti",
+    "orden": 1,
+    "titulo": "Once jugadas",
+    "blancas": "Richard Réti",
+    "negras": "Savielly Tartakower",
+    "lugar": "Viena",
+    "anio": 1910,
+    "apertura": "Defensa Caro-Kann",
+    "tema": "Desarrollo y jaque doble.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4 Qd8+ Kxd8 Bg5+ Kc7 Bd8#",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Reti.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess 67bd0E8y",
+        "url": "https://lichess.org/study/67bd0E8y"
+      },
+      {
+        "nombre": "Estudio de Lichess O46XZ8vc",
+        "url": "https://lichess.org/study/O46XZ8vc"
+      }
+    ],
+    "intro": "Una miniatura de once jugadas. Las blancas sacan sus piezas mientras la dama negra captura peones. Juega con las blancas y encuentra el final.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 8,
+        "titulo": "La defensa Caro-Kann",
+        "texto": "Las negras prepararon el avance a d5 con el peón de c. Hubo un cambio en el centro y ahora el caballo de f6 ataca al caballo de e4.",
+        "flechas": [
+          "f6e4"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 12,
+        "titulo": "La dama sale temprano",
+        "texto": "El centro se abrió y la dama negra da jaque para recuperar el peón de e5. Pero su rey sigue en e8, sin enrocar, y la columna d ya no tiene peones.",
+        "flechas": [
+          "a5e1"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 13,
+        "pregunta": "Estás en jaque. Respóndelo y saca una pieza a la vez.",
+        "pistas": [
+          "Tapa el jaque con una pieza que todavía no ha salido.",
+          "El alfil de c1 puede ir a d2."
+        ],
+        "exito": "Tapas el jaque, sacas el alfil y dejas libre el camino para enrocar largo.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 15,
+        "pregunta": "La dama negra capturó en e5 y tu caballo de e4 está clavado. Haz una jugada que mejore al rey y a una torre.",
+        "pistas": [
+          "Tu rey puede salir de la columna e.",
+          "Enroca largo."
+        ],
+        "exito": "El rey sale de la columna e y la torre llega a d1, detrás de la dama. Si capturan el caballo, hay un golpe preparado.",
+        "tambien": [
+          "f3"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 17,
+        "pregunta": "Las negras capturaron tu caballo. Encuentra el sacrificio que gana.",
+        "pistas": [
+          "Tu dama y tu torre apuntan a d8.",
+          "Entrega la dama en d8, con jaque."
+        ],
+        "exito": "El rey está obligado a capturar y queda en la misma columna que tu torre.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 19,
+        "pregunta": "El rey capturó en d8. Da {t:jaque-doble|jaque doble}.",
+        "pistas": [
+          "Si el alfil se aparta de d2, la torre también da jaque.",
+          "Mueve el alfil a g5."
+        ],
+        "exito": "Dan jaque el alfil y la torre. No sirve capturar ni tapar: el rey tiene que moverse.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 21,
+        "pregunta": "El rey huyó a c7. Da jaque mate.",
+        "pistas": [
+          "Tu alfil puede dar jaque desde la casilla donde cayó tu dama.",
+          "La torre de d1 protege d8."
+        ],
+        "exito": "El alfil da mate en d8, protegido por la torre.",
+        "tambien": []
+      }
+    ],
+    "conclusion": "Con piezas desarrolladas y una columna abierta, el rey sin enrocar no se salva."
+  },
+  {
+    "id": "morphy",
+    "orden": 2,
+    "titulo": "La partida de la ópera",
+    "blancas": "Paul Morphy",
+    "negras": "Duque de Brunswick y conde Isouard",
+    "lugar": "París",
+    "anio": 1858,
+    "apertura": "Defensa Philidor",
+    "tema": "Cada jugada saca una pieza.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Morphy.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess PkFEhUGn",
+        "url": "https://lichess.org/study/PkFEhUGn"
+      },
+      {
+        "nombre": "Estudio de Lichess ZvSdNwhf",
+        "url": "https://lichess.org/study/ZvSdNwhf"
+      }
+    ],
+    "intro": "Quizás la partida más usada para enseñar. Las blancas ponen todas sus piezas a trabajar antes de que las negras saquen las suyas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 8,
+        "titulo": "Las negras ceden tiempo",
+        "texto": "Las blancas amenazaban ganar un peón en e5. Las negras cambiaron su alfil por el caballo de f3 para evitarlo.",
+        "marcas": [
+          "f3"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 9,
+        "pregunta": "Capturaron tu caballo. Recaptura con la pieza que ayuda a tu desarrollo.",
+        "pistas": [
+          "Si capturas con el peón, tu enroque queda abierto.",
+          "Captura con la dama."
+        ],
+        "exito": "La dama recaptura y ya está activa. Las blancas tienen una pieza fuera y las negras, ninguna.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 13,
+        "pregunta": "Tu alfil mira a f7. Suma otra pieza y ataca dos peones.",
+        "pistas": [
+          "La dama puede atacar f7 y b7 a la vez.",
+          "Lleva la dama a b3."
+        ],
+        "exito": "La dama y el alfil apuntan a f7, y la dama también ataca b7.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 18,
+        "titulo": "Compara el desarrollo",
+        "texto": "Cuenta las piezas que ya salieron. Las blancas tienen dama, caballo y dos alfiles. Las negras, dama y caballo, y la dama de e7 le cierra el paso a su propio alfil.",
+        "flechas": [
+          "b5c4"
+        ],
+        "marcas": [
+          "f8"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 19,
+        "pregunta": "El peón de b5 ataca a tu alfil. No retrocedas.",
+        "pistas": [
+          "Puedes entregar el caballo por peones y abrir el camino hacia el rey.",
+          "Captura en b5 con el caballo."
+        ],
+        "exito": "Las blancas dan un caballo por dos peones. A cambio, el rey negro queda bajo ataque en el centro.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 23,
+        "pregunta": "El caballo de d7 está clavado. Suma una torre al ataque y pon a salvo a tu rey.",
+        "pistas": [
+          "Una sola jugada hace las dos cosas.",
+          "Enroca largo."
+        ],
+        "exito": "La torre llega a d1 y ataca d7, donde está el caballo clavado.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 25,
+        "pregunta": "Rompe la defensa de d7.",
+        "pistas": [
+          "Tienes más atacantes sobre d7 que el rival defensores libres.",
+          "Captura en d7 con la torre."
+        ],
+        "exito": "Entregas la torre por el caballo, pero la otra pieza negra que recaptura queda clavada.",
+        "tambien": [
+          "Rd5"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 27,
+        "pregunta": "Trae la última pieza.",
+        "pistas": [
+          "Tu torre de h1 todavía no juega.",
+          "Llévala a d1."
+        ],
+        "exito": "Ahora participan todas las piezas blancas. En cambio, el alfil de f8 y la torre de h8 no se han movido.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 31,
+        "pregunta": "Las negras recapturaron en d7 con el caballo. Encuentra el sacrificio final.",
+        "pistas": [
+          "Quieres dar mate con la torre en d8. ¿Quién lo impide?",
+          "Entrega la dama en b8: el caballo tendrá que capturarla."
+        ],
+        "exito": "El caballo está obligado a capturar y deja libre la columna d.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 33,
+        "pregunta": "Da jaque mate.",
+        "pistas": [
+          "Tu torre tiene la columna d libre.",
+          "El alfil de g5 protege d8."
+        ],
+        "exito": "Mate con la torre y el alfil: las únicas dos piezas que le quedaban a las blancas.",
+        "tambien": []
+      }
+    ],
+    "conclusion": "Saca una pieza en cada jugada y abre líneas hacia el rey sin enrocar."
+  },
+  {
+    "id": "gaprindashvili",
+    "orden": 3,
+    "titulo": "El sacrificio en h5",
+    "blancas": "Nona Gaprindashvili",
+    "negras": "Alexander Blagidze",
+    "lugar": "Georgia",
+    "anio": 1963,
+    "apertura": "Defensa Siciliana",
+    "tema": "Atacar f7 antes de que el rival enroque.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "e4 c5 Nc3 Nc6 f4 g6 Bb5 Nd4 Bc4 Bg7 Nge2 e6 Nxd4 cxd4 Ne2 Qh4+ Ng3 Qxf4 d3 Qc7 O-O Ne7 Bg5 Nc6 Nh5 gxh5 Rxf7 Qe5 Rf5 exf5 Qxh5+ Kf8 Qf7#",
+    "fuentes": [
+      {
+        "nombre": "Estudio de Lichess wH2GJgZ8",
+        "url": "https://lichess.org/study/wH2GJgZ8"
+      },
+      {
+        "nombre": "Estudio de Lichess wQadPBpf",
+        "url": "https://lichess.org/study/wQadPBpf"
+      }
+    ],
+    "intro": "Nona Gaprindashvili fue campeona mundial. Aquí entrega un peón, un caballo y una torre para llegar al rey negro. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 8,
+        "titulo": "La defensa Siciliana",
+        "texto": "Las negras respondieron con el peón de c. Las blancas avanzaron el peón de f para atacar por ese lado, y el caballo negro acaba de saltar al centro.",
+        "marcas": [
+          "d4",
+          "f4"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 18,
+        "titulo": "Un peón por tiempo",
+        "texto": "La dama negra dio jaque y capturó un peón en f4. A cambio, la columna f ya no tiene peones blancos y la dama tendrá que volver.",
+        "marcas": [
+          "f4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 19,
+        "pregunta": "Abre paso a tu alfil de c1 y ataca a la dama.",
+        "pistas": [
+          "Mueve el peón que le tapa la diagonal al alfil.",
+          "Avanza el peón de d2 una casilla."
+        ],
+        "exito": "El alfil de c1 ahora ataca a la dama, que debe perder tiempo en huir.",
+        "tambien": [
+          "Qe2",
+          "a4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 21,
+        "pregunta": "Pon a salvo a tu rey y activa una torre.",
+        "pistas": [
+          "Una sola jugada hace las dos cosas.",
+          "Enroca corto."
+        ],
+        "exito": "La torre llega a f1 y mira directo a f7.",
+        "tambien": [
+          "Bb3",
+          "a4"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 26,
+        "titulo": "Un caballo entregado",
+        "texto": "Las blancas entregaron un caballo en h5 para alejar al peón que cuidaba al rey. Con la mejor defensa, Stockfish ve la partida pareja. Pero las negras ya no pueden equivocarse.",
+        "marcas": [
+          "h5",
+          "f7"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 27,
+        "pregunta": "Entra en la posición negra con un sacrificio.",
+        "pistas": [
+          "¿Qué peón defiende solo el rey negro?",
+          "Captura en f7 con la torre."
+        ],
+        "exito": "La torre entra en f7. Si el rey la captura, la dama da jaque en h5.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 29,
+        "pregunta": "La dama negra se fue a e5. Tu torre estorba el jaque en h5: apártala con ganancia de tiempo.",
+        "pistas": [
+          "Busca una casilla de la columna f desde donde la torre ataque a la dama.",
+          "Lleva la torre a f5."
+        ],
+        "exito": "La torre ataca a la dama y abre el camino de la tuya hacia el rey.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 31,
+        "pregunta": "Capturaron tu torre. Da el jaque que decide.",
+        "pistas": [
+          "La diagonal entre h5 y e8 está libre.",
+          "Captura en h5 con la dama."
+        ],
+        "exito": "El rey negro solo puede moverse, y casi no tiene casillas.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 33,
+        "pregunta": "Da jaque mate.",
+        "pistas": [
+          "Tu alfil de c4 protege una casilla junto al rey.",
+          "Lleva la dama a f7."
+        ],
+        "exito": "El alfil protege a la dama y el de g5 le quita la salida por e7.",
+        "tambien": []
+      }
+    ],
+    "conclusion": "Si el rey rival sigue en el centro, abre líneas hacia él."
+  },
+  {
+    "id": "menchik",
+    "orden": 4,
+    "titulo": "Peones contra el rey",
+    "blancas": "Vera Menchik",
+    "negras": "George Thomas",
+    "lugar": "Londres",
+    "anio": 1932,
+    "apertura": "Defensa India de Rey",
+    "tema": "Enroques en lados opuestos.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 e5 Nge2 b6 Qd2 Nc6 d5 Ne7 g4 Nd7 Rg1 a5 O-O-O Nc5 Ng3 Bd7 h4 a4 h5 Qb8 Bh6 Qa7 Bxg7 Kxg7 Nf5+ Nxf5 gxf5 a3 f6+ Kh8 Qh6 axb2+ Kb1 Rg8 hxg6 fxg6 Qxh7+",
+    "fuentes": [
+      {
+        "nombre": "Estudio de Lichess BuUQzwOE",
+        "url": "https://lichess.org/study/BuUQzwOE"
+      },
+      {
+        "nombre": "Estudio de Lichess RYa6Eysv",
+        "url": "https://lichess.org/study/RYa6Eysv"
+      },
+      {
+        "nombre": "Estudio de Lichess o3j8cFE0",
+        "url": "https://lichess.org/study/o3j8cFE0"
+      }
+    ],
+    "intro": "Vera Menchik fue la primera campeona mundial. Aquí cierra el centro y lanza sus peones contra el rey negro. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 10,
+        "titulo": "Un centro ancho",
+        "texto": "Las blancas ocuparon el centro con peones en c4, d4 y e4. Las negras enrocaron enseguida y esperan atacar ese centro después.",
+        "marcas": [
+          "c4",
+          "d4",
+          "e4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 17,
+        "pregunta": "El caballo de c6 ataca tu peón de d4. Gana espacio y échalo.",
+        "pistas": [
+          "Un peón puede atacar al caballo.",
+          "Avanza el peón de d4."
+        ],
+        "exito": "El caballo tiene que irse y el centro queda cerrado. Con el centro cerrado puedes atacar por un lado.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 23,
+        "titulo": "Enroques opuestos",
+        "texto": "Los reyes están en lados distintos. Así, cada bando puede avanzar sus peones contra el rey rival sin descuidar al suyo. Gana quien llega primero.",
+        "flechas": [
+          "h2h4",
+          "g4g5"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 29,
+        "pregunta": "Sigue el ataque con un peón.",
+        "pistas": [
+          "Tu peón de h4 puede seguir avanzando.",
+          "En h5 ataca al peón de g6."
+        ],
+        "exito": "El peón ataca g6 y va a abrir una columna cerca del rey.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 36,
+        "titulo": "El caballo se cambia en f5",
+        "texto": "El caballo blanco saltó a f5 con jaque y las negras lo capturaron. Ahora puedes recapturar con dos peones distintos.",
+        "flechas": [
+          "g4f5",
+          "e4f5"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 37,
+        "pregunta": "Recaptura y abre una columna para tu torre.",
+        "pistas": [
+          "¿Qué torre está detrás de un peón?",
+          "Captura con el peón de g4."
+        ],
+        "exito": "La columna g queda libre para la torre de g1.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 39,
+        "pregunta": "Da jaque con un peón.",
+        "pistas": [
+          "El peón de f5 puede avanzar.",
+          "Avánzalo a f6, junto al rey."
+        ],
+        "exito": "Si el rey captura el peón, la dama entra en g5 con jaque. En la partida, se escondió en la esquina.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 41,
+        "pregunta": "Lleva la dama junto al rey y amenaza mate.",
+        "pistas": [
+          "El peón de f6 protege g7.",
+          "La dama puede llegar a h6."
+        ],
+        "exito": "Amenazas mate en g7, con el apoyo del peón de f6.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 45,
+        "pregunta": "La torre negra defiende g7. Abre otra columna.",
+        "pistas": [
+          "Uno de tus peones puede capturar.",
+          "Captura en g6 con el peón de h5."
+        ],
+        "exito": "Se abre la columna h y la nueva amenaza es capturar en h7.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 47,
+        "pregunta": "Termina con un sacrificio.",
+        "pistas": [
+          "El rey negro está en la esquina, sin salidas.",
+          "Entrega la dama en h7."
+        ],
+        "exito": "Las negras abandonaron: si el rey captura, una torre da mate en h1.",
+        "tambien": []
+      }
+    ],
+    "conclusion": "Con enroques opuestos, avanza tus peones y abre columnas contra el rey rival."
+  },
+  {
+    "id": "polgar",
+    "orden": 5,
+    "titulo": "La columna h",
+    "blancas": "Judit Polgár",
+    "negras": "Ferenc Berkes",
+    "lugar": "Budapest",
+    "anio": 2003,
+    "apertura": "Defensa Francesa",
+    "tema": "Abrir una columna a cualquier precio.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "e4 e6 d4 d5 Nc3 Nf6 Bg5 dxe4 Nxe4 Be7 Bxf6 Bxf6 Nf3 O-O Qd2 Nd7 O-O-O Be7 Bd3 b6 Neg5 h6 Bh7+ Kh8 Be4 hxg5 g4 Rb8 h4 g6 hxg5+ Kg7 Qf4 Bb7 Rh7+ Kxh7 Qh2+ Kg8 Rh1 Bxg5+ Nxg5 Qxg5+ f4 Qxf4+ Qxf4 Bxe4 Qxe4",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/PolgarJ.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess fgUSrnLL",
+        "url": "https://lichess.org/study/fgUSrnLL"
+      },
+      {
+        "nombre": "Estudio de Lichess yHGhQPED",
+        "url": "https://lichess.org/study/yHGhQPED"
+      }
+    ],
+    "intro": "Judit Polgár le ganó a varios campeones mundiales. Aquí entrega dos piezas para abrir la columna h. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 17,
+        "titulo": "Listas para atacar",
+        "texto": "Las blancas enrocaron largo y las negras, corto. Con los reyes en lados distintos, las blancas pueden lanzar sus peones de g y h sin miedo.",
+        "flechas": [
+          "h2h4",
+          "g2g4"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 24,
+        "titulo": "Un caballo atacado",
+        "texto": "El peón de h6 ataca al caballo de g5. En vez de retirarlo, las blancas dieron jaque con el alfil. Ahora hay dos piezas blancas en peligro.",
+        "marcas": [
+          "g5",
+          "h7"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 25,
+        "pregunta": "Salva el alfil y ataca una torre. El caballo se queda.",
+        "pistas": [
+          "El alfil puede volver por la diagonal que va de h7 a b1.",
+          "Desde e4 ataca la torre de a8."
+        ],
+        "exito": "El alfil ataca la torre de a8. Si las negras capturan el caballo, se abre el camino hacia su rey.",
+        "tambien": [
+          "h4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 27,
+        "pregunta": "Capturaron el caballo. Evita que el peón de g5 avance y cierre el paso.",
+        "pistas": [
+          "Quieres abrir la columna h con tu peón. Primero, frena al peón de g5.",
+          "Avanza el peón de g2 dos casillas."
+        ],
+        "exito": "El peón de g5 queda bloqueado. Ahora el avance de tu peón de h abrirá la columna a la fuerza.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 29,
+        "pregunta": "Abre la columna h.",
+        "pistas": [
+          "Tu torre de h1 está detrás de un peón.",
+          "Avanza el peón de h2 dos casillas."
+        ],
+        "exito": "El peón ataca g5. Cuando haya un cambio, la torre de h1 tendrá la columna libre.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 35,
+        "pregunta": "Entrega una torre para traer la dama.",
+        "pistas": [
+          "Tu torre de h1 puede dar jaque.",
+          "Lleva la torre a h7, con jaque."
+        ],
+        "exito": "Si el rey captura, la dama llega a la columna h con jaque.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 37,
+        "pregunta": "El rey capturó la torre. Sigue con jaque.",
+        "pistas": [
+          "La dama puede llegar a la columna h.",
+          "Llévala a h2."
+        ],
+        "exito": "La dama da jaque y le deja sitio a la otra torre.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 39,
+        "pregunta": "Trae la última pieza.",
+        "pistas": [
+          "Tu torre de d1 puede llegar a la columna h.",
+          "Ponla en h1, detrás de la dama."
+        ],
+        "exito": "Amenazas mate en la columna h. Las negras tienen que entregar piezas para evitarlo.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 47,
+        "titulo": "El final de la partida",
+        "texto": "Las negras abandonaron. Tienen dos torres y un caballo contra dama y torre, pero su rey sigue expuesto en la columna h.",
+        "flechas": [
+          "h1h8"
+        ]
+      }
+    ],
+    "conclusion": "Abre la columna del rey y lleva ahí la dama y las torres."
+  },
+  {
+    "id": "anderssen",
+    "orden": 6,
+    "titulo": "La siempreviva",
+    "blancas": "Adolf Anderssen",
+    "negras": "Jean Dufresne",
+    "lugar": "Berlín",
+    "anio": 1852,
+    "apertura": "Gambito Evans",
+    "tema": "Jaques que no dan tiempo.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Anderssen.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess R0BamKjN",
+        "url": "https://lichess.org/study/R0BamKjN"
+      },
+      {
+        "nombre": "Estudio de Lichess O2SZpbQC",
+        "url": "https://lichess.org/study/O2SZpbQC"
+      }
+    ],
+    "intro": "Una de las partidas de ataque más conocidas. Las blancas entregan casi todo y rematan con cinco jaques seguidos. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 8,
+        "titulo": "El gambito Evans",
+        "texto": "Las blancas dejaron que el alfil capturara un peón en b4. Entregar un peón en la apertura para ganar tiempo se llama {t:gambito}.",
+        "marcas": [
+          "b4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 9,
+        "pregunta": "Ataca al alfil y prepara tu centro.",
+        "pistas": [
+          "Un peón puede hacer las dos cosas.",
+          "Avanza el peón de c2 una casilla."
+        ],
+        "exito": "El alfil tiene que moverse otra vez, y el peón de c3 apoya el avance a d4.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 17,
+        "pregunta": "La dama negra defiende f7 desde f6. Ataca a la dama.",
+        "pistas": [
+          "Un peón puede atacarla.",
+          "Avanza el peón de e4."
+        ],
+        "exito": "La dama pierde tiempo. Si el caballo captura el peón, la torre puede clavarlo desde e1.",
+        "tambien": [
+          "Re1"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 29,
+        "pregunta": "Lleva al ataque la pieza que falta.",
+        "pistas": [
+          "Tu caballo de d2 todavía no participa.",
+          "Llévalo a e4."
+        ],
+        "exito": "El caballo llega al centro, cerca del rey negro, que sigue en e8.",
+        "tambien": [
+          "Rad1"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 37,
+        "titulo": "Qué opina el motor",
+        "texto": "Las blancas ya entregaron un caballo. Con la mejor defensa, Stockfish ve la posición pareja. En la partida, las negras capturaron en f3 y amenazaron mate en g2.",
+        "flechas": [
+          "h5f3"
+        ],
+        "marcas": [
+          "g2"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 39,
+        "pregunta": "Las negras amenazan mate en g2. Responde con un jaque.",
+        "pistas": [
+          "Si no das jaque, pierdes. Mira la columna e.",
+          "Captura en e7 con la torre."
+        ],
+        "exito": "El jaque no les da tiempo a las negras para dar mate.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 41,
+        "pregunta": "Entrega la dama.",
+        "pistas": [
+          "La torre de d1 está detrás de tu alfil, frente a d7.",
+          "Captura en d7 con la dama."
+        ],
+        "exito": "El rey captura y queda en la columna de tu torre.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 43,
+        "pregunta": "Da jaque doble.",
+        "pistas": [
+          "Si el alfil de d3 se aparta con jaque, la torre también da jaque.",
+          "Lleva el alfil a f5."
+        ],
+        "exito": "Dan jaque el alfil y la torre: el rey tiene que moverse.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 47,
+        "pregunta": "Da jaque mate.",
+        "pistas": [
+          "Tu peón de f6 protege una casilla junto al rey.",
+          "Captura en e7 con el alfil de a3."
+        ],
+        "exito": "El peón protege al alfil y el otro alfil cubre e8.",
+        "tambien": []
+      }
+    ],
+    "conclusion": "Si el rival amenaza mate, busca jaques: no le dan tiempo."
+  },
+  {
+    "id": "smyslov",
+    "orden": 7,
+    "titulo": "El dueño de d5",
+    "blancas": "Vasili Smyslov",
+    "negras": "Iosif Rudakovsky",
+    "lugar": "Moscú",
+    "anio": 1945,
+    "apertura": "Defensa Siciliana",
+    "tema": "Un caballo que nadie puede echar.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 Qc7 Qe1 Nxd4 Bxd4 e5 Be3 Be6 f5 Bc4 Bxc4 Qxc4 Bg5 Rfe8 Bxf6 Bxf6 Nd5 Bd8 c3 b5 b3 Qc5+ Kh1 Rc8 Rf3 Kh8 f6 gxf6 Qh4 Rg8 Nxf6 Rg7 Rg3 Bxf6 Qxf6 Rg8 Rd1 d5 Rxg7",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Smyslov.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess x7HBN5qc",
+        "url": "https://lichess.org/study/x7HBN5qc"
+      }
+    ],
+    "intro": "Smyslov fue campeón mundial. Aquí cambia, una por una, las piezas que cuidan una casilla, y pone ahí un caballo. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 22,
+        "titulo": "Una casilla sin guardián",
+        "texto": "El peón negro avanzó a e5 y ataca. Pero ahora ningún peón negro puede defender d5. Un caballo blanco podría instalarse ahí.",
+        "marcas": [
+          "d5"
+        ],
+        "flechas": [
+          "c3d5"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 25,
+        "pregunta": "El alfil de e6 cuida d5. Atácalo y gana espacio.",
+        "pistas": [
+          "Un peón puede atacar al alfil.",
+          "Avanza el peón de f4."
+        ],
+        "exito": "El alfil tiene que decidir. Es una de las piezas que cuidan d5.",
+        "tambien": [
+          "Bd3",
+          "Kh1",
+          "Qg3",
+          "Rd1"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 27,
+        "pregunta": "El alfil negro saltó a c4. Cambia al guardián de d5.",
+        "pistas": [
+          "Tu alfil de e2 puede capturarlo.",
+          "Captura en c4."
+        ],
+        "exito": "Desaparece un defensor de d5. Queda el caballo de f6.",
+        "tambien": [
+          "Bf2",
+          "Bg5",
+          "Kh1",
+          "Rd1"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 31,
+        "pregunta": "Elimina al otro defensor de d5.",
+        "pistas": [
+          "El caballo de f6 cuida d5.",
+          "Captura en f6 con el alfil."
+        ],
+        "exito": "Las negras ya no tienen alfil de casillas claras ni caballos: ninguna pieza menor puede cuidar d5.",
+        "tambien": [
+          "Kh1",
+          "Rd1",
+          "Rf3"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 33,
+        "pregunta": "Ocupa la casilla.",
+        "pistas": [
+          "Es la meta de todos los cambios anteriores.",
+          "Lleva el caballo de c3 a d5."
+        ],
+        "exito": "Nadie puede echar al caballo con ventaja, y desde ahí amenaza saltar a c7.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 42,
+        "titulo": "Compara las piezas menores",
+        "texto": "El caballo de d5 domina el centro. El alfil de d8 solo defiende. Con esa diferencia, las blancas llevan sus piezas hacia el rey.",
+        "marcas": [
+          "d5",
+          "d8"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 43,
+        "pregunta": "Rompe el escudo del rey negro.",
+        "pistas": [
+          "Un peón puede avanzar y atacar g7.",
+          "Avanza el peón de f5."
+        ],
+        "exito": "El peón se entrega para abrir el enroque. Después, la dama llega a h4.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 47,
+        "pregunta": "El caballo entra en el ataque.",
+        "pistas": [
+          "Tu dama de h4 mira a h7.",
+          "Captura en f6 con el caballo."
+        ],
+        "exito": "Amenazas mate en h7, y el caballo también ataca la torre de g8.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 55,
+        "titulo": "El final de la partida",
+        "texto": "Las negras abandonaron. Si capturan en g7, la otra torre blanca captura en d5, ataca a la dama y después entra en d8.",
+        "flechas": [
+          "d1d5"
+        ]
+      }
+    ],
+    "conclusion": "Cambia las piezas que cuidan una casilla y pon ahí tu caballo."
+  },
+  {
+    "id": "botvinnik",
+    "orden": 8,
+    "titulo": "El peón pasado",
+    "blancas": "Mijaíl Botvinnik",
+    "negras": "José Raúl Capablanca",
+    "lugar": "Torneo AVRO, Países Bajos",
+    "anio": 1938,
+    "apertura": "Defensa Nimzoindia",
+    "tema": "Entregar piezas para coronar.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Botvinnik.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess RWw8lYTY",
+        "url": "https://lichess.org/study/RWw8lYTY"
+      },
+      {
+        "nombre": "Estudio de Lichess 2AQkukFx",
+        "url": "https://lichess.org/study/2AQkukFx"
+      }
+    ],
+    "intro": "Dos campeones mundiales. Las blancas dejan que les capturen un peón lejos y avanzan por el centro. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 28,
+        "titulo": "Cada bando en su lado",
+        "texto": "Las negras ganaron espacio con el peón de c4 y van a atacar tu peón de a4. Las blancas preparan otra cosa: avanzar el peón de e3.",
+        "marcas": [
+          "a4"
+        ],
+        "flechas": [
+          "e3e4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 35,
+        "pregunta": "Prepara el avance de tu peón de e3.",
+        "pistas": [
+          "Otro peón puede apoyar la casilla e4.",
+          "Avanza el peón de f2 una casilla."
+        ],
+        "exito": "El peón de f3 apoya el avance a e4. Las blancas aceptan perder el peón de a4.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 37,
+        "pregunta": "Es el momento de avanzar por el centro.",
+        "pistas": [
+          "La jugada anterior la preparó.",
+          "Avanza el peón de e3."
+        ],
+        "exito": "El centro blanco se pone en marcha mientras las piezas negras van por un peón lejano.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 44,
+        "titulo": "El caballo quedó lejos",
+        "texto": "Las negras ganaron el peón de a4, pero su dama y su caballo están lejos del rey. Las blancas tienen casi todas sus piezas cerca de él.",
+        "marcas": [
+          "a4",
+          "b3"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 47,
+        "pregunta": "Abre líneas hacia el rey negro.",
+        "pistas": [
+          "Tu peón de f4 puede avanzar.",
+          "Llévalo a f5."
+        ],
+        "exito": "El peón ataca g6 y le abre la columna f a tu dama.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 51,
+        "pregunta": "Las torres se miran en la columna e. Ofrece el cambio en una casilla mejor.",
+        "pistas": [
+          "Si capturan tu torre, tu peón de f5 puede recapturar.",
+          "Lleva la torre a e6."
+        ],
+        "exito": "Si las negras capturan, tu peón recaptura en e6 y ya ningún peón negro podrá frenarlo.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 59,
+        "pregunta": "La dama negra frena tu peón de e6. Oblígala a irse.",
+        "pistas": [
+          "Puedes ofrecerle una pieza.",
+          "Entrega el alfil en a3."
+        ],
+        "exito": "Si la dama captura el alfil, deja de frenar al peón. Es una {t:desviacion|desviación}.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 61,
+        "pregunta": "La dama se fue. Abre el camino de la tuya con otro sacrificio.",
+        "pistas": [
+          "Tu caballo puede dar jaque.",
+          "Entrega el caballo en h5."
+        ],
+        "exito": "El peón de g6 captura y deja libre g5 para el jaque de tu dama.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 67,
+        "pregunta": "Tu dama ya domina al rey. ¿Qué pieza decide?",
+        "pistas": [
+          "No es la dama: es el peón.",
+          "Avanza el peón de e6."
+        ],
+        "exito": "El peón queda a una casilla de coronar. Las negras solo pueden dar jaques.",
+        "tambien": [
+          "Qd8+",
+          "Qf7+",
+          "Qg5+"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 81,
+        "titulo": "El rey escapa de los jaques",
+        "texto": "El rey blanco caminó hasta h5. Las negras abandonaron: se acabaron los jaques buenos y el peón va a coronar.",
+        "flechas": [
+          "e7e8"
+        ],
+        "marcas": [
+          "h5"
+        ]
+      }
+    ],
+    "conclusion": "Un peón pasado a punto de coronar puede valer más que dos piezas."
+  },
+  {
+    "id": "fischer",
+    "orden": 9,
+    "titulo": "Los peones colgantes",
+    "blancas": "Bobby Fischer",
+    "negras": "Boris Spassky",
+    "lugar": "Reikiavik, 6.ª partida del Campeonato Mundial",
+    "anio": 1972,
+    "apertura": "Gambito de dama rehusado",
+    "tema": "Presionar peones débiles y luego atacar.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qa4 c5 Qa3 Rc8 Bb5 a6 dxc5 bxc5 O-O Ra7 Be2 Nd7 Nd4 Qf8 Nxe6 fxe6 e4 d4 f4 Qe7 e5 Rb8 Bc4 Kh8 Qh3 Nf8 b3 a5 f5 exf5 Rxf5 Nh7 Rcf1 Qd8 Qg3 Re7 h4 Rbb7 e6 Rbc7 Qe5 Qe8 a4 Qd8 R1f2 Qe8 R2f3 Qd8 Bd3 Qe8 Qe4 Nf6 Rxf6 gxf6 Rxf6 Kg8 Bc4 Kh8 Qf4",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Fischer.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess ZaRauT4A",
+        "url": "https://lichess.org/study/ZaRauT4A"
+      },
+      {
+        "nombre": "Estudio de Lichess 5i9apPdn",
+        "url": "https://lichess.org/study/5i9apPdn"
+      }
+    ],
+    "intro": "La sexta partida del campeonato mundial de 1972. Las blancas ganan sin prisa: primero los peones débiles, después el rey. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 14,
+        "titulo": "Una apertura del nivel 3",
+        "texto": "Es el gambito de dama rehusado. Las negras avanzaron el peón de b para sacar el alfil de c8 por b7.",
+        "marcas": [
+          "b6"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 30,
+        "titulo": "Dos peones sin vecinos",
+        "texto": "Los peones de c5 y d5 están juntos, pero no tienen compañeros en las columnas b y e que los defiendan. Controlan el centro y también son un blanco fijo.",
+        "marcas": [
+          "c5",
+          "d5"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 37,
+        "pregunta": "Tu caballo puede cambiarse por un alfil y dejar un peón débil.",
+        "pistas": [
+          "El alfil de e6 defiende d5.",
+          "Captura en e6."
+        ],
+        "exito": "Las negras recapturan con el peón de f. Ese peón queda débil en e6 y el rey pierde un escudo.",
+        "tambien": [
+          "Nb3",
+          "Qc3"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 41,
+        "pregunta": "Usa tus peones del lado del rey.",
+        "pistas": [
+          "Tu peón de e4 necesita un compañero al lado.",
+          "Avanza el peón de f2 dos casillas."
+        ],
+        "exito": "Los peones de e4 y f4 avanzan juntos. Apoyan el ataque y le quitan casillas al caballo.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 45,
+        "titulo": "Alfil contra caballo",
+        "texto": "El alfil llegó a c4 y apunta al peón de e6. El caballo negro no encuentra una buena casilla: tus peones le quitan las del centro.",
+        "flechas": [
+          "c4e6"
+        ],
+        "marcas": [
+          "d7"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 53,
+        "pregunta": "Capturaron en f5. Abre una columna para tus torres.",
+        "pistas": [
+          "Una torre puede recapturar.",
+          "Captura en f5 con la torre."
+        ],
+        "exito": "La torre entra por la columna f y el peón de e5 ya no tiene peones negros por delante.",
+        "tambien": [
+          "Qxf5",
+          "Rce1"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 61,
+        "pregunta": "Avanza tu mejor peón.",
+        "pistas": [
+          "Ningún peón negro puede frenar al de e5.",
+          "Llévalo a e6."
+        ],
+        "exito": "El alfil lo protege. Las piezas negras quedan apretadas en las últimas filas.",
+        "tambien": [
+          "Qd3",
+          "Qf4",
+          "Qg6",
+          "R5f4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 75,
+        "pregunta": "El caballo de f6 es la última defensa del rey. Elimínalo.",
+        "pistas": [
+          "Una torre puede entregarse por el caballo.",
+          "Captura en f6 con la torre."
+        ],
+        "exito": "Las negras recapturan y el rey se queda sin escudo de peones.",
+        "tambien": [
+          "Qf4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 77,
+        "pregunta": "Entra con la otra torre.",
+        "pistas": [
+          "La torre de f3 tiene la columna libre.",
+          "Captura en f6."
+        ],
+        "exito": "La torre ataca h6, y la dama y el alfil apuntan al rey.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 81,
+        "titulo": "El final de la partida",
+        "texto": "Las negras abandonaron. La dama y la torre dominan la columna f, y el rey no tiene quién lo defienda.",
+        "flechas": [
+          "f6f8"
+        ]
+      }
+    ],
+    "conclusion": "Primero ataca los peones débiles; cuando el rival se encoge, ataca al rey."
+  },
+  {
+    "id": "capablanca",
+    "orden": 10,
+    "titulo": "El rey también ataca",
+    "blancas": "José Raúl Capablanca",
+    "negras": "Savielly Tartakower",
+    "lugar": "Nueva York",
+    "anio": 1924,
+    "apertura": "Defensa Holandesa",
+    "tema": "Torre en la séptima y rey activo.",
+    "resultado": "1-0",
+    "bando": "w",
+    "jugadas": "d4 e6 Nf3 f5 c4 Nf6 Bg5 Be7 Nc3 O-O e3 b6 Bd3 Bb7 O-O Qe8 Qe2 Ne4 Bxe7 Nxc3 bxc3 Qxe7 a4 Bxf3 Qxf3 Nc6 Rfb1 Rae8 Qh3 Rf6 f4 Na5 Qf3 d6 Re1 Qd7 e4 fxe4 Qxe4 g6 g3 Kf8 Kg2 Rf7 h4 d5 cxd5 exd5 Qxe8+ Qxe8 Rxe8+ Kxe8 h5 Rf6 hxg6 hxg6 Rh1 Kf8 Rh7 Rc6 g4 Nc4 g5 Ne3+ Kf3 Nf5 Bxf5 gxf5 Kg3 Rxc3+ Kh4 Rf3 g6 Rxf4+ Kg5 Re4 Kf6 Kg8 Rg7+ Kh8 Rxc7 Re8 Kxf5 Re4 Kf6 Rf4+ Ke5 Rg4 g7+ Kg8 Rxa7 Rg1 Kxd5 Rc1 Kd6 Rc2 d5 Rc1 Rc7 Ra1 Kc6 Rxa4 d6",
+    "fuentes": [
+      {
+        "nombre": "PGN Mentor",
+        "url": "https://www.pgnmentor.com/players/Capablanca.zip"
+      },
+      {
+        "nombre": "Estudio de Lichess DKPz4ATi",
+        "url": "https://lichess.org/study/DKPz4ATi"
+      },
+      {
+        "nombre": "Estudio de Lichess 5eZd8V2k",
+        "url": "https://lichess.org/study/5eZd8V2k"
+      }
+    ],
+    "intro": "Un final de torres muy estudiado. Las blancas entregan dos peones para que su rey llegue al frente. Juega con las blancas.",
+    "paradas": [
+      {
+        "tipo": "nota",
+        "tras": 26,
+        "titulo": "La estructura",
+        "texto": "Las blancas tienen {t:peones-doblados|peones doblados} en la columna c, pero un centro fuerte. No hay ataque directo: la partida se decidirá en el final.",
+        "marcas": [
+          "c3",
+          "c4",
+          "d4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 49,
+        "pregunta": "Las negras atacaron tu dama con el peón de d5. Cambia todo en la columna e.",
+        "pistas": [
+          "La torre negra de e8 está defendida, pero tú tienes dos piezas en esa columna.",
+          "Captura en e8 con la dama, con jaque."
+        ],
+        "exito": "Caen las damas y un par de torres. Queda un final con tu alfil activo contra un caballo en el borde.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 53,
+        "pregunta": "Abre una columna para tu torre.",
+        "pistas": [
+          "Tu peón de h4 puede atacar al de g6.",
+          "Avanza el peón a h5."
+        ],
+        "exito": "Después del cambio, la columna h queda abierta.",
+        "tambien": [
+          "Kf2",
+          "Kf3",
+          "Re1+",
+          "Rh1"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 57,
+        "pregunta": "Usa la columna que abriste.",
+        "pistas": [
+          "Tu torre está en a1.",
+          "Llévala a h1."
+        ],
+        "exito": "La torre apunta a la séptima fila.",
+        "tambien": [
+          "Bb5+",
+          "Kf3",
+          "Kh3",
+          "g4"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 59,
+        "pregunta": "Entra en el campo rival.",
+        "pistas": [
+          "Avanza por la columna abierta.",
+          "Lleva la torre a h7."
+        ],
+        "exito": "La torre en la {t:septima|séptima fila} encierra al rey y ataca los peones.",
+        "tambien": [
+          "Bb5",
+          "Rh8+"
+        ]
+      },
+      {
+        "tipo": "nota",
+        "tras": 68,
+        "titulo": "Cuenta los peones",
+        "texto": "La torre negra va a capturar en c3. Las blancas no lo defienden: tienen un {t:peon-pasado|peón pasado} en g5 y quieren que su rey lo acompañe.",
+        "flechas": [
+          "c6c3"
+        ],
+        "marcas": [
+          "g5"
+        ]
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 69,
+        "pregunta": "Acerca tu rey al peón pasado, aunque pierdas un peón.",
+        "pistas": [
+          "El rey quiere llegar a h4 y g5.",
+          "Llévalo a g3."
+        ],
+        "exito": "Las negras capturan en c3 con jaque, pero tu rey sigue su camino.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 73,
+        "pregunta": "Avanza tu mejor peón.",
+        "pistas": [
+          "No defiendas el de f4.",
+          "Avanza el peón de g5."
+        ],
+        "exito": "Otro peón entregado. A cambio, el tuyo está a dos pasos de coronar.",
+        "tambien": []
+      },
+      {
+        "tipo": "adivina",
+        "jugada": 77,
+        "pregunta": "Hay un peón negro en f5 que puedes capturar. Encuentra algo mejor.",
+        "pistas": [
+          "Ese peón protege a tu rey de los jaques.",
+          "Lleva el rey a f6."
+        ],
+        "exito": "El rey apoya el peón y amenaza mate con la torre. El peón negro de f5 le sirve de escudo.",
+        "tambien": []
+      },
+      {
+        "tipo": "nota",
+        "tras": 103,
+        "titulo": "El final de la partida",
+        "texto": "Las blancas recuperaron los peones y tienen dos pasados. Las negras abandonaron: su torre no puede frenar a los dos.",
+        "marcas": [
+          "d6",
+          "g7"
+        ]
+      }
+    ],
+    "conclusion": "En el final, el rey activo vale más que uno o dos peones."
+  }
+]

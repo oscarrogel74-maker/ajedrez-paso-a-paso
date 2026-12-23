@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { huella, lecciones, posiciones } from '../../content/index.ts';
 import { registrarAvance, registrarIntento } from '../../data/db.ts';
+import { inicioDe } from '../../domain/board.ts';
 import { avanzarLeccion, ejercicioDe, retomarLeccion, type AccionLeccion, type CtxLeccion, type LeccionRun } from '../../domain/lesson.ts';
-import type { Leccion as TLeccion } from '../../domain/schema.ts';
+import type { Intento } from '../../data/types.ts';
+import type { Leccion as TLeccion, Posicion } from '../../domain/schema.ts';
 import { Tablero } from '../board/Tablero.tsx';
 import { Pieza } from '../board/Pieza.tsx';
 import { BotonesEjercicio } from '../components/Botones.tsx';
-import { Ejercitar } from '../components/Ejercitar.tsx';
+import { Ejercitar, useCamino } from '../components/Ejercitar.tsx';
 import { Bocina, Cerrar } from '../components/Marco.tsx';
 import { Texto } from '../components/Texto.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
@@ -24,14 +26,39 @@ function proporcion(l: TLeccion, run: LeccionRun): number {
 export function Leccion({ id }: { id: string }) {
   const leccion = lecciones.find((l) => l.id === id);
   if (!leccion) return <main className="contenido"><h1>Esta lección no existe</h1><a className="boton" href="#/">Volver al inicio</a></main>;
-  return <SiAbierto nivel={leccion.nivel}><Reproductor key={id} leccion={leccion} /></SiAbierto>;
+  return <SiAbierto nivel={leccion.nivel}><DeNivel key={id} leccion={leccion} /></SiAbierto>;
 }
 
-function Reproductor({ leccion }: { leccion: TLeccion }) {
+function DeNivel({ leccion }: { leccion: TLeccion }) {
+  const version = useMemo(() => huella(leccion), [leccion]);
+  const { recargar } = useEstado();
+  const siguiente = lecciones.find((l) => l.audience === leccion.audience && l.nivel === leccion.nivel && l.orden === leccion.orden + 1);
+  return (
+    <Reproductor leccion={leccion} posiciones={posiciones} version={version} clave={`leccion:${leccion.id}`} origen="leccion" seguir={
+      siguiente
+        ? <button type="button" className="boton" onClick={() => void recargar().then(() => ir(`leccion/${siguiente.id}`))}>Siguiente: {siguiente.titulo}</button>
+        : <button type="button" className="boton" onClick={() => void recargar().then(() => ir(`examen/${leccion.nivel}`))}>Hacer el examen del nivel</button>
+    } />
+  );
+}
+
+/** Pantallas de una lección o de una partida modelo, con guardado después de cada acción. */
+export function Reproductor({ leccion, posiciones, version, clave, origen, seguir, tramos, volver = '' }: {
+  leccion: TLeccion;
+  posiciones: Map<string, Posicion>;
+  version: string;
+  clave: string;
+  origen: Intento['origen'];
+  /** Botón principal de la última pantalla. */
+  seguir: ReactNode;
+  /** Jugadas de la partida que se muestran antes de cada pantalla. */
+  tramos?: Map<string, string>;
+  /** Ruta a la que se sale. */
+  volver?: string;
+}) {
   const perfil = usePerfil();
   const { recargar } = useEstado();
-  const clave = `leccion:${leccion.id}`;
-  const ctx = useMemo<CtxLeccion>(() => ({ leccion, version: huella(leccion), posiciones }), [leccion]);
+  const ctx = useMemo<CtxLeccion>(() => ({ leccion, version, posiciones }), [leccion, version, posiciones]);
   const titulo = useRef<HTMLHeadingElement>(null);
   const primera = useRef(true);
   const pausa = usePausaSugerida(perfil.ajustes.minutos);
@@ -42,7 +69,7 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
     reducir: (r, a) => avanzarLeccion(ctx, r, a),
     alCambiar: (antes, despues) => {
       for (const [ejercicioId, r] of Object.entries(despues.resultados))
-        if (!antes.resultados[ejercicioId]) void registrarIntento({ perfilId: perfil.id, ejercicioId, tema: leccion.concepto, origen: 'leccion', ...r });
+        if (!antes.resultados[ejercicioId]) void registrarIntento({ perfilId: perfil.id, ejercicioId, tema: leccion.concepto, origen, ...r });
       const termino = despues.pasoId === 'fin';
       if (termino && antes.pasoId !== 'fin') void registrarAvance(perfil.id, clave, proporcion(leccion, despues), true);
       return !termino;
@@ -66,8 +93,7 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
 
   if (!run || !paso) return <main className="contenido" aria-busy="true" />;
 
-  const salir = () => { callar(); void recargar().then(() => ir('')); };
-  const siguienteLeccion = lecciones.find((l) => l.audience === leccion.audience && l.nivel === leccion.nivel && l.orden === leccion.orden + 1);
+  const salir = () => { callar(); void recargar().then(() => ir(volver)); };
   const cabecera = (
     <header className="cabecera cabecera-leccion">
       <button type="button" className="volver" onClick={salir}><Cerrar />Guardar y salir</button>
@@ -89,6 +115,8 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
     </div>
   );
 
+  const jugadas = tramos?.has(paso.id) && <p className="tramo"><span className="solo-lector">Jugadas: </span><Texto plano>{tramos.get(paso.id)!}</Texto></p>;
+
   if (paso.tipo === 'conclusion') {
     return (
       <>
@@ -98,10 +126,8 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
           <h1 ref={titulo} tabIndex={-1}><Texto plano>{paso.texto}</Texto></h1>
           <p>Terminaste «{leccion.titulo}».</p>
           <div className="acciones">
-            {siguienteLeccion
-              ? <button type="button" className="boton" onClick={() => void recargar().then(() => ir(`leccion/${siguienteLeccion.id}`))}>Siguiente: {siguienteLeccion.titulo}</button>
-              : <button type="button" className="boton" onClick={() => void recargar().then(() => ir(`examen/${leccion.nivel}`))}>Hacer el examen del nivel</button>}
-            <button type="button" className="boton boton-suave" onClick={salir}>Volver al inicio</button>
+            {seguir}
+            <button type="button" className="boton boton-suave" onClick={salir}>{volver ? 'Ver todas las partidas' : 'Volver al inicio'}</button>
           </div>
           {aviso}
         </main>
@@ -115,10 +141,11 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
         {cabecera}
         <main className="pantalla">
           <div className="pantalla-tablero">
-            <Tablero fen={run.paso.fen} modo="ver" etiqueta={paso.titulo} ultima={run.paso.ultima} marcas={paso.marcas ?? []} flechas={paso.flechas ?? []} />
+            <Ver key={paso.id} pos={posiciones.get(paso.posicion)!} etiqueta={paso.titulo} bando={leccion.bando} marcas={paso.marcas ?? []} flechas={paso.flechas ?? []} />
           </div>
           <div className="pantalla-panel">
             <h1 ref={titulo} tabIndex={-1}>{paso.titulo}</h1>
+            {jugadas}
             <p className="explicacion"><Texto>{paso.texto}</Texto></p>
             <div className="pie">
               {aviso}
@@ -144,10 +171,20 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
     <>
       {cabecera}
       <main>
-        <Ejercitar key={paso.id} ej={ej!} pos={pos} run={r} despachar={despachar} pie={pie}
-          titulo={<h1 ref={titulo} tabIndex={-1}>{paso.tipo === 'practica' ? paso.titulo : `Ejercicio ${nEj} de ${totalEj}`}</h1>}
+        <Ejercitar key={paso.id} ej={ej!} pos={pos} run={r} despachar={despachar} pie={pie} bando={leccion.bando}
+          titulo={<><h1 ref={titulo} tabIndex={-1}>{paso.tipo === 'practica' ? paso.titulo : origen === 'partida' ? `Adivina la jugada ${nEj} de ${totalEj}` : `Ejercicio ${nEj} de ${totalEj}`}</h1>{jugadas}</>}
           {...(paso.tipo === 'practica' ? { texto: paso.texto } : {})} />
       </main>
     </>
+  );
+}
+
+/** Tablero de una explicación. En las partidas, antes pasan las jugadas que llevan hasta aquí. */
+function Ver({ pos, etiqueta, bando, marcas, flechas }: { pos: Posicion; etiqueta: string; bando?: 'w' | 'b' | undefined; marcas: string[]; flechas: string[] }) {
+  const { fen, ultima } = inicioDe(pos);
+  const camino = useCamino(pos.antes?.length ? [...pos.antes, pos.fen] : undefined);
+  return (
+    <Tablero fen={camino ?? fen} modo="ver" orientacion={bando === 'b' ? 'black' : 'white'} etiqueta={etiqueta}
+      ultima={camino ? null : ultima} marcas={camino ? [] : marcas} flechas={camino ? [] : flechas} />
   );
 }

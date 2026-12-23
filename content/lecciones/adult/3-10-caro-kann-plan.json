@@ -1,0 +1,181 @@
+{
+  "id": "3-10-caro-kann-plan",
+  "concepto": "caro-kann-plan",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 10,
+  "titulo": "Caro-Kann: planes y una trampa",
+  "corto": "Caro-Kann 2",
+  "pieza": "bB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Lee la estructura",
+      "texto": "Cambiaste tu peón de d por el peón de e de las blancas. Cada bando tiene ahora una columna semiabierta.",
+      "ejercicio": {
+        "id": "n3l10-p1",
+        "tema": "caro-kann-plan",
+        "posicion": "caro-7p",
+        "enunciado": "¿Qué columna está semiabierta para las negras?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna c",
+            "La columna d",
+            "La columna e"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "b",
+            "valores": [
+              "c",
+              "d",
+              "e"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca la columna sin peones negros.",
+          "Tu peón de d capturó en e4 y desapareció."
+        ],
+        "exito": "En la columna d solo queda el peón blanco de d4. Ahí presionan tus piezas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "La estructura y tu plan",
+      "texto": "Tus peones de c6 y e6 son una pared contra el centro blanco. Tu plan: terminar el desarrollo, enrocar y después atacar d4 con el peón de c.",
+      "posicion": "caro-plan-0",
+      "flechas": [
+        "c6c5"
+      ],
+      "marcas": [
+        "c6",
+        "e6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l10-e1",
+        "tema": "caro-kann-plan",
+        "posicion": "caro-plan",
+        "enunciado": "Ya enrocaste. Ataca el centro con un peón.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "ruptura"
+          },
+          "soluciones": [
+            "c5"
+          ]
+        },
+        "pistas": [
+          "Tu objetivo es el peón de d4.",
+          "Avanza el peón de c6."
+        ],
+        "exito": "Si cambian, tus piezas ganan líneas. Si no, sigues presionando d4."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El plan de las blancas",
+      "texto": "Las blancas tienen más espacio. Quieren poner un caballo en e5 y avanzar los peones cerca de tu rey. Por eso conviene atacar el centro a tiempo.",
+      "posicion": "caro-plan-0",
+      "flechas": [
+        "f3e5"
+      ],
+      "marcas": [
+        "h5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l10-e2",
+        "tema": "caro-kann-plan",
+        "posicion": "caro-qe2",
+        "enunciado": "En otra variante, la dama blanca fue a e2. ¿Hay una amenaza?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí, amenazan mate",
+            "No, puedes jugar tranquilo"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "amenaza-mate",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "Mira qué casillas junto a tu rey ataca el caballo de e4.",
+          "Tu peón de e7 está frente a la dama blanca."
+        ],
+        "exito": "El caballo amenaza dar mate en d6: el peón de e7 no puede capturar, porque está clavado."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l10-e3",
+        "tema": "caro-kann-plan",
+        "posicion": "caro-qe2-2",
+        "enunciado": "Las negras no lo vieron y sacaron el caballo. Mira cómo castigan las blancas: da jaque mate.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Nd6#"
+          ]
+        },
+        "pistas": [
+          "El peón de e7 está clavado por la dama.",
+          "Lleva el caballo a d6."
+        ],
+        "exito": "Mate ahogado por sus propias piezas. Antes de sacar un caballo, mira la columna e."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l10-e4",
+        "tema": "caro-kann-plan",
+        "posicion": "li-0vjmn",
+        "enunciado": "Partida real, con negras. El alfil de a4 no tiene defensa. Gánalo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b6b4",
+            "d1d2",
+            "b4a4"
+          ]
+        },
+        "pistas": [
+          "Un jaque puede atacar también al alfil.",
+          "Da jaque con la dama en b4."
+        ],
+        "exito": "Jaque y ataque al alfil: otra vez una pieza suelta que cae."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Primero solidez, luego ataca d4 con el peón de c."
+    }
+  ],
+  "bando": "b"
+}

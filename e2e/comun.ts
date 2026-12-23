@@ -1,9 +1,9 @@
 /** Lo que comparten las pruebas en navegador. Necesitan Playwright con Chromium instalado; no es dependencia del proyecto. */
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import type { Jugada } from '../src/domain/board.ts';
+import { inicioDe, type Jugada } from '../src/domain/board.ts';
 import { siguienteJugada, solucionDe } from '../src/domain/judge.ts';
-import type { Ejercicio } from '../src/domain/schema.ts';
+import type { Ejercicio, Posicion } from '../src/domain/schema.ts';
 import { avanzarPaso, iniciarPaso } from '../src/domain/step.ts';
 import { leerContenido } from '../scripts/validar/leer.ts';
 
@@ -12,7 +12,6 @@ export const URL_APP = process.env['APP'] ?? 'http://localhost:4173/';
 export const { contenido } = leerContenido(join(import.meta.dirname, '../content'));
 export const { posiciones } = contenido;
 export const enunciados = new Map(contenido.examenes.flatMap((e) => e.secciones.flatMap((s) => s.ejercicios)).map((e) => [e.id, e]));
-const PAUSA = 850;
 
 export type Pagina = any;
 export interface Caso { nombre: string; ancho: number; alto: number; tactil: boolean }
@@ -49,22 +48,26 @@ export async function mover(p: Pagina, c: Caso, j: Jugada, arrastrar = !c.tactil
   if (j.promotion) await p.getByRole('button', { name: { q: 'Dama', r: 'Torre', b: 'Alfil', n: 'Caballo' }[j.promotion], exact: true }).click();
 }
 
-export async function resolver(p: Pagina, c: Caso, ej: Ejercicio) {
-  const pos = posiciones.get(ej.posicion)!;
+/** Las jugadas del rival se muestran con una pausa: el tablero acepta la mía cuando ya está en esta posición. */
+export const esperarFen = (p: Pagina, fen: string) =>
+  p.waitForFunction((f: string) => document.querySelector('.tablero')?.getAttribute('data-fen') === f, fen, { timeout: 12_000 });
+
+export async function resolver(p: Pagina, c: Caso, ej: Ejercicio, donde: Map<string, Posicion> = posiciones) {
+  const pos = donde.get(ej.posicion)!;
   const o = ej.objetivo;
+  await esperarFen(p, inicioDe(pos).fen);
   if (o.tipo === 'opcion') await p.locator('.opcion').nth(o.correcta).click();
   else if (o.tipo === 'casillas') {
     for (const s of o.correctas) await tocar(p, c, s);
     if (o.correctas.length > 1) await p.getByRole('button', { name: /^(Comprobar|Responder)$/ }).click();
   } else {
-    if (pos.previa) await p.waitForTimeout(PAUSA);
     if (o.tipo !== 'linea' && o.tipo !== 'tecnica') for (const j of solucionDe(ej, pos).jugadas) await mover(p, c, j);
     else
       for (let run = iniciarPaso(pos); run.estado === 'activo';) {
         const jugada = siguienteJugada(ej, pos, run)!;
         run = avanzarPaso(ej, pos, run, { tipo: 'mover', jugada });
         await mover(p, c, jugada);
-        if (run.estado === 'activo') await p.waitForTimeout(PAUSA); // la respuesta del rival se muestra con una pausa
+        if (run.estado === 'activo') await esperarFen(p, run.fen);
       }
   }
   await boton(p, 'Continuar').waitFor({ timeout: 5000 });
@@ -75,6 +78,39 @@ export async function crearPerfil(p: Pagina, nombre: string) {
   await p.getByLabel('Tu nombre').fill(nombre);
   await boton(p, 'Crear perfil').click();
   await p.locator('.mapa').waitFor();
+}
+
+/** Escribe en la base de datos del navegador, como si el avance ya existiera. */
+export async function sembrar(p: Pagina, almacen: string, filas: object[]) {
+  await p.evaluate(async ([a, xs]: [string, any[]]) => {
+    const pedido = indexedDB.open('ajedrez-paso-a-paso');
+    const d: IDBDatabase = await new Promise((r) => { pedido.onsuccess = () => r(pedido.result); });
+    const leer = d.transaction('perfiles').objectStore('perfiles').getAll();
+    const perfiles: any[] = await new Promise((r) => { leer.onsuccess = () => r(leer.result); });
+    const tx = d.transaction(a, 'readwrite');
+    for (const x of xs) tx.objectStore(a).put({ perfilId: perfiles[0].id, ...x });
+    await new Promise((r) => { tx.oncomplete = r; });
+    d.close();
+  }, [almacen, filas]);
+  await p.reload();
+  await p.locator('.cabecera').waitFor();
+}
+export const aprobado = (n: number) => ({ clave: `examen:${n}`, veces: 1, mejor: 1, aprobado: true, fecha: Date.now() });
+
+export async function abrirCaso(navegador: any, salida: string, c: Caso, nombre: string) {
+  const contexto = await navegador.newContext({ viewport: { width: c.ancho, height: c.alto }, hasTouch: c.tactil, isMobile: c.tactil, deviceScaleFactor: 2, locale: 'es-MX' });
+  const p = await contexto.newPage();
+  p.setDefaultTimeout(9000);
+  const consola: string[] = [];
+  p.on('console', (m: any) => { if (['error', 'warning'].includes(m.type())) consola.push(m.text()); });
+  p.on('pageerror', (e: Error) => consola.push(e.message));
+  await crearPerfil(p, nombre);
+  const v = (t: string) => `${c.nombre} ${nombre}: ${t}`;
+  return {
+    p, contexto, v,
+    foto: (n: string, completa = false) => p.screenshot({ path: join(salida, `${c.nombre}-${n}.png`), fullPage: completa }),
+    cerrar: async () => { afirmar(consola.length === 0, v(`consola limpia ${consola.slice(0, 3).join(' | ')}`)); await contexto.close(); },
+  };
 }
 
 /** Pregunta en la que va el examen guardado. */

@@ -1,0 +1,159 @@
+{
+  "id": "4-01-actividad",
+  "concepto": "actividad",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 1,
+  "titulo": "Piezas que trabajan",
+  "corto": "Actividad",
+  "pieza": "wN",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "La pieza que no juega",
+      "texto": "Una pieza vale por lo que hace. Desde el borde, este caballo ataca cuatro casillas. Cerca del centro ataca ocho.",
+      "ejercicio": {
+        "id": "n4l01-p1",
+        "tema": "actividad",
+        "posicion": "act-borde",
+        "enunciado": "Lleva el caballo de a4 a una casilla donde ataque más.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "activar",
+            "desde": "a4",
+            "minimo": 7
+          },
+          "soluciones": [
+            "Nc5",
+            "Nc3"
+          ]
+        },
+        "pistas": [
+          "Busca una casilla más cerca del centro.",
+          "Puede ir a c5 o volver a c3."
+        ],
+        "exito": "El mismo caballo, el doble de trabajo."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cómo se mide",
+      "texto": "Cuenta las casillas que ataca cada pieza. Una pieza es activa si ataca muchas, o si ataca algo importante. Una pieza encerrada es como tener una pieza menos.",
+      "posicion": "act-comparar",
+      "flechas": [
+        "f4b8",
+        "f4h6"
+      ],
+      "marcas": [
+        "a1"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l01-e1",
+        "tema": "actividad",
+        "posicion": "act-comparar",
+        "enunciado": "¿Qué pieza blanca ataca más casillas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El alfil de f4",
+            "El caballo de a1",
+            "La torre de e1"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "mas-activa",
+            "valores": [
+              "f4",
+              "a1",
+              "e1"
+            ]
+          }
+        },
+        "pistas": [
+          "Cuenta las diagonales y las filas libres.",
+          "La torre tiene un peón propio delante."
+        ],
+        "exito": "El alfil tiene diagonales libres. El caballo de la esquina ataca solo dos casillas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l01-e2",
+        "tema": "actividad",
+        "posicion": "g-botvinnik-32",
+        "enunciado": "Partida Botvinnik–Capablanca. Tu alfil de b2 choca con tus propios peones. Dale una diagonal larga.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "activar",
+            "desde": "b2",
+            "minimo": 6
+          },
+          "soluciones": [
+            "Ba3"
+          ]
+        },
+        "pistas": [
+          "Busca una casilla junto al borde.",
+          "Lleva el alfil a a3."
+        ],
+        "exito": "Desde a3, el alfil mira hasta f8."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Mejora tu peor pieza",
+      "texto": "Cuando no sepas qué jugar, busca tu pieza que menos trabaja y dale una casilla mejor. Es un buen plan en casi cualquier posición tranquila.",
+      "posicion": "g-botvinnik-32",
+      "flechas": [
+        "e2f4",
+        "e2g3"
+      ],
+      "marcas": [
+        "e2"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l01-e3",
+        "tema": "actividad",
+        "posicion": "g-botvinnik-32",
+        "enunciado": "La misma posición. Lleva el caballo de e2 a la casilla donde ataque ocho.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "activar",
+            "desde": "e2",
+            "minimo": 8
+          },
+          "soluciones": [
+            "Nf4"
+          ]
+        },
+        "pistas": [
+          "Compara las casillas a las que puede saltar.",
+          "Prueba f4."
+        ],
+        "exito": "Desde f4 ataca d5, e6, g6 y h5. En la partida fue a g3, que también es buena."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Si no sabes qué jugar, mejora la pieza que menos trabaja."
+    }
+  ]
+}

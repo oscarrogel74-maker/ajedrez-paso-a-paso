@@ -1,0 +1,324 @@
+{
+  "id": "3-01-italiana",
+  "concepto": "italiana",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 1,
+  "titulo": "La apertura italiana",
+  "corto": "Italiana",
+  "pieza": "wB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Tus primeras tres jugadas",
+      "texto": "La {t:apertura} es el comienzo de la partida. La italiana saca un caballo y un alfil hacia el centro en tres jugadas.",
+      "ejercicio": {
+        "id": "n3l01-p1",
+        "tema": "italiana",
+        "posicion": "inicial",
+        "enunciado": "Juega las tres primeras jugadas de la italiana: peón de rey, caballo de rey y alfil a c4.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4"
+          ],
+          "apertura": "italiana-3",
+          "notas": [
+            "El peón ocupa el centro y abre paso al alfil y a la dama.",
+            "El caballo ataca el peón de e5."
+          ],
+          "tambien": [
+            [
+              "Nc3",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "d3",
+              "d4",
+              "e3",
+              "f4",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bc4",
+              "Be2",
+              "Nc3",
+              "Ne2",
+              "a3",
+              "d4",
+              "h3"
+            ],
+            [
+              "Bb5",
+              "Bd3",
+              "Be2",
+              "Nc3",
+              "a3",
+              "a4",
+              "c3",
+              "d3",
+              "d4",
+              "g3",
+              "h3",
+              "h4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con el peón que está delante del rey.",
+          "Avanza el peón de e2 dos casillas."
+        ],
+        "exito": "El alfil llega a c4 y mira a f7, el punto más débil de las negras."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué buscas",
+      "texto": "La italiana tiene tres metas: controlar el centro, enrocar pronto y apuntar a f7. Esa casilla solo la defiende el rey. No busques un mate rápido: primero, saca tus piezas.",
+      "posicion": "ita-3",
+      "flechas": [
+        "c4f7",
+        "f3e5"
+      ],
+      "marcas": [
+        "f7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l01-e1",
+        "tema": "italiana",
+        "posicion": "ita-3b",
+        "enunciado": "Sigue la línea: apoya el centro con el peón de c, protege e4 y enroca.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c2c3",
+            "g8f6",
+            "d2d3",
+            "d7d6",
+            "e1g1"
+          ],
+          "apertura": "italiana-6",
+          "notas": [
+            "El peón de c3 prepara el avance a d4.",
+            "El peón de d3 protege e4, que el caballo de f6 atacaba."
+          ],
+          "tambien": [
+            [
+              "Bb3",
+              "Nc3",
+              "O-O",
+              "Qe2",
+              "a3",
+              "a4",
+              "d3",
+              "d4",
+              "h3"
+            ],
+            [
+              "O-O",
+              "Qc2",
+              "Qe2",
+              "b4",
+              "d4"
+            ],
+            [
+              "Bb3",
+              "Bb5",
+              "Bd2",
+              "Be3",
+              "Bg5",
+              "Na3",
+              "Nbd2",
+              "Ng5",
+              "Qa4",
+              "Qb3",
+              "Qc2",
+              "Qd2",
+              "Qe2",
+              "a3",
+              "a4",
+              "b3",
+              "b4",
+              "h3"
+            ]
+          ]
+        },
+        "pistas": [
+          "La primera jugada es de peón.",
+          "Avanza el peón de c2 una casilla."
+        ],
+        "exito": "Tu rey está seguro y tu centro, protegido. Esta es la posición base de la italiana."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Por qué estas jugadas",
+      "texto": "El peón de c3 prepara el avance a d4 y le deja una salida a tu alfil. El de d3 sostiene e4. Es una posición tranquila: nadie ha perdido piezas y los dos reyes están a salvo.",
+      "posicion": "ita-6",
+      "marcas": [
+        "c3",
+        "d3",
+        "e4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l01-e2",
+        "tema": "italiana",
+        "posicion": "inicial",
+        "enunciado": "Ahora sin ayuda: juega las seis jugadas de la línea principal.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e2e4",
+            "e7e5",
+            "g1f3",
+            "b8c6",
+            "f1c4",
+            "f8c5",
+            "c2c3",
+            "g8f6",
+            "d2d3",
+            "d7d6",
+            "e1g1"
+          ],
+          "apertura": "italiana-6",
+          "notas": [
+            "Centro ocupado.",
+            "Caballo afuera, atacando e5.",
+            "Alfil hacia f7.",
+            "Listo para apoyar el avance a d4.",
+            "El peón de e4 queda protegido."
+          ],
+          "tambien": [
+            [
+              "Nc3",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "d3",
+              "d4",
+              "e3",
+              "f4",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bc4",
+              "Be2",
+              "Nc3",
+              "Ne2",
+              "a3",
+              "d4",
+              "h3"
+            ],
+            [
+              "Bb5",
+              "Bd3",
+              "Be2",
+              "Nc3",
+              "a3",
+              "a4",
+              "c3",
+              "d3",
+              "d4",
+              "g3",
+              "h3",
+              "h4"
+            ],
+            [
+              "Bb3",
+              "Nc3",
+              "O-O",
+              "Qe2",
+              "a3",
+              "a4",
+              "d3",
+              "d4",
+              "h3"
+            ],
+            [
+              "O-O",
+              "Qc2",
+              "Qe2",
+              "b4",
+              "d4"
+            ],
+            [
+              "Bb3",
+              "Bb5",
+              "Bd2",
+              "Be3",
+              "Bg5",
+              "Na3",
+              "Nbd2",
+              "Ng5",
+              "Qa4",
+              "Qb3",
+              "Qc2",
+              "Qd2",
+              "Qe2",
+              "a3",
+              "a4",
+              "b3",
+              "b4",
+              "h3"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza por el peón de rey.",
+          "Avanza el peón de e2 dos casillas."
+        ],
+        "exito": "Seis jugadas: centro, dos piezas y rey seguro."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l01-e3",
+        "tema": "italiana",
+        "posicion": "li-40jxx",
+        "enunciado": "Partida real, abierta con la italiana. Las negras acaban de capturar en c3. Gana una pieza.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d1a4",
+            "d8d7",
+            "a4b4"
+          ]
+        },
+        "pistas": [
+          "Busca un jaque que ataque también otra pieza.",
+          "La dama puede dar jaque desde a4."
+        ],
+        "exito": "La dama ataca al rey y al alfil de b4 a la vez. El alfil cae."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Italiana: peón de rey, caballo, alfil a c4, apoyo al centro y enroque."
+    }
+  ]
+}

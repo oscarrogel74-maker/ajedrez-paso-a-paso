@@ -1,0 +1,298 @@
+{
+  "id": "3-09-caro-kann",
+  "concepto": "caro-kann",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 9,
+  "titulo": "Con negras: la defensa Caro-Kann",
+  "corto": "Caro-Kann",
+  "pieza": "bB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un peón apoya al otro",
+      "texto": "La Caro-Kann prepara el avance a d5 con el peón de c. Así, si cambian en d5, puedes recapturar con un peón.",
+      "ejercicio": {
+        "id": "n3l09-p1",
+        "tema": "caro-kann",
+        "posicion": "ap-e4",
+        "enunciado": "Juega la Caro-Kann: peón de c una casilla y después peón de d dos casillas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c7c6",
+            "d2d4",
+            "d7d5"
+          ],
+          "apertura": "caro-2",
+          "notas": [
+            "El peón de c6 apoya la casilla d5."
+          ],
+          "tambien": [
+            [
+              "Nc6",
+              "Nf6",
+              "a6",
+              "b6",
+              "c5",
+              "d5",
+              "d6",
+              "e5",
+              "e6",
+              "g6",
+              "h6"
+            ],
+            [
+              "Qc7",
+              "a5",
+              "a6",
+              "d6",
+              "e6",
+              "g6",
+              "h6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con el peón de c.",
+          "Lleva el peón de c7 a c6."
+        ],
+        "exito": "Atacas e4 y tu centro es firme."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué buscas",
+      "texto": "Quieres una posición sólida, sin debilidades. La gran ventaja sobre otras defensas: tu alfil de c8 puede salir, porque el peón de e todavía no le tapa el camino.",
+      "posicion": "caro-2p",
+      "flechas": [
+        "d5e4",
+        "c8f5"
+      ],
+      "marcas": [
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l09-e1",
+        "tema": "caro-kann",
+        "posicion": "caro-3p",
+        "enunciado": "Cambia en e4 y saca tu alfil atacando al caballo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d5e4",
+            "c3e4",
+            "c8f5"
+          ],
+          "apertura": "caro-4",
+          "notas": [
+            "El cambio abre la diagonal de tu alfil."
+          ],
+          "tambien": [
+            [
+              "a6"
+            ],
+            [
+              "Na6",
+              "Nd7",
+              "Nf6",
+              "Qa5+",
+              "Qb6",
+              "Qc7",
+              "a5",
+              "a6",
+              "g6",
+              "h6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Primero, una captura.",
+          "Captura en e4 con el peón de d5."
+        ],
+        "exito": "El alfil sale atacando al caballo de e4."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Cuidado con tu alfil",
+      "texto": "Las blancas avanzan el peón de h para atrapar al alfil de g6. Si no haces nada, seguirá hasta h5 y el alfil no tendrá casilla. Necesita una salida en h7.",
+      "posicion": "caro-6p",
+      "flechas": [
+        "h4h5"
+      ],
+      "marcas": [
+        "g6",
+        "h7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l09-e2",
+        "tema": "caro-kann",
+        "posicion": "caro-5p",
+        "enunciado": "Retira el alfil, dale una salida y saca un caballo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f5g6",
+            "h2h4",
+            "h7h6",
+            "g1f3",
+            "b8d7"
+          ],
+          "apertura": "caro-7",
+          "notas": [
+            "El alfil se guarda sin dejar la diagonal.",
+            "Ahora el alfil puede esconderse en h7."
+          ],
+          "tambien": [
+            [
+              "Be6"
+            ],
+            [],
+            [
+              "Bh7",
+              "Nf6",
+              "e6"
+            ]
+          ]
+        },
+        "pistas": [
+          "El caballo de g3 ataca al alfil.",
+          "Lleva el alfil a g6."
+        ],
+        "exito": "El caballo de d7 controla e5 y prepara la salida del otro caballo."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l09-e3",
+        "tema": "caro-kann",
+        "posicion": "ap-e4",
+        "enunciado": "Ahora sin ayuda: juega las siete jugadas con negras.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c7c6",
+            "d2d4",
+            "d7d5",
+            "b1c3",
+            "d5e4",
+            "c3e4",
+            "c8f5",
+            "e4g3",
+            "f5g6",
+            "h2h4",
+            "h7h6",
+            "g1f3",
+            "b8d7"
+          ],
+          "apertura": "caro-7",
+          "notas": [
+            "Apoyas d5.",
+            "Atacas el centro.",
+            "Cambias para abrir la diagonal.",
+            "Alfil afuera, atacando.",
+            "Alfil a salvo.",
+            "Una salida para el alfil."
+          ],
+          "tambien": [
+            [
+              "Nc6",
+              "Nf6",
+              "a6",
+              "b6",
+              "c5",
+              "d5",
+              "d6",
+              "e5",
+              "e6",
+              "g6",
+              "h6"
+            ],
+            [
+              "Qc7",
+              "a5",
+              "a6",
+              "d6",
+              "e6",
+              "g6",
+              "h6"
+            ],
+            [
+              "a6"
+            ],
+            [
+              "Na6",
+              "Nd7",
+              "Nf6",
+              "Qa5+",
+              "Qb6",
+              "Qc7",
+              "a5",
+              "a6",
+              "g6",
+              "h6"
+            ],
+            [
+              "Be6"
+            ],
+            [],
+            [
+              "Bh7",
+              "Nf6",
+              "e6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con el peón de c.",
+          "Lleva el peón de c7 a c6."
+        ],
+        "exito": "Siete jugadas sólidas. Después vendrán el avance del peón de e7 y el enroque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l09-e4",
+        "tema": "caro-kann",
+        "posicion": "li-2fng1",
+        "enunciado": "Partida real. El alfil blanco de b5 no tiene defensa. Aprovéchalo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d8a5",
+            "c2c3",
+            "a5b5"
+          ]
+        },
+        "pistas": [
+          "Busca un jaque que también ataque al alfil.",
+          "Da jaque con la dama en a5."
+        ],
+        "exito": "La dama ataca al rey y al alfil. Este golpe aparece muchísimo en la Caro-Kann."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Caro-Kann: apoya d5, saca el alfil y dale una salida."
+    }
+  ],
+  "bando": "b"
+}

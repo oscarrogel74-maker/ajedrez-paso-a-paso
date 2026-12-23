@@ -1,0 +1,143 @@
+{
+  "id": "4-04-puestos",
+  "concepto": "puestos",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 4,
+  "titulo": "Puestos avanzados",
+  "corto": "Puestos",
+  "pieza": "wN",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una casa en campo rival",
+      "texto": "Un {t:puesto-avanzado|puesto avanzado} es una {t:casilla-debil|casilla débil} del rival que además defiende un peón tuyo. Es el mejor lugar para un caballo.",
+      "ejercicio": {
+        "id": "n4l04-p1",
+        "tema": "puestos",
+        "posicion": "pue-d5",
+        "enunciado": "Lleva una pieza al puesto avanzado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "puesto"
+          },
+          "soluciones": [
+            "Nd5"
+          ]
+        },
+        "pistas": [
+          "Tu peón de e4 defiende esa casilla.",
+          "Lleva el caballo a d5."
+        ],
+        "exito": "Nadie puede echar al caballo. Desde ahí ataca hacia los dos lados."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cómo reconocerlo",
+      "texto": "Así quedó el caballo de Smyslov en 1945. Tres condiciones: está en la mitad rival, un peón tuyo la defiende y ningún peón rival puede atacarla, ni ahora ni avanzando. Si falta una, tu pieza tendrá que irse.",
+      "posicion": "g-smyslov-34",
+      "flechas": [
+        "e4d5"
+      ],
+      "marcas": [
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l04-e1",
+        "tema": "puestos",
+        "posicion": "pue-d6",
+        "enunciado": "Toca el puesto avanzado de las blancas.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "d6"
+          ],
+          "regla": {
+            "tipo": "puestos",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Mira qué casillas defiende tu peón de e5.",
+          "Los peones negros de c5 y e6 ya no pueden defender d6."
+        ],
+        "exito": "El peón de e5 defiende d6, y ningún peón negro puede echar a una pieza de ahí."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l04-e2",
+        "tema": "puestos",
+        "posicion": "lp-03fz5",
+        "enunciado": "Partida real. Juegan las negras. Lleva el caballo a su puesto avanzado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "puesto"
+          },
+          "soluciones": [
+            "Ne4"
+          ]
+        },
+        "pistas": [
+          "Tu peón de f5 defiende una casilla central.",
+          "Lleva el caballo a e4."
+        ],
+        "exito": "El caballo domina el centro y ningún peón blanco lo puede echar."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "También sirve para alfiles",
+      "texto": "Un alfil defendido por un peón y a salvo de los peones rivales también es fuerte. Pero el caballo gana más, porque necesita estar cerca para atacar.",
+      "posicion": "lp-01ykx",
+      "flechas": [
+        "d6c5"
+      ],
+      "marcas": [
+        "c5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l04-e3",
+        "tema": "puestos",
+        "posicion": "lp-02yzr",
+        "enunciado": "Partida real. Juegan las negras. Lleva el alfil a un puesto avanzado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "puesto"
+          },
+          "soluciones": [
+            "Bf4"
+          ]
+        },
+        "pistas": [
+          "Tu peón de g5 defiende una casilla.",
+          "Lleva el alfil a f4."
+        ],
+        "exito": "El alfil queda protegido y cuida la casilla de coronación, b8."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Caballo en campo rival, con apoyo de un peón y sin peones que lo echen."
+    }
+  ]
+}

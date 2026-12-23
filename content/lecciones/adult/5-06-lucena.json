@@ -1,0 +1,283 @@
+{
+  "id": "5-06-lucena",
+  "concepto": "lucena",
+  "audience": "adult",
+  "nivel": 5,
+  "orden": 6,
+  "titulo": "Ganar con torre: Lucena",
+  "corto": "Lucena",
+  "pieza": "wR",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un rey encerrado",
+      "texto": "Tu peón está a un paso de coronar, pero tu rey le tapa el camino y no puede salir: es la {t:lucena|posición de Lucena}. Se gana con una técnica exacta.",
+      "ejercicio": {
+        "id": "n5l06-p1",
+        "tema": "lucena",
+        "posicion": "luc-1",
+        "enunciado": "Aleja al rey negro con un jaque y después lleva la torre a la fila 4.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c1d1",
+            "d7e7",
+            "d1d4"
+          ],
+          "conserva": "victoria",
+          "notas": [
+            "El rey negro se aleja y tu rey podrá salir por c7."
+          ],
+          "tambien": [
+            [
+              "Rb1",
+              "Rc3",
+              "Rc4",
+              "Rc5",
+              "Rc7+",
+              "Rc8",
+              "Re1",
+              "Rf1",
+              "Rg1",
+              "Rh1"
+            ],
+            [
+              "Kc7",
+              "Kc8",
+              "Rb1",
+              "Rc1",
+              "Rd3",
+              "Rd5",
+              "Re1+",
+              "Rf1",
+              "Rg1",
+              "Rh1"
+            ]
+          ]
+        },
+        "pistas": [
+          "Da jaque por la columna d.",
+          "Lleva la torre a d1."
+        ],
+        "exito": "La torre en la cuarta fila parece rara. Ahí va a construir un puente."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El puente",
+      "texto": "Tu rey va a salir y la torre negra le dará jaques desde atrás. Cuando tu rey llegue a la fila 5, tu torre tapará el jaque en b4. Eso se llama construir el puente.",
+      "posicion": "luc-2",
+      "flechas": [
+        "b8c7",
+        "d4b4"
+      ],
+      "marcas": [
+        "b4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n5l06-e1",
+        "tema": "lucena",
+        "posicion": "luc-2",
+        "enunciado": "Saca al rey y camina hacia abajo, hasta b5. Después, tapa el jaque.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b8c7",
+            "a1c1",
+            "c7b6",
+            "c1b1",
+            "b6c6",
+            "b1c1",
+            "c6b5",
+            "c1b1",
+            "d4b4"
+          ],
+          "conserva": "victoria",
+          "notas": [
+            "El rey sale y el peón amenaza coronar.",
+            "Sigues protegiendo el peón.",
+            "Te acercas a tu torre.",
+            "Llegaste a la fila 5: solo falta tapar."
+          ],
+          "tambien": [
+            [
+              "Kc8",
+              "Rb4",
+              "Rc4",
+              "Rd2",
+              "Rd3",
+              "Rd5",
+              "Re4+",
+              "Rf4",
+              "Rg4",
+              "Rh4"
+            ],
+            [
+              "Kb8"
+            ],
+            [
+              "Ka6",
+              "Ka7",
+              "Kc7"
+            ],
+            [
+              "Kb6",
+              "Kd5"
+            ],
+            [
+              "Ka6",
+              "Kc6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Tu rey sale por c7.",
+          "Lleva el rey a c7."
+        ],
+        "exito": "La torre tapó el jaque y el peón va a coronar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n5l06-e2",
+        "tema": "lucena",
+        "posicion": "luc-3",
+        "enunciado": "La torre negra da jaque en b1. Completa el puente.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Rb4"
+          ]
+        },
+        "pistas": [
+          "Tu torre está en la fila 4 por este momento.",
+          "Lleva la torre a b4."
+        ],
+        "exito": "Se acabaron los jaques. El peón corona."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Por qué la fila 4",
+      "texto": "Cuando tu rey llega a la fila 5, tu torre queda a su lado: tapa el jaque y el rey la protege. Desde la primera fila quedaría lejos y no podría ayudar.",
+      "posicion": "luc-3",
+      "flechas": [
+        "d4b4"
+      ],
+      "marcas": [
+        "b5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n5l06-e3",
+        "tema": "lucena",
+        "posicion": "luc-1",
+        "enunciado": "Ahora completo y sin ayuda. Gana con las blancas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c1d1",
+            "d7e7",
+            "d1d4",
+            "a2a1",
+            "b8c7",
+            "a1c1",
+            "c7b6",
+            "c1b1",
+            "b6c6",
+            "b1c1",
+            "c6b5",
+            "c1b1",
+            "d4b4"
+          ],
+          "conserva": "victoria",
+          "notas": [
+            "El rey negro, lejos.",
+            "La torre lista para el puente.",
+            "El rey sale.",
+            "Primer jaque esquivado.",
+            "Segundo jaque esquivado.",
+            "Fila 5: falta tapar."
+          ],
+          "tambien": [
+            [
+              "Rb1",
+              "Rc3",
+              "Rc4",
+              "Rc5",
+              "Rc7+",
+              "Rc8",
+              "Re1",
+              "Rf1",
+              "Rg1",
+              "Rh1"
+            ],
+            [
+              "Kc7",
+              "Kc8",
+              "Rb1",
+              "Rc1",
+              "Rd3",
+              "Rd5",
+              "Re1+",
+              "Rf1",
+              "Rg1",
+              "Rh1"
+            ],
+            [
+              "Kc8",
+              "Rb4",
+              "Rc4",
+              "Rd2",
+              "Rd3",
+              "Rd5",
+              "Re4+",
+              "Rf4",
+              "Rg4",
+              "Rh4"
+            ],
+            [
+              "Kb8"
+            ],
+            [
+              "Ka6",
+              "Ka7",
+              "Kc7"
+            ],
+            [
+              "Kb6",
+              "Kd5"
+            ],
+            [
+              "Ka6",
+              "Kc6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza alejando al rey negro.",
+          "Da jaque en d1."
+        ],
+        "exito": "Con torre y peón contra torre, esta es la técnica que gana."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Jaque para alejar al rey, torre a la fila 4 y construye el puente."
+    }
+  ]
+}

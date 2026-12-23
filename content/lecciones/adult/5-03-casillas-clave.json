@@ -1,0 +1,170 @@
+{
+  "id": "5-03-casillas-clave",
+  "concepto": "casillas-clave",
+  "audience": "adult",
+  "nivel": 5,
+  "orden": 3,
+  "titulo": "Las casillas clave",
+  "corto": "Clave",
+  "pieza": "wK",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Tres casillas que ganan",
+      "texto": "Si tu rey llega a una {t:casilla-clave|casilla clave}, el peón corona, juegue quien juegue. Un peón que no está en la orilla ni pasó de la cuarta fila tiene tres: dos filas adelante.",
+      "ejercicio": {
+        "id": "n5l03-p1",
+        "tema": "casillas-clave",
+        "posicion": "cla-1",
+        "enunciado": "Toca las tres casillas clave del peón de e4.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "d6",
+            "e6",
+            "f6"
+          ],
+          "regla": {
+            "tipo": "clave",
+            "peon": "e4"
+          }
+        },
+        "pistas": [
+          "Cuenta dos filas hacia adelante.",
+          "Están en la fila 6, en las columnas d, e y f."
+        ],
+        "exito": "Si tu rey pisa d6, e6 o f6, la partida está ganada."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Por qué funciona",
+      "texto": "Desde ahí, tu rey le cierra el paso al rey rival y acompaña al peón hasta el final. Por eso, primero camina el rey y después avanza el peón.",
+      "posicion": "cla-1",
+      "flechas": [
+        "e3f4",
+        "e3d4"
+      ],
+      "marcas": [
+        "d6",
+        "e6",
+        "f6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n5l03-e1",
+        "tema": "casillas-clave",
+        "posicion": "cla-2",
+        "enunciado": "Toca las casillas clave del peón de d3.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "c5",
+            "d5",
+            "e5"
+          ],
+          "regla": {
+            "tipo": "clave",
+            "peon": "d3"
+          }
+        },
+        "pistas": [
+          "Dos filas adelante del peón.",
+          "Están en la fila 5."
+        ],
+        "exito": "Son c5, d5 y e5. Cuando el peón avanza, las casillas clave avanzan con él."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n5l03-e2",
+        "tema": "casillas-clave",
+        "posicion": "cla-3",
+        "enunciado": "Tu rey está al lado de las casillas clave. Entra en una y corona en 8 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 8,
+          "meta": "coronar"
+        },
+        "pistas": [
+          "Las casillas clave del peón de d4 son c6, d6 y e6.",
+          "Lleva el rey a d6: además, tomas la oposición."
+        ],
+        "exito": "Primero el rey, después el peón."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n5l03-e3",
+        "tema": "casillas-clave",
+        "posicion": "cla-4",
+        "enunciado": "Juegan las blancas. ¿Llega tu rey a una casilla clave?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "Las casillas clave del peón de d4 son c6, d6 y e6.",
+          "El rey negro está en c6 y tiene la oposición."
+        ],
+        "exito": "El rey negro cierra el paso y no se puede forzar la entrada."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n5l03-e4",
+        "tema": "casillas-clave",
+        "posicion": "cla-5",
+        "enunciado": "Juegan las blancas. ¿Y aquí?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "Las casillas clave del peón de b4 son a6, b6 y c6.",
+          "Tu rey está al lado de a6."
+        ],
+        "exito": "El rey entra en a6 y el peón corona."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Primero lleva el rey a una casilla clave; después avanza el peón."
+    }
+  ]
+}

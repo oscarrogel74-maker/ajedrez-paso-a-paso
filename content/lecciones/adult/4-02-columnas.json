@@ -1,0 +1,169 @@
+{
+  "id": "4-02-columnas",
+  "concepto": "columnas",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 2,
+  "titulo": "Columnas abiertas",
+  "corto": "Columnas",
+  "pieza": "wR",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dale una columna a tu torre",
+      "texto": "Una {t:columna-abierta|columna abierta} no tiene peones de ningún color. Ahí la torre ataca hasta el fondo del tablero.",
+      "ejercicio": {
+        "id": "n4l02-p1",
+        "tema": "columnas",
+        "posicion": "col-torres",
+        "enunciado": "Lleva una torre a una columna abierta.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "columna-abierta"
+          },
+          "soluciones": [
+            "Rac1",
+            "Rad1",
+            "Rfd1",
+            "Rfc1"
+          ]
+        },
+        "pistas": [
+          "Busca las columnas sin peones.",
+          "Las columnas c y d están abiertas."
+        ],
+        "exito": "La torre ya no choca con sus propios peones."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Para qué sirve",
+      "texto": "La columna es un camino hacia el campo rival. La meta final es entrar en la {t:septima|séptima fila}: ahí la torre ataca los peones que no se movieron y encierra al rey.",
+      "posicion": "g-capablanca-58",
+      "flechas": [
+        "h1h7"
+      ],
+      "marcas": [
+        "f8",
+        "c7",
+        "a7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l02-e1",
+        "tema": "columnas",
+        "posicion": "g-capablanca-56",
+        "enunciado": "Partida Capablanca–Tartakower. Activa tu torre de a1 en una columna abierta.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "columna-abierta"
+          },
+          "soluciones": [
+            "Re1+",
+            "Rh1"
+          ]
+        },
+        "pistas": [
+          "Mira las columnas sin peones: e y h.",
+          "La torre puede ir a h1."
+        ],
+        "exito": "La torre deja de defender y empieza a atacar. En la partida fue a h1."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l02-e2",
+        "tema": "columnas",
+        "posicion": "g-capablanca-58",
+        "enunciado": "La misma partida. Entra en la séptima fila.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "septima"
+          },
+          "soluciones": [
+            "Rh7"
+          ]
+        },
+        "pistas": [
+          "Tu torre está en una columna abierta.",
+          "Llévala hasta h7."
+        ],
+        "exito": "La torre ataca los peones de c7 y a7, y el rey negro queda encerrado atrás."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l02-e3",
+        "tema": "columnas",
+        "posicion": "g-smyslov-24",
+        "enunciado": "¿Qué columna está semiabierta para las negras?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna c",
+            "La columna d",
+            "La columna e"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "b",
+            "valores": [
+              "c",
+              "d",
+              "e"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca la columna sin peones negros.",
+          "Las negras cambiaron su peón de c en la apertura."
+        ],
+        "exito": "En la columna c solo está el peón blanco de c2. Las negras presionan por ahí."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n4l02-e4",
+        "tema": "columnas",
+        "posicion": "lp-02oy0",
+        "enunciado": "Partida real. Juegan las blancas. Lleva tu torre a la séptima fila.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "septima"
+          },
+          "soluciones": [
+            "Re7"
+          ]
+        },
+        "pistas": [
+          "Tu torre está en una columna libre.",
+          "Avanza por la columna e."
+        ],
+        "exito": "La torre ataca h7 y limita al rey negro."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Torre a la columna abierta y, desde ahí, a la séptima fila."
+    }
+  ]
+}

@@ -129,6 +129,8 @@ button { cursor: pointer; touch-action: manipulation; }
 .pantalla-panel { display: grid; gap: 0.7rem; align-content: start; padding: 0.9rem 1rem 0; }
 .pantalla-panel h1 { font-size: 1.45rem; }
 .explicacion { max-width: 34rem; }
+.tramo { max-width: 34rem; font-family: var(--titulos); line-height: 1.5; overflow-wrap: anywhere; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .consigna { font-weight: 700; max-width: 34rem; }
 .pistas { display: grid; gap: 0.35rem; padding-left: 0.8rem; border-left: 4px solid var(--senal); }
 .retro:empty { display: none; }
@@ -177,6 +179,9 @@ button { cursor: pointer; touch-action: manipulation; }
 .herramientas a { display: grid; padding: 0.7rem 0; border-top: 1px solid var(--linea); color: inherit; text-decoration: none; }
 .herramientas a:hover strong { text-decoration: underline; }
 .herramientas span { color: var(--tinta-2); }
+.partidas { display: grid; gap: 0.2rem; max-width: 40rem; }
+.partidas li { display: grid; padding: 0.7rem 0; border-top: 1px solid var(--linea); }
+.partidas a { width: fit-content; padding: 0.3rem 0; font-weight: 700; font-size: 1.1rem; }
 .proximos { display: grid; gap: 0.6rem; }
 .proximos ol { display: grid; gap: 0.45rem; }
 .proximos a, .proximos li > strong { display: block; width: fit-content; padding: 0.3rem 0; }

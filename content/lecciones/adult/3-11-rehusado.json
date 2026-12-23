@@ -1,0 +1,362 @@
+{
+  "id": "3-11-rehusado",
+  "concepto": "rehusado",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 11,
+  "titulo": "Con negras: el gambito de dama rehusado",
+  "corto": "Rehusado",
+  "pieza": "bN",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "No aceptes el peón",
+      "texto": "Contra el gambito de dama puedes sostener tu centro con el peón de e. Se dice que rehúsas el gambito: no capturas en c4.",
+      "ejercicio": {
+        "id": "n3l11-p1",
+        "tema": "rehusado",
+        "posicion": "ap-d4",
+        "enunciado": "Responde con el peón de dama y sostenlo con el peón de e.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d7d5",
+            "c2c4",
+            "e7e6"
+          ],
+          "apertura": "rehusado-2",
+          "notas": [
+            "Ocupas tu parte del centro."
+          ],
+          "tambien": [
+            [
+              "Nc6",
+              "Nf6",
+              "a6",
+              "c6",
+              "d6",
+              "e6",
+              "f5",
+              "g6"
+            ],
+            [
+              "Be6",
+              "Bf5",
+              "Nc6",
+              "Nf6",
+              "c5",
+              "c6",
+              "dxc4",
+              "e5",
+              "g6"
+            ]
+          ]
+        },
+        "pistas": [
+          "Avanza el peón que está delante de tu dama.",
+          "Lleva el peón de d7 a d5."
+        ],
+        "exito": "Si cambian en d5, recapturas con el peón de e6 y tu centro sigue ahí."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué buscas",
+      "texto": "Quieres un centro firme en d5, tus piezas del lado del rey afuera y un enroque rápido. El precio: el alfil de c8 queda encerrado un tiempo, y tendrás que darle salida.",
+      "posicion": "reh-2",
+      "marcas": [
+        "d5",
+        "e6",
+        "c8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l11-e1",
+        "tema": "rehusado",
+        "posicion": "reh-3",
+        "enunciado": "Saca tu caballo de rey y después desclávalo con el alfil.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g8f6",
+            "c1g5",
+            "f8e7"
+          ],
+          "apertura": "rehusado-4",
+          "notas": [
+            "El caballo defiende d5."
+          ],
+          "tambien": [
+            [
+              "Bb4",
+              "Be7",
+              "Nc6",
+              "a5",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "dxc4",
+              "h6"
+            ],
+            [
+              "Bb4",
+              "Nbd7",
+              "Nc6",
+              "c5",
+              "c6",
+              "dxc4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Defiende d5 con una pieza.",
+          "Lleva el caballo de g8 a f6."
+        ],
+        "exito": "El alfil protege al caballo: ya no está clavado contra la dama."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El siguiente problema",
+      "texto": "Tu rey ya puede enrocar. Falta activar el alfil de c8, que choca con el peón de e6. La solución: avanzar el peón de b y sacarlo por b7.",
+      "posicion": "reh-4",
+      "flechas": [
+        "b7b6",
+        "c8b7"
+      ],
+      "marcas": [
+        "c8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l11-e2",
+        "tema": "rehusado",
+        "posicion": "reh-5",
+        "enunciado": "Enroca, ataca al alfil de g5 y prepara la salida del tuyo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e8g8",
+            "g1f3",
+            "h7h6",
+            "g5h4",
+            "b7b6"
+          ],
+          "apertura": "rehusado-7",
+          "notas": [
+            "Rey a salvo.",
+            "El alfil blanco tiene que decidir."
+          ],
+          "tambien": [
+            [
+              "Nbd7",
+              "Nc6",
+              "Ne4",
+              "a5",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "dxc4",
+              "h6"
+            ],
+            [
+              "Kh8",
+              "Nbd7",
+              "Nc6",
+              "Ne4",
+              "Qd6",
+              "Re8",
+              "a5",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "dxc4"
+            ],
+            [
+              "Kh8",
+              "Nbd7",
+              "Nc6",
+              "Ne4",
+              "Re8",
+              "a5",
+              "a6",
+              "c5",
+              "c6",
+              "dxc4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Primero, la seguridad de tu rey.",
+          "Enroca corto."
+        ],
+        "exito": "El alfil de c8 saldrá por b7, hacia el centro."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l11-e3",
+        "tema": "rehusado",
+        "posicion": "ap-d4",
+        "enunciado": "Ahora sin ayuda: juega las siete jugadas con negras.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "g8f6",
+            "c1g5",
+            "f8e7",
+            "e2e3",
+            "e8g8",
+            "g1f3",
+            "h7h6",
+            "g5h4",
+            "b7b6"
+          ],
+          "apertura": "rehusado-7",
+          "notas": [
+            "Centro.",
+            "Lo sostienes.",
+            "Caballo que defiende d5.",
+            "Alfil que desclava.",
+            "Rey seguro.",
+            "Molestas al alfil blanco."
+          ],
+          "tambien": [
+            [
+              "Nc6",
+              "Nf6",
+              "a6",
+              "c6",
+              "d6",
+              "e6",
+              "f5",
+              "g6"
+            ],
+            [
+              "Be6",
+              "Bf5",
+              "Nc6",
+              "Nf6",
+              "c5",
+              "c6",
+              "dxc4",
+              "e5",
+              "g6"
+            ],
+            [
+              "Bb4",
+              "Be7",
+              "Nc6",
+              "a5",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "dxc4",
+              "h6"
+            ],
+            [
+              "Bb4",
+              "Nbd7",
+              "Nc6",
+              "c5",
+              "c6",
+              "dxc4"
+            ],
+            [
+              "Nbd7",
+              "Nc6",
+              "Ne4",
+              "a5",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "dxc4",
+              "h6"
+            ],
+            [
+              "Kh8",
+              "Nbd7",
+              "Nc6",
+              "Ne4",
+              "Qd6",
+              "Re8",
+              "a5",
+              "a6",
+              "b6",
+              "c5",
+              "c6",
+              "dxc4"
+            ],
+            [
+              "Kh8",
+              "Nbd7",
+              "Nc6",
+              "Ne4",
+              "Re8",
+              "a5",
+              "a6",
+              "c5",
+              "c6",
+              "dxc4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza por el peón de dama.",
+          "Lleva el peón de d7 a d5."
+        ],
+        "exito": "Siete jugadas y un centro difícil de romper."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l11-e4",
+        "tema": "rehusado",
+        "posicion": "li-3hhlu",
+        "enunciado": "Partida real. El alfil blanco de b5 no tiene defensa. Aprovéchalo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d8a5",
+            "f3d2",
+            "a5b5"
+          ]
+        },
+        "pistas": [
+          "Busca un jaque con doble objetivo.",
+          "Da jaque con la dama en a5."
+        ],
+        "exito": "La dama ataca al rey y al alfil de b5. El alfil cae."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Sostén d5, enroca y dale salida al alfil de c8."
+    }
+  ],
+  "bando": "b"
+}

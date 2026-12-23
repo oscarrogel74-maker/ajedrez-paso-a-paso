@@ -4,15 +4,20 @@ Qué comprobó una máquina, qué no, y qué debería leer una persona que sepa 
 
 ## Comprobado de forma automática en cada compilación
 
-- Legalidad de las 294 posiciones y de toda jugada previa.
-- Las respuestas de los 280 ejercicios, por tres vías según su tipo:
-  - 188 se recalculan con las reglas del juego.
-  - 85 son problemas de varias jugadas de Lichess. Se comprueba que la línea sea legal y esté completa; que sea la mejor lo respalda Lichess, no este validador, salvo en los mates.
-  - 7 piden la mejor jugada. Stockfish debe preferir la solución a la segunda opción por al menos 150 centipeones.
-- En otros 26 ejercicios que admiten varias respuestas, Stockfish confirma que ninguna de las aceptadas es una mala jugada.
+- Legalidad de las 523 posiciones y de toda jugada previa.
+- Las respuestas de los 566 ejercicios (501 de lecciones y exámenes, 65 de partidas modelo), por vías distintas según su tipo:
+  - 316 se recalculan con las reglas del juego o con tablas exactas.
+  - 94 son problemas de varias jugadas de Lichess, sin contar los mates en 1 y en 2. Se comprueba que la línea sea legal y esté completa; que sea la mejor lo respalda Lichess, no este validador.
+  - 21 piden la mejor jugada. Stockfish debe preferir la solución a la segunda opción por al menos 150 centipeones.
+  - 30 piden una línea de apertura. Debe llegar a la posición exacta del catálogo de Lichess, y ninguna jugada puede valer 100 centipeones menos que la mejor.
+  - 45 piden un plan (ocupar una columna, crear un peón pasado…). La meta se calcula con las reglas; Stockfish confirma que ninguna jugada aceptada vale 100 centipeones menos que la mejor.
+  - 12 son finales de torre y peón. Stockfish confirma que cada jugada conserva la victoria o las tablas.
+- **Excepción a la regla de «una sola respuesta clara»**: en una apertura o en una partida modelo suele haber varias jugadas buenas. Si la alumna juega otra igual de buena según Stockfish, la app se lo dice, no lo cuenta como error y le pide la de la línea.
+- Las 10 partidas modelo: 548 medias jugadas legales, y cada nota puesta en la jugada que describe.
+- Los finales de rey y peón contra rey se resuelven con una tabla exacta calculada en la app.
 - Que cada «mate en 1» y cada «mate en 2» lo sea, con una sola primera jugada correcta en los de dos.
 - Los 1.484 problemas del entrenador: legales, con respuesta completa, dentro del rango de dificultad y sin repetir los de lecciones y exámenes.
-- Las 928 respuestas guardadas a jugadas equivocadas: son legales y coinciden con el análisis guardado de Stockfish.
+- Las 2.200 respuestas guardadas a jugadas equivocadas: son legales y coinciden con el análisis guardado de Stockfish.
 - Las frases que dicen qué pieza ataca, defiende o clava a otra, cuando siguen un patrón que el validador reconoce. Una frase con otra redacción no se comprueba sola.
 - Máximo de 60 palabras por pantalla, de 3 a 5 ejercicios por lección, dos pistas por ejercicio y definición de cada término en su primer uso.
 
@@ -20,12 +25,34 @@ Qué comprobó una máquina, qué no, y qué debería leer una persona que sepa 
 
 | Origen | Cantidad | Comprobación |
 | --- | --- | --- |
-| Lichess, problemas (CC0) | 129 | Copiadas de la base descargada |
-| Lichess, aperturas (CC0) | 29 | Copiadas del catálogo descargado |
-| Posición inicial | 1 | Reglas |
-| Construidas para enseñar una regla | 135 | Reglas del juego y Stockfish; no provienen de partidas |
+| Lichess, problemas (CC0) | 203 | Copiadas de la base descargada |
+| Lichess, aperturas (CC0) | 65 | Copiadas del catálogo descargado |
+| Partidas modelo | 20 | Reproducidas desde la partida que citan |
+| Posición inicial | 3 | Reglas |
+| Construidas para enseñar una idea | 232 | Reglas del juego y Stockfish; no provienen de partidas |
 
-La especificación pide no escribir posiciones de memoria. Las 135 construidas son diagramas mínimos (una torre contra un caballo sin defensa, por ejemplo) o secuencias elementales, como el mate del pastor. Ninguna se presenta como partida o problema real, y todas las respuestas están calculadas.
+La especificación pide no escribir posiciones de memoria. Las 232 construidas son diagramas mínimos (una torre contra un caballo sin defensa, por ejemplo), secuencias elementales, como el mate del pastor, o posiciones preparadas para mostrar un plan de los niveles 3 y 4. Ninguna se presenta como partida o problema real, y todas las respuestas están calculadas.
+
+## Partidas modelo
+
+| Partida | Fuentes contrastadas |
+| --- | --- |
+| Réti–Tartakower, Morphy–Brunswick, Polgár–Berkes, Anderssen–Dufresne, Smyslov–Rudakovsky, Botvinnik–Capablanca, Fischer–Spassky, Capablanca–Tartakower | PGN Mentor y al menos un estudio de Lichess |
+| Gaprindashvili–Blagidze, Menchik–Thomas | **Solo estudios de Lichess**, dos y tres. Pueden haberse copiado entre sí |
+
+- Las jugadas coinciden en todas las fuentes. El año y el lugar salen de ellas.
+- El nombre de la apertura se contrastó con el catálogo de Lichess. En Capablanca–Tartakower, las jugadas llegan a la holandesa por otro orden; el código A85 de PGN Mentor lo confirma.
+- Las notas son propias. Las evaluaciones que mencionan a Stockfish salen de su análisis; las demás explican la idea y no las revisó un jugador fuerte.
+- **De conocimiento general, sin fuente contrastada**: que Menchik fue la primera campeona mundial, que Gaprindashvili, Smyslov, Botvinnik, Capablanca, Fischer y Spassky fueron campeones, que Polgár venció a varios campeones, y frases como «la partida más usada para enseñar» o «muy estudiado».
+
+## Finales
+
+- **Rey y peón contra rey**: la tabla de la app se comparó una vez con las tablas Syzygy en 331.352 posiciones, sin diferencias.
+- **Torre y peón contra torre (Lucena y Philidor)**: solo los respalda Stockfish. No se pudieron contrastar con tablas exactas porque el archivo no estaba disponible desde el entorno de trabajo.
+
+## Error corregido en la lectura de Stockfish
+
+Al llegar al límite de análisis, Stockfish repite la lista de jugadas con una vuelta a medias, y una de ellas queda con un valor falso. El validador de la fase 2 leía esa lista. Ahora usa la última vuelta completa. Se recalcularon todos los análisis: el contenido publicado seguía siendo válido, y solo cambió una frase en la respuesta a una jugada equivocada.
 
 ## Temas del entrenador de táctica
 
@@ -68,11 +95,27 @@ Nivel 2:
 - Lección 7: «el jaque más fuerte», para el jaque doble.
 - Lección 9: «un jaque es la forma más segura» de desviar a un defensor.
 
+Nivel 3:
+
+- La elección de las seis aperturas y de su línea principal. Son líneas del catálogo, pero hay otras igual de válidas.
+- El objetivo de cada apertura y los planes de los dos bandos. Stockfish confirma que las jugadas no son malas, no que ese sea «el plan».
+- Lección 12: «es el avance más importante de esta apertura».
+
+Nivel 4:
+
+- «Alfil bueno» y «alfil malo» se calculan contando peones propios en casillas de su color. Es la definición habitual y una simplificación.
+- «La pieza más activa» se calcula por el número de casillas que ataca. También es una simplificación.
+- Los criterios de cuándo cambiar piezas y cómo formar un plan.
+
+Nivel 5:
+
+- Lección 4: «este es el final más importante», «con tu rey delante del peón, casi siempre se gana» y «si el peón llega a la séptima fila sin dar jaque, normalmente se gana».
+
 La duración de cada lección (5 a 8 minutos) es una estimación. No se midió con una alumna.
 
 ## Pendiente de revisión humana
 
-- Lectura completa de las 37 lecciones por alguien que juegue ajedrez.
+- Lectura completa de las 65 lecciones y de las notas de las 10 partidas por alguien que juegue ajedrez. Lo más urgente son los niveles 3 y 4: ahí hay más criterio que cálculo.
 - Prueba con una persona principiante: qué pantallas no se entienden a la primera.
 - El salto entre el nivel 1 y el nivel 2, donde aparecen posiciones de partidas reales con muchas piezas.
 - Naturalidad de la voz en el teléfono real; depende de las voces instaladas.

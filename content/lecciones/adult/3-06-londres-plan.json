@@ -1,0 +1,163 @@
+{
+  "id": "3-06-londres-plan",
+  "concepto": "londres-plan",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 6,
+  "titulo": "Londres: planes y una trampa",
+  "corto": "Londres 2",
+  "pieza": "wB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Lee la estructura",
+      "texto": "A veces las negras cambian en d4 y tú recapturas con el peón de e. Mira qué columna quedó sin peones tuyos.",
+      "ejercicio": {
+        "id": "n3l06-p1",
+        "tema": "londres-plan",
+        "posicion": "lon-estructura",
+        "enunciado": "¿Qué columna está semiabierta para las blancas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna c",
+            "La columna d",
+            "La columna e"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "w",
+            "valores": [
+              "c",
+              "d",
+              "e"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca la columna que dejó tu peón.",
+          "El peón de e3 recapturó en d4."
+        ],
+        "exito": "La columna e es para tu torre. Desde ahí apoya un caballo en e5."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tu plan",
+      "texto": "Lleva un caballo a e5 y apóyalo avanzando el peón de f2. Con el alfil en d3 y la dama cerca, atacas al rey negro. Si cambian el caballo, tu peón recaptura y echa al de f6.",
+      "posicion": "lon-plan",
+      "flechas": [
+        "d3h7",
+        "f2f4"
+      ],
+      "marcas": [
+        "e5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l06-e1",
+        "tema": "londres-plan",
+        "posicion": "li-42xqv",
+        "enunciado": "Partida real. Las negras capturaron tu caballo de e5. Recaptura bien.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d4e5",
+            "d6e5",
+            "g3e5"
+          ]
+        },
+        "pistas": [
+          "Un peón puede recapturar y atacar dos piezas.",
+          "Captura con el peón de d4."
+        ],
+        "exito": "El peón ataca al alfil de d6 y al caballo de f6. Uno de los dos cae."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El plan de las negras",
+      "texto": "Las negras atacan tu centro con el peón de c5 y ponen la dama en b6, contra el peón de b2. Ese peón se quedó solo cuando tu alfil salió a f4.",
+      "posicion": "lon-qb6",
+      "flechas": [
+        "b6b2",
+        "c5d4"
+      ],
+      "marcas": [
+        "b2"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l06-e2",
+        "tema": "londres-plan",
+        "posicion": "lon-b2",
+        "enunciado": "La dama negra capturó en b2. Castígala.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Nb5"
+          ]
+        },
+        "pistas": [
+          "Tu caballo puede atacar una casilla cercana al rey negro.",
+          "Lleva el caballo de c3 a b5."
+        ],
+        "exito": "El caballo amenaza saltar a c7 con jaque y ganar la torre. La dama negra está lejos y no ayuda."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x3",
+      "titulo": "Por qué funciona",
+      "texto": "Desde c7, el caballo atacaría al rey y a la torre de a8. Tu alfil de f4 también vigila c7. Por eso a ese peón se le llama peón envenenado.",
+      "posicion": "lon-b2",
+      "flechas": [
+        "f4c7",
+        "c3b5"
+      ],
+      "marcas": [
+        "c7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l06-e3",
+        "tema": "londres-plan",
+        "posicion": "li-1m4ed",
+        "enunciado": "La misma idea en una partida real. El peón de a6 ataca a tu caballo de b5.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b5c7",
+            "d8c7",
+            "f4c7"
+          ]
+        },
+        "pistas": [
+          "Tu alfil de f4 vigila una casilla cerca del rey.",
+          "Da jaque con el caballo en c7."
+        ],
+        "exito": "El alfil protege al caballo: si la dama captura, tú la capturas a ella."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Caballo a e5, alfil a d3 y cuidado con el peón de b2."
+    }
+  ]
+}

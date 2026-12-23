@@ -1,0 +1,947 @@
+{
+  "nivel": 3,
+  "audience": "adult",
+  "aprobar": 0.8,
+  "secciones": [
+    {
+      "tema": "italiana",
+      "leccion": "3-01-italiana",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-italiana-1",
+          "tema": "italiana",
+          "posicion": "x-ita-4",
+          "enunciado": "Italiana, con blancas. Haz las dos jugadas que faltan: protege e4 y enroca.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d2d3",
+              "d7d6",
+              "e1g1"
+            ],
+            "apertura": "italiana-6",
+            "notas": [
+              "El peón de e4 queda protegido."
+            ],
+            "tambien": [
+              [
+                "O-O",
+                "Qc2",
+                "Qe2",
+                "b4",
+                "d4"
+              ],
+              [
+                "Bb3",
+                "Bb5",
+                "Bd2",
+                "Be3",
+                "Bg5",
+                "Na3",
+                "Nbd2",
+                "Ng5",
+                "Qa4",
+                "Qb3",
+                "Qc2",
+                "Qd2",
+                "Qe2",
+                "a3",
+                "a4",
+                "b3",
+                "b4",
+                "h3"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Centro protegido y rey seguro."
+        },
+        {
+          "id": "x3-italiana-2",
+          "tema": "italiana",
+          "posicion": "li-1ksno",
+          "enunciado": "Partida real. Gana el alfil de c5.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d1h5",
+              "g7g6",
+              "h5c5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en h5 también ataca al alfil de c5."
+        },
+        {
+          "id": "x3-italiana-3",
+          "tema": "italiana",
+          "posicion": "li-3dm8h",
+          "enunciado": "Partida real. Las negras acaban de capturar en c3. Gana material.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d1h5",
+              "f5g6",
+              "h4g6",
+              "h7g6",
+              "h5h8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en h5 abre la puerta para llegar a la torre de h8."
+        }
+      ]
+    },
+    {
+      "tema": "italiana-plan",
+      "leccion": "3-02-italiana-plan",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x3-italiana-plan-1",
+          "tema": "italiana-plan",
+          "posicion": "li-2y84c",
+          "enunciado": "Partida real. El rey negro salió a f7. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "g4e6"
+            ],
+            "mate": 1
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La dama da mate en e6, protegida por el peón de d5."
+        },
+        {
+          "id": "x3-italiana-plan-2",
+          "tema": "italiana-plan",
+          "posicion": "x-ita-regalo",
+          "enunciado": "Las blancas capturaron en e5 sin pensar. Juegan las negras: da jaque mate.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Nf3#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El caballo da mate en f3: el alfil de e2 está clavado por la dama."
+        }
+      ]
+    },
+    {
+      "tema": "gambito-dama",
+      "leccion": "3-03-gambito-dama",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-gambito-dama-1",
+          "tema": "gambito-dama",
+          "posicion": "x-gam-4",
+          "enunciado": "Gambito de dama, con blancas. Cambia en el centro y saca tu alfil a g5.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "c4d5",
+              "e6d5",
+              "c1g5"
+            ],
+            "apertura": "gambito-5",
+            "notas": [
+              "El cambio fija la estructura."
+            ],
+            "tambien": [
+              [
+                "Bd2",
+                "Bf4",
+                "Bg5",
+                "Nf3",
+                "a3",
+                "e3",
+                "h3"
+              ],
+              [
+                "Bd2",
+                "Bf4",
+                "Nf3",
+                "a3",
+                "e3",
+                "h3"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil clava al caballo de f6."
+        },
+        {
+          "id": "x3-gambito-dama-2",
+          "tema": "gambito-dama",
+          "posicion": "x-gam-6",
+          "enunciado": "Gambito de dama, con blancas. Saca el alfil y la dama hacia h7.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "f1d3",
+              "b8d7",
+              "d1c2"
+            ],
+            "apertura": "gambito-8",
+            "notas": [
+              "El alfil mira a h7."
+            ],
+            "tambien": [
+              [
+                "Be2",
+                "Bf4",
+                "Bh4",
+                "Bxf6",
+                "Na4",
+                "Nf3",
+                "Nge2",
+                "Qb1",
+                "Qb3",
+                "Qc1",
+                "Qc2",
+                "Qd2",
+                "Qd3",
+                "Qe2",
+                "Rb1",
+                "Rc1",
+                "a3",
+                "a4",
+                "f3",
+                "h3",
+                "h4"
+              ],
+              [
+                "Bb1",
+                "Bc2",
+                "Be2",
+                "Bf1",
+                "Bf4",
+                "Bf5",
+                "Bh4",
+                "Kf1",
+                "Na4",
+                "Nb1",
+                "Nce2",
+                "Nf3",
+                "Nge2",
+                "Nh3",
+                "Qa4",
+                "Qb1",
+                "Qb3",
+                "Qc1",
+                "Qd2",
+                "Qe2",
+                "Qf3",
+                "Rb1",
+                "Rc1",
+                "a3",
+                "a4",
+                "b3",
+                "f3",
+                "f4",
+                "h3",
+                "h4"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La dama y el alfil apuntan juntos a h7."
+        },
+        {
+          "id": "x3-gambito-dama-3",
+          "tema": "gambito-dama",
+          "posicion": "li-3xutg",
+          "enunciado": "Partida real. Gana una pieza.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d1a4",
+              "c7c6",
+              "a4b4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en a4 también ataca al alfil de b4."
+        }
+      ]
+    },
+    {
+      "tema": "gambito-dama-plan",
+      "leccion": "3-04-gambito-dama-plan",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-gambito-dama-plan-1",
+          "tema": "gambito-dama-plan",
+          "posicion": "li-0pt9g",
+          "enunciado": "Partida real. La dama negra solo tiene a su rey como defensa. Gánala.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "c4f7",
+              "e8f7",
+              "d1d8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil saca al rey de e8 y la dama de d8 queda sin defensa."
+        },
+        {
+          "id": "x3-gambito-dama-plan-2",
+          "tema": "gambito-dama-plan",
+          "posicion": "li-1spez",
+          "enunciado": "Partida real. Da jaque mate en dos jugadas.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "e6f7",
+              "e8d7",
+              "b3e6"
+            ],
+            "mate": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil da jaque y la dama remata en e6."
+        },
+        {
+          "id": "x3-gambito-dama-plan-3",
+          "tema": "gambito-dama-plan",
+          "posicion": "x-gam-codicia",
+          "enunciado": "¿Qué columna está semiabierta para las negras?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "La columna c",
+              "La columna d",
+              "La columna e"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "columna",
+              "clase": "semiabierta",
+              "bando": "b",
+              "valores": [
+                "c",
+                "d",
+                "e"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de d capturó en c4: en la columna d solo queda el peón blanco."
+        }
+      ]
+    },
+    {
+      "tema": "londres",
+      "leccion": "3-05-londres",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-londres-1",
+          "tema": "londres",
+          "posicion": "x-lon-4",
+          "enunciado": "Londres, con blancas. Completa la pirámide: caballo de b1 a d2 y peón a c3.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "b1d2",
+              "e7e6",
+              "c2c3"
+            ],
+            "apertura": "londres-6",
+            "notas": [
+              "El caballo sale sin tapar al peón de c."
+            ],
+            "tambien": [
+              [
+                "Bb5",
+                "Bd3",
+                "Be2",
+                "Be5",
+                "Bg3",
+                "Nc3",
+                "Ne5",
+                "Qe2",
+                "a3",
+                "a4",
+                "c3",
+                "c4",
+                "dxc5",
+                "h3",
+                "h4"
+              ],
+              [
+                "Bb5",
+                "Bd3",
+                "Be2",
+                "Bg5",
+                "Ne5",
+                "Qc1",
+                "Rb1",
+                "Rc1",
+                "a4",
+                "dxc5",
+                "h3",
+                "h4"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La pirámide c3, d4 y e3 está completa."
+        },
+        {
+          "id": "x3-londres-2",
+          "tema": "londres",
+          "posicion": "li-1xyrx",
+          "enunciado": "Partida real. El peón de f6 ataca a tu caballo. Encuentra algo mejor que retirarlo.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d1h5",
+              "g7g6",
+              "e5g6",
+              "h7g6",
+              "h5h8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en h5 aprovecha la diagonal abierta y la torre de h8 cae."
+        },
+        {
+          "id": "x3-londres-3",
+          "tema": "londres",
+          "posicion": "li-2nzht",
+          "enunciado": "Partida real. Gana una torre.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "g3e5",
+              "e8f7",
+              "e5h8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en e5 también ataca la torre de h8."
+        }
+      ]
+    },
+    {
+      "tema": "londres-plan",
+      "leccion": "3-06-londres-plan",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x3-londres-plan-1",
+          "tema": "londres-plan",
+          "posicion": "li-2mmuf",
+          "enunciado": "Partida real. Recaptura de modo que ataques dos piezas.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d4e5",
+              "d6b4",
+              "e5f6"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de e5 ataca al alfil de d6 y al caballo de f6."
+        },
+        {
+          "id": "x3-londres-plan-2",
+          "tema": "londres-plan",
+          "posicion": "li-1janb",
+          "enunciado": "Partida real. La torre negra ataca a tu dama. Encuentra algo mejor que huir.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "b5c7",
+              "d8c7",
+              "b7c7"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El caballo da jaque en c7 con apoyo del alfil: cae la dama negra."
+        }
+      ]
+    },
+    {
+      "tema": "peon-rey",
+      "leccion": "3-07-peon-rey",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-peon-rey-1",
+          "tema": "peon-rey",
+          "posicion": "x-esp-7",
+          "enunciado": "Española, con negras. Protege e5 y enroca.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d7d6",
+              "c2c3",
+              "e8g8"
+            ],
+            "apertura": "espanola-8",
+            "notas": [
+              "El peón de d6 protege e5."
+            ],
+            "tambien": [
+              [
+                "Bb7",
+                "Bc5",
+                "O-O",
+                "Rb8",
+                "a5",
+                "h6"
+              ],
+              [
+                "Bb7",
+                "Bd7",
+                "Be6",
+                "Bg4",
+                "Na5",
+                "Nb8",
+                "Nd7",
+                "Qd7",
+                "Rb8",
+                "a5",
+                "h6"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Centro firme y rey seguro."
+        },
+        {
+          "id": "x3-peon-rey-2",
+          "tema": "peon-rey",
+          "posicion": "li-3hmmb",
+          "enunciado": "Partida real. El alfil blanco ataca a tu dama. Encuentra algo mejor que huir.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "g4f3",
+              "g5f6",
+              "f3d1",
+              "f6g7",
+              "f8g7"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Capturas un caballo y atacas a la dama blanca: ganas una pieza."
+        },
+        {
+          "id": "x3-peon-rey-3",
+          "tema": "peon-rey",
+          "posicion": "li-1xcyt",
+          "enunciado": "Partida real. Gana una pieza.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "g4f3",
+              "d1f3",
+              "d8g5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El caballo de f3 defendía al alfil de g5. Sin él, el alfil cae."
+        }
+      ]
+    },
+    {
+      "tema": "peon-rey-plan",
+      "leccion": "3-08-peon-rey-plan",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-peon-rey-plan-1",
+          "tema": "peon-rey-plan",
+          "posicion": "li-2hkww",
+          "enunciado": "Partida real, con negras. Da jaque mate en dos jugadas.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "f6f2",
+              "e1d1",
+              "c8g4"
+            ],
+            "mate": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La dama saca al rey y el alfil remata desde g4."
+        },
+        {
+          "id": "x3-peon-rey-plan-2",
+          "tema": "peon-rey-plan",
+          "posicion": "li-0yxuy",
+          "enunciado": "Partida real, con negras. Las blancas capturaron en f7. Gana una pieza.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d5e4",
+              "d1e2",
+              "e4e2",
+              "e1e2",
+              "e8f7"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Primero la captura con jaque en e4; después cae el caballo de f7."
+        },
+        {
+          "id": "x3-peon-rey-plan-3",
+          "tema": "peon-rey-plan",
+          "posicion": "li-4abkd",
+          "enunciado": "Partida real, con negras. Gana una torre.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d8f6",
+              "f2g1",
+              "f6e5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en f6 también ataca la torre de e5."
+        }
+      ]
+    },
+    {
+      "tema": "caro-kann",
+      "leccion": "3-09-caro-kann",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-caro-kann-1",
+          "tema": "caro-kann",
+          "posicion": "x-caro-6",
+          "enunciado": "Caro-Kann, con negras. Saca el alfil de c8 atacando al caballo.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "c8f5"
+            ],
+            "apertura": "caro-4",
+            "notas": [],
+            "tambien": [
+              [
+                "Na6",
+                "Nd7",
+                "Nf6",
+                "Qa5+",
+                "Qb6",
+                "Qc7",
+                "a5",
+                "a6",
+                "g6",
+                "h6"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil sale antes de mover el peón de e."
+        },
+        {
+          "id": "x3-caro-kann-2",
+          "tema": "caro-kann",
+          "posicion": "li-43lxi",
+          "enunciado": "Partida real, con negras. Gana el alfil de b5.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d8a5",
+              "g5d2",
+              "a5b5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en a5 también ataca al alfil."
+        },
+        {
+          "id": "x3-caro-kann-3",
+          "tema": "caro-kann",
+          "posicion": "li-0qd6n",
+          "enunciado": "Partida real, con negras. Gana una pieza.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d8a5",
+              "d1d2",
+              "a5b5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en a5 gana el alfil de b5."
+        }
+      ]
+    },
+    {
+      "tema": "caro-kann-plan",
+      "leccion": "3-10-caro-kann-plan",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x3-caro-kann-plan-1",
+          "tema": "caro-kann-plan",
+          "posicion": "x-caro-plan",
+          "enunciado": "Caro-Kann, con negras. Ya enrocaste. Ataca el peón de d4 con otro peón.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "ruptura"
+            },
+            "soluciones": [
+              "c5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El avance del peón de c ataca d4 y abre líneas."
+        },
+        {
+          "id": "x3-caro-kann-plan-2",
+          "tema": "caro-kann-plan",
+          "posicion": "li-32wsy",
+          "enunciado": "Partida real, con negras. La dama blanca ataca a la tuya. Aprovecha a su rey.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "f8b4",
+              "c3b4",
+              "b2b4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil clava a la dama contra el rey."
+        }
+      ]
+    },
+    {
+      "tema": "rehusado",
+      "leccion": "3-11-rehusado",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x3-rehusado-1",
+          "tema": "rehusado",
+          "posicion": "x-reh-6",
+          "enunciado": "Rehusado, con negras. Ataca al alfil de g5 y prepara la salida del tuyo.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "h7h6",
+              "g5h4",
+              "b7b6"
+            ],
+            "apertura": "rehusado-7",
+            "notas": [
+              "El alfil blanco tiene que decidir."
+            ],
+            "tambien": [
+              [
+                "Kh8",
+                "Nbd7",
+                "Nc6",
+                "Ne4",
+                "Qd6",
+                "Re8",
+                "a5",
+                "a6",
+                "b6",
+                "c5",
+                "c6",
+                "dxc4"
+              ],
+              [
+                "Kh8",
+                "Nbd7",
+                "Nc6",
+                "Ne4",
+                "Re8",
+                "a5",
+                "a6",
+                "c5",
+                "c6",
+                "dxc4"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil de c8 saldrá por b7."
+        },
+        {
+          "id": "x3-rehusado-2",
+          "tema": "rehusado",
+          "posicion": "li-1gco1",
+          "enunciado": "Partida real, con negras. Gana una pieza.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d8a5",
+              "c1d2",
+              "a5b5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en a5 también ataca al alfil de b5."
+        },
+        {
+          "id": "x3-rehusado-3",
+          "tema": "rehusado",
+          "posicion": "li-2qsa1",
+          "enunciado": "Partida real, con negras. El alfil blanco clavó a tu caballo. Respóndele.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d8a5",
+              "c1d2",
+              "a5b5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en a5 gana al alfil que clavaba."
+        }
+      ]
+    },
+    {
+      "tema": "rehusado-plan",
+      "leccion": "3-12-rehusado-plan",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x3-rehusado-plan-1",
+          "tema": "rehusado-plan",
+          "posicion": "x-reh-plan",
+          "enunciado": "Rehusado, con negras. Tus piezas ya salieron. Haz la ruptura contra d4.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "ruptura"
+            },
+            "soluciones": [
+              "c5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de c ataca d4: es el avance clave de esta apertura."
+        },
+        {
+          "id": "x3-rehusado-plan-2",
+          "tema": "rehusado-plan",
+          "posicion": "li-3r3ev",
+          "enunciado": "Partida real, con negras. Gana la dama.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "e5d3",
+              "e2d3",
+              "g4d1"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque en d3 está clavando y abriendo a la vez: el peón de e2 captura y tu alfil alcanza la dama."
+        }
+      ]
+    }
+  ]
+}

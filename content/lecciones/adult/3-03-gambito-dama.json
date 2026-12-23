@@ -1,0 +1,468 @@
+{
+  "id": "3-03-gambito-dama",
+  "concepto": "gambito-dama",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 3,
+  "titulo": "El gambito de dama",
+  "corto": "Gambito",
+  "pieza": "wQ",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Ofrece un peón",
+      "texto": "Un {t:gambito} es ofrecer material en la apertura para ganar tiempo o espacio. Aquí ofreces el peón de c para desviar al peón negro de d5.",
+      "ejercicio": {
+        "id": "n3l03-p1",
+        "tema": "gambito-dama",
+        "posicion": "inicial",
+        "enunciado": "Juega el gambito de dama: peón de dama y después el peón de c, dos casillas cada uno.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d2d4",
+            "d7d5",
+            "c2c4"
+          ],
+          "apertura": "gambito-2",
+          "notas": [
+            "El peón ocupa el centro y la dama lo protege."
+          ],
+          "tambien": [
+            [
+              "Nc3",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "d3",
+              "e3",
+              "e4",
+              "f4",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Bg5",
+              "Nc3",
+              "Nd2",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "e3",
+              "g3",
+              "h3"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con el peón que está delante de la dama.",
+          "Avanza el peón de d2 dos casillas."
+        ],
+        "exito": "El peón de c4 ataca d5. Si las negras capturan, dejan el centro."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Qué buscas",
+      "texto": "Quieres que el peón negro abandone d5. Si captura en c4, tú ocupas el centro con otro peón y recuperas el tuyo con el alfil. Por eso no es un regalo de verdad.",
+      "posicion": "gam-2",
+      "flechas": [
+        "c4d5"
+      ],
+      "marcas": [
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l03-e1",
+        "tema": "gambito-dama",
+        "posicion": "gam-2b",
+        "enunciado": "Las negras sostienen d5. Saca el caballo de dama, cambia en d5 y saca el alfil a g5.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b1c3",
+            "g8f6",
+            "c4d5",
+            "e6d5",
+            "c1g5"
+          ],
+          "apertura": "gambito-5",
+          "notas": [
+            "El caballo suma presión sobre d5.",
+            "El cambio fija la estructura de peones."
+          ],
+          "tambien": [
+            [
+              "Bd2",
+              "Bf4",
+              "Nd2",
+              "Nf3",
+              "Qc2",
+              "Qd2",
+              "a3",
+              "a4",
+              "b3",
+              "cxd5",
+              "e3",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Bg5",
+              "Nf3",
+              "a3",
+              "e3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Nf3",
+              "a3",
+              "e3",
+              "h3"
+            ]
+          ]
+        },
+        "pistas": [
+          "Primero, una pieza.",
+          "Lleva el caballo de b1 a c3."
+        ],
+        "exito": "El alfil clava al caballo de f6 contra la dama: d5 pierde un defensor."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Por qué cambias en d5",
+      "texto": "Después del cambio, las negras no tienen peón en e6 y tú no tienes peón en c4. El alfil llegó a g5 antes de que el peón de e2 avance y le cierre el paso.",
+      "posicion": "gam-5b",
+      "flechas": [
+        "g5f6"
+      ],
+      "marcas": [
+        "c6",
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l03-e2",
+        "tema": "gambito-dama",
+        "posicion": "gam-5b",
+        "enunciado": "Completa el desarrollo: peón a e3, alfil a d3 y dama a c2.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e2e3",
+            "f8e7",
+            "f1d3",
+            "b8d7",
+            "d1c2"
+          ],
+          "apertura": "gambito-8",
+          "notas": [
+            "Abres paso al alfil de f1.",
+            "El alfil mira a h7, junto al rey negro cuando enroque."
+          ],
+          "tambien": [
+            [
+              "Bh4",
+              "Nf3",
+              "Qa4",
+              "Qb1",
+              "Qb3",
+              "Qc1",
+              "Qc2",
+              "Qd3",
+              "Rc1",
+              "a3",
+              "f3",
+              "h3"
+            ],
+            [
+              "Be2",
+              "Bf4",
+              "Bh4",
+              "Bxf6",
+              "Na4",
+              "Nf3",
+              "Nge2",
+              "Qb1",
+              "Qb3",
+              "Qc1",
+              "Qc2",
+              "Qd2",
+              "Qd3",
+              "Qe2",
+              "Rb1",
+              "Rc1",
+              "a3",
+              "a4",
+              "f3",
+              "h3",
+              "h4"
+            ],
+            [
+              "Bb1",
+              "Bc2",
+              "Be2",
+              "Bf1",
+              "Bf4",
+              "Bf5",
+              "Bh4",
+              "Kf1",
+              "Na4",
+              "Nb1",
+              "Nce2",
+              "Nf3",
+              "Nge2",
+              "Nh3",
+              "Qa4",
+              "Qb1",
+              "Qb3",
+              "Qc1",
+              "Qd2",
+              "Qe2",
+              "Qf3",
+              "Rb1",
+              "Rc1",
+              "a3",
+              "a4",
+              "b3",
+              "f3",
+              "f4",
+              "h3",
+              "h4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza con un peón que abra paso a un alfil.",
+          "Avanza el peón de e2 una casilla."
+        ],
+        "exito": "La dama y el alfil apuntan juntos a h7. Solo falta sacar un caballo y enrocar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l03-e3",
+        "tema": "gambito-dama",
+        "posicion": "inicial",
+        "enunciado": "Ahora sin ayuda: juega las ocho jugadas de la línea.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d2d4",
+            "d7d5",
+            "c2c4",
+            "e7e6",
+            "b1c3",
+            "g8f6",
+            "c4d5",
+            "e6d5",
+            "c1g5",
+            "c7c6",
+            "e2e3",
+            "f8e7",
+            "f1d3",
+            "b8d7",
+            "d1c2"
+          ],
+          "apertura": "gambito-8",
+          "notas": [
+            "Peón de dama.",
+            "Ofreces el peón de c.",
+            "Caballo contra d5.",
+            "Cambio en el centro.",
+            "Alfil afuera antes de cerrar.",
+            "Ahora sí, el peón de e.",
+            "El otro alfil, hacia h7."
+          ],
+          "tambien": [
+            [
+              "Nc3",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "c4",
+              "d3",
+              "e3",
+              "e4",
+              "f4",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Bg5",
+              "Nc3",
+              "Nd2",
+              "Nf3",
+              "a3",
+              "a4",
+              "c3",
+              "e3",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Nd2",
+              "Nf3",
+              "Qc2",
+              "Qd2",
+              "a3",
+              "a4",
+              "b3",
+              "cxd5",
+              "e3",
+              "g3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Bg5",
+              "Nf3",
+              "a3",
+              "e3",
+              "h3"
+            ],
+            [
+              "Bd2",
+              "Bf4",
+              "Nf3",
+              "a3",
+              "e3",
+              "h3"
+            ],
+            [
+              "Bh4",
+              "Nf3",
+              "Qa4",
+              "Qb1",
+              "Qb3",
+              "Qc1",
+              "Qc2",
+              "Qd3",
+              "Rc1",
+              "a3",
+              "f3",
+              "h3"
+            ],
+            [
+              "Be2",
+              "Bf4",
+              "Bh4",
+              "Bxf6",
+              "Na4",
+              "Nf3",
+              "Nge2",
+              "Qb1",
+              "Qb3",
+              "Qc1",
+              "Qc2",
+              "Qd2",
+              "Qd3",
+              "Qe2",
+              "Rb1",
+              "Rc1",
+              "a3",
+              "a4",
+              "f3",
+              "h3",
+              "h4"
+            ],
+            [
+              "Bb1",
+              "Bc2",
+              "Be2",
+              "Bf1",
+              "Bf4",
+              "Bf5",
+              "Bh4",
+              "Kf1",
+              "Na4",
+              "Nb1",
+              "Nce2",
+              "Nf3",
+              "Nge2",
+              "Nh3",
+              "Qa4",
+              "Qb1",
+              "Qb3",
+              "Qc1",
+              "Qd2",
+              "Qe2",
+              "Qf3",
+              "Rb1",
+              "Rc1",
+              "a3",
+              "a4",
+              "b3",
+              "f3",
+              "f4",
+              "h3",
+              "h4"
+            ]
+          ]
+        },
+        "pistas": [
+          "Empieza por el peón de dama.",
+          "Avanza el peón de d2 dos casillas."
+        ],
+        "exito": "Ocho jugadas y todas tienen un motivo: centro, piezas y presión."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n3l03-e4",
+        "tema": "gambito-dama",
+        "posicion": "li-3xexd",
+        "enunciado": "Partida real. La dama negra acaba de capturar tu peón de d4. Gana la dama.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d3b5",
+            "c7c6",
+            "d1d4"
+          ]
+        },
+        "pistas": [
+          "Tu alfil de d3 le tapa la columna a tu dama.",
+          "Aparta el alfil con jaque en b5."
+        ],
+        "exito": "El alfil da jaque y destapa a tu dama. El rey se atiende primero y la dama negra cae."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Gambito de dama: ofrece el peón de c para quitarle el centro al rival."
+    }
+  ]
+}

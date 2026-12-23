@@ -1,8 +1,10 @@
 import { Chess, type Move } from 'chess.js';
-import { abrir, aUci, deUci, INICIAL, inicioDe, intentar, minimoRecorrido, problemasFen, turnoDe } from '../../src/domain/board.ts';
+import { abrir, aUci, conTurno, deUci, INICIAL, inicioDe, intentar, minimoRecorrido, problemasFen, turnoDe } from '../../src/domain/board.ts';
 import { jugadasParaMate, leerFinal } from '../../src/domain/finales.ts';
 import { casillasCorrectas, cumple, esDeJugada, seMueve, valorOpcion } from '../../src/domain/judge.ts';
 import { causaDelError } from '../../src/domain/material.ts';
+import { comoLeccion, reproducir } from '../../src/domain/partida.ts';
+import { faltanParaCoronar, leerPeon } from '../../src/domain/peones.ts';
 import { contarPalabras, parseTexto } from '../../src/domain/richtext.ts';
 import { San, type Contenido, type Ejercicio, type Posicion } from '../../src/domain/schema.ts';
 import { sortear } from '../../src/domain/exam.ts';
@@ -17,15 +19,30 @@ export const VENTAJA_MINIMA = 150;
 export const PEOR_ACEPTABLE = 200;
 /** Desde aquí se dice que quien juega "sigue ganando". */
 export const GANANDO = 200;
-const CON_MOTOR = new Set(['ganar-material', 'centro', 'desarrollar', 'a-salvo', 'evitar-mate']);
+/** Una jugada de plan debe estar casi a la altura de la mejor: enseña una idea, no un mal menor. */
+export const PLAN_ACEPTABLE = 100;
+/** Hasta aquí, otra jugada es "también buena": en aperturas y partidas modelo no cuenta como error. */
+export const TAMBIEN = 50;
+/** Finales de torres: desde aquí se llama ganado, y hasta aquí, tablas. En medio no se afirma nada. */
+export const FINAL_GANADO = 300;
+export const FINAL_TABLAS = 60;
+const CON_MOTOR = new Set(['ganar-material', 'centro', 'desarrollar', 'a-salvo', 'evitar-mate', 'plan']);
+
+/** Otras jugadas igual de buenas que la de la línea o la partida, según Stockfish. */
+export function tambienBuenas(lineas: Linea[], fen: string, uci: string, conserva?: 'victoria' | 'tablas'): string[] {
+  const v = lineas.find((l) => l.uci === uci)?.valor ?? -Infinity;
+  const piso = conserva === 'victoria' ? FINAL_GANADO : conserva === 'tablas' ? -FINAL_TABLAS : Math.min(v, lineas[0]!.valor - TAMBIEN);
+  const legales = abrir(fen).moves({ verbose: true });
+  return lineas.filter((l) => l.uci !== uci && l.valor >= piso).map((l) => legales.find((m) => aUci(m) === l.uci)!.san).sort();
+}
 
 /** Jugadas equivocadas que necesitan una respuesta calculada: legales, sin causa visible en la jugada siguiente. */
 export function sinCausa(ej: Ejercicio, fen: string): Move[] {
   const o = ej.objetivo;
-  if (!(o.tipo === 'mejor-jugada' || CON_MOTOR.has(o.tipo) || (o.tipo === 'linea' && !o.mate))) return [];
+  if (!(o.tipo === 'mejor-jugada' || o.tipo === 'partida' || (o.tipo !== 'plan' && CON_MOTOR.has(o.tipo)) || (o.tipo === 'linea' && !o.mate && !o.apertura && !o.conserva))) return [];
   const primera = o.tipo === 'linea' ? o.jugadas[0] : null;
   return abrir(fen).moves({ verbose: true }).filter((m) => {
-    if (o.tipo === 'linea' ? aUci(m) === primera || m.san.endsWith('#') : !esDeJugada(o) || o.soluciones.includes(m.san)) return false;
+    if (o.tipo === 'linea' ? aUci(m) === primera || m.san.endsWith('#') : !esDeJugada(o) || o.soluciones.includes(m.san) || (o.tipo === 'partida' && o.tambien.includes(m.san))) return false;
     return !abrir(m.after).isStalemate() && causaDelError(m) === null;
   });
 }
@@ -42,14 +59,48 @@ function seguro(pos: Posicion): { fen: string } | null {
   }
 }
 
+/** La posición sin los contadores: así una trasposición cuenta como la misma. */
+export const epd = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
+
+/** La flecha es una jugada o un ataque de la pieza que está en su origen, sea o no su turno. */
+const flechaReal = (t: Chess, f: string): boolean => {
+  const { from, to } = deUci(f);
+  const pieza = t.get(from as never);
+  if (!pieza) return false;
+  const deEllas = (pieza.color === t.turn() ? t : abrir(conTurno(t.fen(), pieza.color))).moves({ verbose: true });
+  return t.attackers(to as never, pieza.color).includes(from as never) || deEllas.some((m) => m.from === from && m.to === to);
+};
+
 const iguales = (a: string[], b: string[]) => [...a].sort().join() === [...b].sort().join();
 const NOTACION_CRUDA = /(?<![\p{L}\d])(?:[KQRBNDTAC][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8]|O-O(?:-O)?)(?![\p{L}\d])/u;
 
 export async function validar(c: Contenido, analizar: Analizar): Promise<{ errores: string[]; resumen: Record<string, number> }> {
   const errores: string[] = [];
-  const resumen = { posiciones: c.posiciones.size, lecciones: c.lecciones.length, ejercicios: 0, mates: 0, matesEnDos: 0, motor: 0, calculadas: 0, lineas: 0, respuestas: 0, problemas: c.tactica.length };
+  const resumen = { posiciones: c.posiciones.size, lecciones: c.lecciones.length, ejercicios: 0, mates: 0, matesEnDos: 0, motor: 0, calculadas: 0, lineas: 0, respuestas: 0, problemas: c.tactica.length, partidas: c.partidas.length, jugadasPartidas: 0 };
   const ids = new Set<string>();
   const terminos = new Map(c.glosario.map((t) => [t.id, t]));
+
+  /* ---------- aperturas y partidas: la fuente de muchas posiciones ---------- */
+  const finales = new Map<string, string>();
+  for (const a of c.aperturas) {
+    const g = new Chess();
+    try {
+      g.loadPgn(a.pgn);
+      if (finales.has(a.id)) errores.push(`apertura ${a.id}: id repetido`);
+      finales.set(a.id, epd(g.fen()));
+    } catch (e) {
+      errores.push(`apertura ${a.id}: PGN ilegal: ${(e as Error).message}`);
+    }
+  }
+  const deApertura = new Set<string>();
+  const jugadas = new Map<string, ReturnType<typeof reproducir>>();
+  for (const p of c.partidas) {
+    try {
+      jugadas.set(p.id, reproducir(p));
+    } catch (e) {
+      errores.push(`partida ${p.id}: jugada ilegal: ${(e as Error).message}`);
+    }
+  }
 
   /* ---------- posiciones ---------- */
   for (const p of c.posiciones.values()) {
@@ -68,6 +119,10 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
       else if (p.tipo === 'legal') problemasFen(t.fen()).forEach(err);
     }
     const f = p.fuente;
+    if (f.tipo === 'partida') {
+      const g = c.partidas.find((x) => x.blancas === f.blancas && x.negras === f.negras && x.anio === f.anio);
+      if (!g || !jugadas.get(g.id)?.some((j) => j.antes === p.fen && j.uci === (p.previa ?? j.uci))) err('esa posición no aparece en la partida que cita');
+    }
     if (f.tipo === 'reglas' && p.fen !== INICIAL) err('no es la posición inicial');
     if (f.tipo === 'apertura') {
       const g = new Chess();
@@ -118,7 +173,18 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
     for (const t of [ej.enunciado, ej.exito, ...ej.pistas]) hechos(`${donde} [${ej.id}]`, t, recorridoDe(ej, pos));
     await conRespuestas(donde, ej, pos, fen);
     if (seMueve(o) && o.tipo !== 'recorrido' && pos.tipo !== 'legal') err('este objetivo exige una posición legal');
-    if (o.tipo === 'linea') return linea(err, o, pos, fen);
+    if (o.tipo === 'linea') return linea(err, ej, o, pos, fen);
+    if (o.tipo === 'tecnica' && o.meta && o.meta !== 'mate') {
+      const faltan = faltanParaCoronar(fen);
+      const toca = leerPeon(fen)?.toca;
+      if (faltan === null) return err('no es un final de rey y peón contra rey');
+      if (o.meta === 'coronar' && !(toca && faltan > 0)) err('con la mejor defensa, el peón no corona');
+      if (o.meta === 'coronar' && Math.ceil(faltan / 2) > o.tope) err(`coronar toma ${Math.ceil(faltan / 2)} jugadas, pero permite ${o.tope}`);
+      if (o.meta === 'tablas' && (toca || faltan > 0)) err('no son tablas con el rey solo al turno');
+      if (!new RegExp(`\\b${o.tope} jugadas\\b`).test(ej.enunciado)) err(`el enunciado no dice el límite de ${o.tope} jugadas`);
+      resumen.calculadas++;
+      return;
+    }
     if (o.tipo === 'tecnica') {
       const faltan = leerFinal(fen)?.toca ? jugadasParaMate(fen) : null;
       if (faltan === null) return err('no es un final ganado de rey y dama, o torre, contra rey');
@@ -172,6 +238,16 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
       else if (o.soluciones.includes(r.jugada)) err(`refuta su propia solución: ${r.jugada}`);
       else if (r.respuesta && !abrir(m.after).moves().includes(r.respuesta)) err(`respuesta ilegal ${r.respuesta} tras ${r.jugada}`);
     }
+    if (o.tipo === 'partida') {
+      const lineas = await analizar(fen);
+      const suya = aUci(legales.find((m) => m.san === o.soluciones[0])!);
+      const v = lineas.find((l) => l.uci === suya)!.valor;
+      if (lineas[0]!.valor - v > TAMBIEN) err(`pide adivinar ${o.soluciones[0]}, pero Stockfish la valora ${v} y la mejor ${lineas[0]!.valor}`);
+      const otras = tambienBuenas(lineas, fen, suya);
+      if (!iguales(otras, o.tambien)) err(`también buenas ${o.tambien.join(' ') || 'ninguna'}; Stockfish da ${otras.join(' ') || 'ninguna'}`);
+      resumen.motor++;
+      return;
+    }
     if (o.tipo === 'mejor-jugada' && !(pos.fuente.tipo === 'lichess' && pos.previa)) {
       const lineas = await analizar(fen);
       const buenas = o.soluciones.map((s) => legales.find((m) => m.san === s)).filter((m) => m !== undefined).map(aUci);
@@ -187,16 +263,16 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
       for (const s of o.soluciones) {
         const m = legales.find((x) => x.san === s);
         const v = m && lineas.find((l) => l.uci === aUci(m))?.valor;
-        if (v !== undefined && mejor - v > PEOR_ACEPTABLE && v < GANANDO) err(`acepta ${s}, pero Stockfish la valora ${v} y la mejor ${mejor}`);
+        if (v !== undefined && mejor - v > (o.tipo === 'plan' ? PLAN_ACEPTABLE : PEOR_ACEPTABLE) && v < GANANDO) err(`acepta ${s}, pero Stockfish la valora ${v} y la mejor ${mejor}`);
       }
       resumen.motor++;
     }
   }
 
   /** Varias jugadas: legales, terminan en el alumno y, si anuncia mate, el mate se demuestra. */
-  function linea(err: (m: string) => void, o: Extract<Ejercicio['objetivo'], { tipo: 'linea' }>, pos: Posicion, fen: string) {
+  async function linea(err: (m: string) => void, ej: Ejercicio, o: Extract<Ejercicio['objetivo'], { tipo: 'linea' }>, pos: Posicion, fen: string) {
     resumen.lineas++;
-    if (!(pos.fuente.tipo === 'lichess' && pos.previa)) err('las líneas deben venir de un problema de Lichess con su jugada previa');
+    if (!o.apertura && !o.conserva && o.mate !== 2 && !(pos.fuente.tipo === 'lichess' && pos.previa)) err('las líneas deben venir de un problema de Lichess con su jugada previa');
     if (o.jugadas.length % 2 === 0) err('la última jugada debe ser de quien aprende');
     const c2 = abrir(fen);
     const hechas: Move[] = [];
@@ -204,6 +280,36 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
       const m = intentar(c2, deUci(j));
       if (!m) return err(`jugada ilegal ${j}`);
       hechas.push(m);
+    }
+    const propias = (o.jugadas.length + 1) / 2;
+    if (o.apertura || o.conserva) {
+      if (o.apertura) {
+        deApertura.add(o.apertura);
+        const fin = finales.get(o.apertura);
+        if (!fin) err(`apertura inexistente ${o.apertura}`);
+        else if (fin !== epd(c2.fen())) err('la línea no llega a la posición del catálogo de aperturas');
+      }
+      if ((o.notas?.length ?? 0) !== propias - 1) err(`tiene ${o.notas?.length ?? 0} notas para ${propias} jugadas propias (la última la explica el acierto)`);
+      if (o.tambien?.length !== propias) err('faltan las jugadas que también sirven');
+      (o.notas ?? []).forEach((t, i) => {
+        texto(ej.id, t);
+        pantalla(`${ej.id} nota ${i + 1}`, ej.enunciado, t);
+        hechos(`${ej.id} nota ${i + 1}`, t, [hechas[i * 2]!.before, hechas[i * 2]!.after]);
+      });
+      await Promise.all(hechas.map(async (m, i) => {
+        if (i % 2) return;
+        const lineas = await analizar(m.before);
+        const v = lineas.find((l) => l.uci === aUci(m))!.valor;
+        if (o.apertura && lineas[0]!.valor - v > PLAN_ACEPTABLE) err(`${m.san} de la línea vale ${v} y la mejor ${lineas[0]!.valor}`);
+        if (o.conserva === 'victoria' && v < FINAL_GANADO) err(`${m.san} no conserva la victoria: ${v}`);
+        if (o.conserva === 'tablas' && Math.abs(v) > FINAL_TABLAS) err(`${m.san} no conserva las tablas: ${v}`);
+        const dudosas = o.conserva === 'victoria' ? lineas.filter((l) => l.valor < FINAL_GANADO && l.valor > FINAL_TABLAS) : o.conserva === 'tablas' ? lineas.filter((l) => l.valor < -FINAL_TABLAS && l.valor > -FINAL_GANADO) : [];
+        if (dudosas.length) err(`tras ${i} medias jugadas, Stockfish no define ${dudosas.map((l) => `${l.uci} (${l.valor})`).join(', ')}`);
+        const otras = tambienBuenas(lineas, m.before, aUci(m), o.conserva);
+        if (!iguales(otras, o.tambien?.[i / 2] ?? [])) err(`en la jugada ${i / 2 + 1} también sirven ${otras.join(' ') || 'ninguna'}; dice ${o.tambien?.[i / 2]?.join(' ') || 'ninguna'}`);
+      }));
+      resumen.motor++;
+      if (o.apertura || !c2.isCheckmate()) return;
     }
     if (o.mate !== undefined) {
       if (o.jugadas.length !== o.mate * 2 - 1) err(`dice mate en ${o.mate}, pero la línea tiene ${(o.jugadas.length + 1) / 2} jugadas`);
@@ -235,16 +341,26 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
     }
   }
 
+  /* ---------- partidas modelo ---------- */
+  const deMuestra = c.partidas.filter((p) => jugadas.has(p.id)).map((p) => ({ p, js: jugadas.get(p.id)!, ...comoLeccion(p) }));
+  for (const { posiciones } of deMuestra) for (const [id, pos] of posiciones) if (!c.posiciones.has(id)) c.posiciones.set(id, pos);
+
   /* ---------- Stockfish: todo lo necesario a la vez, para no esperar posición por posición ---------- */
-  const todos = [...c.lecciones.flatMap((l) => l.pasos.flatMap((p) => ('ejercicio' in p ? [{ nivel: l.nivel, ej: p.ejercicio }] : []))), ...c.examenes.flatMap((x) => x.secciones.flatMap((s) => s.ejercicios.map((ej) => ({ nivel: x.nivel, ej }))))];
+  const todos = [...[...c.lecciones, ...deMuestra.map(({ leccion }) => ({ ...leccion, nivel: 1 }))].flatMap((l) => l.pasos.flatMap((p) => ('ejercicio' in p ? [{ nivel: l.nivel, ej: p.ejercicio }] : []))), ...c.examenes.flatMap((x) => x.secciones.flatMap((s) => s.ejercicios.map((ej) => ({ nivel: x.nivel, ej }))))];
   await Promise.all(todos.map(async ({ nivel, ej }) => {
     const pos = c.posiciones.get(ej.posicion);
     const fen = pos && seguro(pos)?.fen;
-    if (fen && pos.tipo === 'legal' && !problemasFen(fen).length && (ej.objetivo.tipo === 'mejor-jugada' || CON_MOTOR.has(ej.objetivo.tipo) || (nivel > 0 && sinCausa(ej, fen).length))) await analizar(fen);
+    if (fen && ej.objetivo.tipo === 'linea' && (ej.objetivo.apertura || ej.objetivo.conserva)) {
+      const t = abrir(fen);
+      const propias: string[] = [];
+      ej.objetivo.jugadas.forEach((j, i) => { if (i % 2 === 0) propias.push(t.fen()); intentar(t, deUci(j)); });
+      await Promise.all(propias.map(analizar));
+    }
+    if (fen && pos.tipo === 'legal' && !problemasFen(fen).length && (ej.objetivo.tipo === 'mejor-jugada' || ej.objetivo.tipo === 'partida' || CON_MOTOR.has(ej.objetivo.tipo) || (nivel > 0 && sinCausa(ej, fen).length))) await analizar(fen);
   }));
 
   /* ---------- lecciones ---------- */
-  const enLecciones = new Set<string>();
+  const enLecciones = new Map<string, number>();
   const lecciones = [...c.lecciones].sort((a, b) => a.nivel - b.nivel || a.orden - b.orden);
   const lectura = new Map<string, { donde: string; texto: string }[]>();
   for (const l of lecciones) {
@@ -279,7 +395,7 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
       }
       const idPos = p.tipo === 'explicacion' ? p.posicion : p.tipo === 'conclusion' ? null : p.ejercicio.posicion;
       if (idPos) {
-        enLecciones.add(idPos);
+        enLecciones.set(idPos, Math.min(l.nivel, enLecciones.get(idPos) ?? l.nivel));
         if (concepto && !concepto.posiciones.includes(idPos)) errores.push(`${donde}: ${idPos} no está en el concepto ${concepto.id}`);
       }
       if (p.tipo === 'explicacion') {
@@ -288,13 +404,46 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
         const t = abrir(seguro(pos)?.fen ?? pos.fen);
         hechos(donde, p.texto, [t.fen()], false);
         for (const f of p.flechas ?? []) {
-          const { from, to } = deUci(f);
-          const pieza = t.get(from as never);
-          const posible = pieza && (t.attackers(to as never, pieza.color).includes(from as never) || t.moves({ verbose: true }).some((m) => m.from === from && m.to === to));
-          if (!posible) errores.push(`${donde}: la flecha ${f} no es una jugada ni un ataque real`);
+          if (!flechaReal(t, f)) errores.push(`${donde}: la flecha ${f} no es una jugada ni un ataque real`);
         }
       }
     }
+  }
+
+  /* ---------- partidas modelo: reglas, resultado, fuentes, notas y jugadas para adivinar ---------- */
+  for (const { p, js, leccion, posiciones } of deMuestra) {
+    const err = (m: string) => errores.push(`partida ${p.id}: ${m}`);
+    resumen.jugadasPartidas += js.length;
+    const fin = abrir(js.at(-1)!.despues);
+    if (fin.isCheckmate() && p.resultado !== (fin.turn() === 'b' ? '1-0' : '0-1')) err(`termina en mate, pero dice ${p.resultado}`);
+    if (new Set(p.fuentes.map((f) => f.url)).size < 2) err('necesita dos fuentes distintas');
+    if (p.paradas.filter((s) => s.tipo === 'adivina').length < 3) err('necesita al menos 3 jugadas para adivinar');
+    let antes = 0;
+    p.paradas.forEach((s, i) => {
+      const n = s.tipo === 'nota' ? s.tras : s.jugada;
+      if (n > js.length || n < antes || (n === antes && s.tipo === 'adivina')) err(`la parada ${i + 1} está fuera de orden`);
+      if (s.tipo === 'adivina' && (js[s.jugada - 1]?.antes.split(' ')[1] ?? '') !== p.bando) err(`la parada ${i + 1} pide una jugada del otro bando`);
+      antes = n;
+    });
+    if (antes !== js.length) err('la última parada debe llegar al final de la partida');
+    let vista = 0;
+    for (const paso of leccion.pasos) {
+      const donde = `${leccion.id}/${paso.id}`;
+      if (paso.tipo === 'conclusion' && contarPalabras(paso.texto) > 20) errores.push(`${donde}: la conclusión debe caber en una línea (máximo 20 palabras)`);
+      if ('texto' in paso) texto(donde, paso.texto);
+      if (paso.tipo === 'explicacion') {
+        pantalla(donde, paso.texto);
+        const n = Number(paso.posicion.split('-').at(-1));
+        hechos(donde, paso.texto, [INICIAL, ...js.map((j) => j.despues)].slice(vista, n + 4));
+        const t = abrir(js[n - 1]?.despues ?? INICIAL);
+        for (const f of paso.flechas ?? []) {
+          if (!flechaReal(t, f)) errores.push(`${donde}: la flecha ${f} no es una jugada ni un ataque real`);
+        }
+        vista = n;
+      }
+      if (paso.tipo === 'ejercicio') await ejercicio(donde, paso.ejercicio, true);
+    }
+    for (const id of posiciones.keys()) enLecciones.set(id, Infinity);
   }
 
   /* ---------- glosario: cada término se marca en su primer uso ---------- */
@@ -321,14 +470,16 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
         await ejercicio(donde, e, false);
         const pos = c.posiciones.get(e.posicion);
         const vacio = pos?.fen.startsWith('8/8/8/8/8/8/8/8 ');
-        const repetida = [...enLecciones].some((id) => c.posiciones.get(id)?.fen.split(' ')[0] === pos?.fen.split(' ')[0]);
+        // Importa lo que se vio antes del examen, no lo que enseñan los niveles siguientes.
+        const repetida = [...enLecciones].some(([id, nivel]) => nivel <= x.nivel && c.posiciones.get(id)?.fen.split(' ')[0] === pos?.fen.split(' ')[0]);
         if (!vacio && repetida) errores.push(`${donde} [${e.id}]: la posición ya se vio en una lección`);
       }
     }
   }
   for (const [id, r] of Object.entries(c.respuestas)) for (const san of Object.keys(r)) if (!pedidas.has(`${id} ${san}`)) errores.push(`respuestas ${id}: sobra ${san}`);
+  for (const a of c.aperturas) if (!deApertura.has(a.id)) errores.push(`apertura ${a.id}: no se usa`);
   errores.push(...validarTactica(c));
-  const usadas = new Set([...enLecciones, ...c.examenes.flatMap((x) => x.secciones.flatMap((s) => s.ejercicios.map((e) => e.posicion)))]);
+  const usadas = new Set([...enLecciones.keys(), ...c.examenes.flatMap((x) => x.secciones.flatMap((s) => s.ejercicios.map((e) => e.posicion)))]);
   for (const id of c.posiciones.keys()) if (!usadas.has(id)) errores.push(`posición ${id}: no se usa`);
   return { errores, resumen };
 }

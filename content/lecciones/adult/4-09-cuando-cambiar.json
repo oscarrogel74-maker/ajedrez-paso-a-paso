@@ -1,0 +1,155 @@
+{
+  "id": "4-09-cuando-cambiar",
+  "concepto": "cuando-cambiar",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 9,
+  "titulo": "Cuándo cambiar piezas",
+  "corto": "Cambios",
+  "pieza": "wR",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Con ventaja, cambia piezas",
+      "texto": "Tienes un alfil de más. Con cada cambio igual, tu ventaja pesa más, porque quedan menos piezas para defender.",
+      "ejercicio": {
+        "id": "n4l09-p1",
+        "tema": "cuando-cambiar",
+        "posicion": "cam-ventaja",
+        "enunciado": "Cambia las torres.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "r"
+          },
+          "soluciones": [
+            "Rxd8+"
+          ]
+        },
+        "pistas": [
+          "Las torres se miran en la columna d.",
+          "Captura en d8."
+        ],
+        "exito": "Quedan dos piezas contra una. Defenderse es mucho más difícil para las negras."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cuándo sí y cuándo no",
+      "texto": "Cambia si tienes más material, si te atacan o si eliminas una pieza clave. Evita cambiar si tienes más espacio o si tu ataque necesita esas piezas. Con ventaja, cambia piezas, no peones.",
+      "posicion": "cam-ventaja",
+      "flechas": [
+        "d1d8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l09-e1",
+        "tema": "cuando-cambiar",
+        "posicion": "cam-defensor",
+        "enunciado": "El alfil de g7 es el mejor defensor del rey negro. Cámbialo.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "b"
+          },
+          "soluciones": [
+            "Bxg7"
+          ]
+        },
+        "pistas": [
+          "Tu alfil de h6 ya lo ataca.",
+          "Captura en g7."
+        ],
+        "exito": "El rey tiene que recapturar. Las casillas oscuras a su alrededor quedan débiles."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l09-e2",
+        "tema": "cuando-cambiar",
+        "posicion": "cam-peones",
+        "enunciado": "Tienes dos peones de más. Cambia las torres y entra en un final ganado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "r"
+          },
+          "soluciones": [
+            "Rxd6"
+          ]
+        },
+        "pistas": [
+          "La torre negra está en d6.",
+          "Captura en d6."
+        ],
+        "exito": "Sin torres, el rey negro solo no puede frenar dos peones unidos."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l09-e3",
+        "tema": "cuando-cambiar",
+        "posicion": "lp-05jmh",
+        "enunciado": "Partida real. Las torres blancas y negras se enfrentan en la segunda fila. Haz el cambio.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "r"
+          },
+          "soluciones": [
+            "Rxd2"
+          ]
+        },
+        "pistas": [
+          "La torre negra entró en tu campo, en d2.",
+          "Captúrala con la torre de e2."
+        ],
+        "exito": "Cambiaste la pieza más activa del rival. Es otro buen motivo para cambiar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n4l09-e4",
+        "tema": "cuando-cambiar",
+        "posicion": "lp-05ctl",
+        "enunciado": "Partida real. Juegan las negras. La dama blanca amenaza a tu rey. Cámbiala.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "cambio",
+            "pieza": "q"
+          },
+          "soluciones": [
+            "Qxc7"
+          ]
+        },
+        "pistas": [
+          "Las damas se miran en la columna c.",
+          "Captura en c7."
+        ],
+        "exito": "Cuando te atacan, cambiar damas casi siempre alivia."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Con ventaja, cambia piezas. Si te atacan, cambia a los atacantes."
+    }
+  ]
+}

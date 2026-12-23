@@ -25,7 +25,7 @@ export type Perfil = z.infer<typeof Perfil>;
 /** Avance terminado de una lección, un examen o un entrenador. */
 export const Avance = z.object({
   perfilId: z.string(),
-  /** leccion:<id> | examen:<nivel> | coordenadas | repaso */
+  /** leccion:<id> | examen:<nivel> | partida:<id> | coordenadas | repaso */
   clave: z.string(),
   veces: z.number().int(),
   /** Mejor proporción de respuestas correctas al primer intento, de 0 a 1. */
@@ -40,7 +40,7 @@ export const Intento = z.object({
   perfilId: z.string(),
   ejercicioId: z.string(),
   tema: z.string(),
-  origen: z.enum(['leccion', 'examen', 'coordenadas', 'tactica', 'repaso']),
+  origen: z.enum(['leccion', 'examen', 'coordenadas', 'tactica', 'repaso', 'partida']),
   errores: z.number().int(),
   pistas: z.number().int(),
   revelado: z.boolean(),

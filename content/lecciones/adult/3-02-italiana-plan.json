@@ -1,0 +1,158 @@
+{
+  "id": "3-02-italiana-plan",
+  "concepto": "italiana-plan",
+  "audience": "adult",
+  "nivel": 3,
+  "orden": 2,
+  "titulo": "Italiana: planes y una trampa",
+  "corto": "Italiana 2",
+  "pieza": "wB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "La ruptura central",
+      "texto": "Una {t:ruptura} es un avance de peón que ataca a otro peón para abrir líneas. En la italiana, c3 y d3 la preparan.",
+      "ejercicio": {
+        "id": "n3l02-p1",
+        "tema": "italiana-plan",
+        "posicion": "ita-plan",
+        "enunciado": "Haz la ruptura en el centro.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "ruptura"
+          },
+          "soluciones": [
+            "d4"
+          ]
+        },
+        "pistas": [
+          "Tu peón de c3 apoya una casilla del centro.",
+          "Avanza el peón de d3."
+        ],
+        "exito": "El peón ataca e5. Si hay cambios, tus piezas tendrán líneas abiertas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "La estructura y tu plan",
+      "texto": "La {t:estructura-peones|estructura de peones} es el dibujo que forman los peones. Aquí tienes e4, c3 y d3. Tu plan: caballo a g3, torre a e1 y avance a d4 cuando esté apoyado.",
+      "posicion": "ita-6",
+      "flechas": [
+        "d3d4"
+      ],
+      "marcas": [
+        "c3",
+        "d3",
+        "e4"
+      ]
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "El plan de las negras",
+      "texto": "Las negras también tienen un plan: sostener e5, completar su desarrollo y avanzar el peón de d6 a d5. Si lo logran cómodas, igualan el centro. Por eso conviene avanzar primero.",
+      "posicion": "ita-plan-2",
+      "flechas": [
+        "d4e5"
+      ],
+      "marcas": [
+        "e5"
+      ]
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x3",
+      "titulo": "Una trampa: el mate de Légal",
+      "texto": "El alfil de g4 parece clavar a tu caballo contra la dama. Pero si capturas en e5 y el alfil se lleva tu dama, las negras reciben mate en dos jugadas.",
+      "posicion": "ita-legal",
+      "flechas": [
+        "g4f3",
+        "f3e5"
+      ],
+      "marcas": [
+        "d1"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n3l02-e1",
+        "tema": "italiana-plan",
+        "posicion": "ita-legal-2",
+        "enunciado": "Capturaron tu dama. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c4f7",
+            "e8e7",
+            "c3d5"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Empieza con un jaque en el punto débil.",
+          "Captura en f7 con el alfil."
+        ],
+        "exito": "Tres piezas pequeñas dan mate. El rey negro no tuvo salida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n3l02-e2",
+        "tema": "italiana-plan",
+        "posicion": "li-30mto",
+        "enunciado": "La misma trampa en una partida real. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c4f7",
+            "e8e7",
+            "c3d5"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Tu alfil apunta a f7.",
+          "Captura en f7 con jaque."
+        ],
+        "exito": "El alfil saca al rey y el caballo remata desde d5."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n3l02-e3",
+        "tema": "italiana-plan",
+        "posicion": "li-2mzg9",
+        "enunciado": "Otra partida real. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c4f7",
+            "e8e7",
+            "h6g5"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "El primer paso es el mismo.",
+          "Captura en f7 con el alfil de c4."
+        ],
+        "exito": "Esta vez remata el otro alfil, desde g5."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Apoya el centro, avanza el peón de d en el momento justo y mira siempre f7."
+    }
+  ]
+}

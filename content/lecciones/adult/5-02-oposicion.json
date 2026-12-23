@@ -1,0 +1,154 @@
+{
+  "id": "5-02-oposicion",
+  "concepto": "oposicion",
+  "audience": "adult",
+  "nivel": 5,
+  "orden": 2,
+  "titulo": "La oposición",
+  "corto": "Oposición",
+  "pieza": "wK",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dos reyes frente a frente",
+      "texto": "Cuando los reyes se enfrentan con una casilla en medio, quien debe mover tiene que ceder el paso. El otro tiene la {t:oposicion|oposición}.",
+      "ejercicio": {
+        "id": "n5l02-p1",
+        "tema": "oposicion",
+        "posicion": "opo-1",
+        "enunciado": "Juegan las negras. ¿Quién tiene la oposición?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Nadie"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "oposicion",
+            "valores": [
+              "w",
+              "b",
+              "nadie"
+            ]
+          }
+        },
+        "pistas": [
+          "Los reyes están en e4 y e6, con una casilla en medio.",
+          "La tiene quien no debe mover."
+        ],
+        "exito": "Las negras deben mover y ceder el paso. Las blancas tienen la oposición."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Para qué sirve",
+      "texto": "Los reyes no pueden acercarse a menos de una casilla. Por eso, el que debe mover se aparta, y el otro avanza. En un final de peones, eso decide la partida.",
+      "posicion": "opo-1",
+      "flechas": [
+        "e4d5",
+        "e4f5"
+      ],
+      "marcas": [
+        "d5",
+        "e5",
+        "f5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n5l02-e1",
+        "tema": "oposicion",
+        "posicion": "opo-2",
+        "enunciado": "Juegan las blancas. ¿Quién tiene la oposición?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Nadie"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "oposicion",
+            "valores": [
+              "w",
+              "b",
+              "nadie"
+            ]
+          }
+        },
+        "pistas": [
+          "Cuenta las casillas que hay entre los reyes.",
+          "Debe haber un número impar."
+        ],
+        "exito": "Entre d3 y d6 hay dos casillas. Nadie la tiene todavía."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n5l02-e2",
+        "tema": "oposicion",
+        "posicion": "opo-3",
+        "enunciado": "Juega con las negras. Toma la oposición y resiste 3 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 3,
+          "meta": "tablas"
+        },
+        "pistas": [
+          "Busca la casilla que deja a los reyes frente a frente.",
+          "El rey blanco está en e4. Ve a e6."
+        ],
+        "exito": "Con la oposición, el rey blanco no puede pasar. Son tablas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Para ganar",
+      "texto": "Si el bando fuerte tiene la oposición, el rey defensor se aparta y el tuyo avanza por el otro lado. Después, el peón lo sigue con el camino libre.",
+      "posicion": "opo-4",
+      "flechas": [
+        "e5f6"
+      ],
+      "marcas": [
+        "e7",
+        "f7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n5l02-e3",
+        "tema": "oposicion",
+        "posicion": "opo-4",
+        "enunciado": "Ahora con las blancas. El rey negro se apartó a d7. Pasa por el otro lado y corona en 8 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 8,
+          "meta": "coronar"
+        },
+        "pistas": [
+          "Tu rey debe ir delante del peón.",
+          "Lleva el rey a f6."
+        ],
+        "exito": "Tu rey le abrió el camino al peón."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Tiene la oposición quien no debe mover cuando los reyes se enfrentan."
+    }
+  ]
+}

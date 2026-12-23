@@ -1,0 +1,182 @@
+{
+  "id": "5-01-cuadrado",
+  "concepto": "cuadrado",
+  "audience": "adult",
+  "nivel": 5,
+  "orden": 1,
+  "titulo": "El cuadrado del peón",
+  "corto": "Cuadrado",
+  "pieza": "wP",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una carrera",
+      "texto": "Tu rey está lejos y no puede ayudar. Pero el rey negro también está lejos del peón.",
+      "ejercicio": {
+        "id": "n5l01-p1",
+        "tema": "cuadrado",
+        "posicion": "cua-1",
+        "enunciado": "Corona el peón en 4 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 4,
+          "meta": "coronar"
+        },
+        "pistas": [
+          "Cada jugada cuenta: no muevas el rey.",
+          "Avanza el peón de b4 en cada jugada."
+        ],
+        "exito": "El rey negro no llegó a tiempo. Hay un truco para saberlo sin contar jugada por jugada."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El truco",
+      "texto": "Dibuja un cuadrado desde el peón hasta la última fila. Se llama {t:cuadrado|cuadrado del peón}. Si el rey rival puede entrar en él con su jugada, alcanza al peón. Si no, el peón corona.",
+      "posicion": "cua-1",
+      "flechas": [
+        "h4g4"
+      ],
+      "marcas": [
+        "b4",
+        "b8",
+        "f8",
+        "f4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n5l01-e1",
+        "tema": "cuadrado",
+        "posicion": "cua-2",
+        "enunciado": "Juegan las negras. ¿Qué pasa con el mejor juego?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "El cuadrado del peón de a4 va hasta la columna e.",
+          "¿Puede el rey pasar de f5 a la columna e?"
+        ],
+        "exito": "El rey entra en el cuadrado en una jugada y alcanza al peón."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n5l01-e2",
+        "tema": "cuadrado",
+        "posicion": "cua-3",
+        "enunciado": "Ahora el rey está una columna más lejos. Juegan las negras. ¿Qué pasa?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "El cuadrado llega hasta la columna e.",
+          "Desde g5, el rey solo llega a la columna f."
+        ],
+        "exito": "El rey se queda fuera del cuadrado y el peón corona."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Cuidado con el doble paso",
+      "texto": "Un peón en su casilla inicial puede avanzar dos. Dibuja el cuadrado como si el peón ya estuviera una fila más adelante.",
+      "posicion": "cua-4",
+      "flechas": [
+        "a2a4"
+      ],
+      "marcas": [
+        "a3",
+        "a8",
+        "f8",
+        "f3"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n5l01-e3",
+        "tema": "cuadrado",
+        "posicion": "cua-4",
+        "enunciado": "Juegan las blancas y el peón está en su casilla inicial. ¿Qué pasa?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "El peón corona",
+            "Son tablas"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "final-peon",
+            "valores": [
+              "gana",
+              "tablas"
+            ]
+          }
+        },
+        "pistas": [
+          "El peón va a avanzar dos casillas.",
+          "Con el peón en a4, el cuadrado llega a la columna e."
+        ],
+        "exito": "Después del doble paso, el rey de g4 no entra en el cuadrado."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n5l01-e4",
+        "tema": "cuadrado",
+        "posicion": "cua-2",
+        "enunciado": "Ahora juega con las negras. Alcanza al peón y resiste 4 jugadas.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 4,
+          "meta": "tablas"
+        },
+        "pistas": [
+          "Entra en el cuadrado con tu primera jugada.",
+          "Lleva el rey a la columna e."
+        ],
+        "exito": "El rey llegó a tiempo. El cuadrado te lo dijo desde el principio."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Si el rey entra en el cuadrado, alcanza al peón."
+    }
+  ]
+}

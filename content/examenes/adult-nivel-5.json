@@ -1,0 +1,855 @@
+{
+  "nivel": 5,
+  "audience": "adult",
+  "aprobar": 0.8,
+  "secciones": [
+    {
+      "tema": "cuadrado",
+      "leccion": "5-01-cuadrado",
+      "tomar": 4,
+      "ejercicios": [
+        {
+          "id": "x5-cuadrado-1",
+          "tema": "cuadrado",
+          "posicion": "x5-cua-1",
+          "enunciado": "Juegan las negras. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El cuadrado va de h4 a d8. El rey entra por la columna d."
+        },
+        {
+          "id": "x5-cuadrado-2",
+          "tema": "cuadrado",
+          "posicion": "x5-cua-2",
+          "enunciado": "Juegan las negras. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El cuadrado del peón de g5 llega hasta la columna d."
+        },
+        {
+          "id": "x5-cuadrado-3",
+          "tema": "cuadrado",
+          "posicion": "x5-cua-3",
+          "enunciado": "El rey negro está lejos. Corona en 5 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 5,
+            "meta": "coronar"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El rey negro estaba fuera del cuadrado."
+        },
+        {
+          "id": "x5-cuadrado-4",
+          "tema": "cuadrado",
+          "posicion": "x5-cua-4",
+          "enunciado": "Juegan las blancas. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Con el doble paso, el cuadrado empieza en la cuarta fila."
+        },
+        {
+          "id": "x5-cuadrado-5",
+          "tema": "cuadrado",
+          "posicion": "x5-cua-5",
+          "enunciado": "Juegan las negras. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El cuadrado del peón de b4 llega hasta la columna f."
+        }
+      ]
+    },
+    {
+      "tema": "oposicion",
+      "leccion": "5-02-oposicion",
+      "tomar": 3,
+      "ejercicios": [
+        {
+          "id": "x5-oposicion-1",
+          "tema": "oposicion",
+          "posicion": "x5-opo-1",
+          "enunciado": "Juegan las blancas. ¿Quién tiene la oposición?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Nadie"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "oposicion",
+              "valores": [
+                "w",
+                "b",
+                "nadie"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los reyes están enfrentados y deben mover las blancas."
+        },
+        {
+          "id": "x5-oposicion-2",
+          "tema": "oposicion",
+          "posicion": "x5-opo-2",
+          "enunciado": "Juegan las negras. ¿Quién tiene la oposición?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Nadie"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "oposicion",
+              "valores": [
+                "w",
+                "b",
+                "nadie"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los reyes están enfrentados y deben mover las negras."
+        },
+        {
+          "id": "x5-oposicion-3",
+          "tema": "oposicion",
+          "posicion": "x5-opo-3",
+          "enunciado": "Juegan las negras. ¿Quién tiene la oposición?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Nadie"
+            ],
+            "correcta": 2,
+            "regla": {
+              "tipo": "oposicion",
+              "valores": [
+                "w",
+                "b",
+                "nadie"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los reyes no están en la misma columna, fila ni diagonal."
+        },
+        {
+          "id": "x5-oposicion-4",
+          "tema": "oposicion",
+          "posicion": "x5-opo-4",
+          "enunciado": "Juega con las negras. Toma la oposición y resiste 3 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 3,
+            "meta": "tablas"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Con la oposición, el rey blanco no puede pasar."
+        },
+        {
+          "id": "x5-oposicion-5",
+          "tema": "oposicion",
+          "posicion": "x5-opo-5",
+          "enunciado": "Juegas con blancas. Pasa por el otro lado y corona en 8 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 8,
+            "meta": "coronar"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Tu rey le abrió el camino al peón."
+        }
+      ]
+    },
+    {
+      "tema": "casillas-clave",
+      "leccion": "5-03-casillas-clave",
+      "tomar": 3,
+      "ejercicios": [
+        {
+          "id": "x5-casillas-clave-1",
+          "tema": "casillas-clave",
+          "posicion": "x5-cla-1",
+          "enunciado": "Toca las casillas clave del peón de d4.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "c6",
+              "d6",
+              "e6"
+            ],
+            "regla": {
+              "tipo": "clave",
+              "peon": "d4"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Están dos filas adelante del peón."
+        },
+        {
+          "id": "x5-casillas-clave-2",
+          "tema": "casillas-clave",
+          "posicion": "x5-cla-2",
+          "enunciado": "Toca las casillas clave del peón de f3.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "e5",
+              "f5",
+              "g5"
+            ],
+            "regla": {
+              "tipo": "clave",
+              "peon": "f3"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Están dos filas adelante del peón."
+        },
+        {
+          "id": "x5-casillas-clave-3",
+          "tema": "casillas-clave",
+          "posicion": "x5-cla-3",
+          "enunciado": "Entra en una casilla clave y corona en 8 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 8,
+            "meta": "coronar"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Primero el rey, después el peón."
+        },
+        {
+          "id": "x5-casillas-clave-4",
+          "tema": "casillas-clave",
+          "posicion": "x5-cla-4",
+          "enunciado": "Juegan las blancas. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El rey negro cierra el paso a las casillas clave."
+        },
+        {
+          "id": "x5-casillas-clave-5",
+          "tema": "casillas-clave",
+          "posicion": "x5-cla-5",
+          "enunciado": "Juegan las blancas. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El rey entra en h6, una casilla clave."
+        }
+      ]
+    },
+    {
+      "tema": "rey-y-peon",
+      "leccion": "5-04-rey-y-peon",
+      "tomar": 4,
+      "ejercicios": [
+        {
+          "id": "x5-rey-y-peon-1",
+          "tema": "rey-y-peon",
+          "posicion": "x5-rey-1",
+          "enunciado": "Corona el peón en 6 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 6,
+            "meta": "coronar"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El rey controló la casilla de coronación."
+        },
+        {
+          "id": "x5-rey-y-peon-2",
+          "tema": "rey-y-peon",
+          "posicion": "x5-rey-2",
+          "enunciado": "Juega con las negras. Resiste 4 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 4,
+            "meta": "tablas"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Retrocediste en línea recta."
+        },
+        {
+          "id": "x5-rey-y-peon-3",
+          "tema": "rey-y-peon",
+          "posicion": "x5-rey-3",
+          "enunciado": "Corona en 3 jugadas.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 3,
+            "meta": "coronar"
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón llegó a la séptima fila sin dar jaque."
+        },
+        {
+          "id": "x5-rey-y-peon-4",
+          "tema": "rey-y-peon",
+          "posicion": "x5-rey-4",
+          "enunciado": "Juegan las blancas. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Con un peón de la orilla, el rey defensor llega a la esquina."
+        },
+        {
+          "id": "x5-rey-y-peon-5",
+          "tema": "rey-y-peon",
+          "posicion": "x5-rey-5",
+          "enunciado": "Juegan las blancas. ¿Qué pasa con el mejor juego?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El peón corona",
+              "Son tablas"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "final-peon",
+              "valores": [
+                "gana",
+                "tablas"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Hay que saber si el peón llega a la séptima con jaque o sin él."
+        }
+      ]
+    },
+    {
+      "tema": "philidor",
+      "leccion": "5-05-philidor",
+      "tomar": 3,
+      "ejercicios": [
+        {
+          "id": "x5-philidor-1",
+          "tema": "philidor",
+          "posicion": "x5-phi-1",
+          "enunciado": "Juega con las negras. Lleva la torre a la fila que le cierra el paso al rey blanco y espera ahí.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "a1a6",
+              "h7g7",
+              "a6h6"
+            ],
+            "conserva": "tablas",
+            "notas": [
+              "El rey blanco no puede entrar."
+            ],
+            "tambien": [
+              [
+                "Kc8",
+                "Ke8",
+                "Ra2",
+                "Ra3",
+                "Ra4",
+                "Ra5+",
+                "Rb1",
+                "Rd1",
+                "Rf1",
+                "Rg1"
+              ],
+              [
+                "Kc8",
+                "Ke8",
+                "Ra1",
+                "Ra2",
+                "Ra3",
+                "Ra4",
+                "Ra5+",
+                "Rf6"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Torre en la fila 6 hasta que el peón avance."
+        },
+        {
+          "id": "x5-philidor-2",
+          "tema": "philidor",
+          "posicion": "x5-phi-2",
+          "enunciado": "Juega con las negras. El peón avanzó a d6. Prepara los jaques desde atrás.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "h6h1",
+              "c5c6",
+              "h1c1"
+            ],
+            "conserva": "tablas",
+            "notas": [
+              "La torre va a la fila 1."
+            ],
+            "tambien": [
+              [
+                "Rh2",
+                "Rh3",
+                "Rh4"
+              ],
+              []
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón ya no protege a su rey de los jaques."
+        },
+        {
+          "id": "x5-philidor-3",
+          "tema": "philidor",
+          "posicion": "x5-phi-3",
+          "enunciado": "Juega con las negras. Solo una jugada evita la derrota.",
+          "objetivo": {
+            "tipo": "mejor-jugada",
+            "soluciones": [
+              "Rc1+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque desde atrás aleja al rey blanco."
+        },
+        {
+          "id": "x5-philidor-4",
+          "tema": "philidor",
+          "posicion": "x5-phi-4",
+          "enunciado": "Juega con las negras. Ciérrale el paso al rey blanco con la torre y espera ahí.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "b1b6",
+              "a7c7",
+              "b6a6"
+            ],
+            "conserva": "tablas",
+            "notas": [
+              "El rey blanco no puede entrar."
+            ],
+            "tambien": [
+              [
+                "Kg8",
+                "Rb2",
+                "Rb3",
+                "Rb4",
+                "Rb5+",
+                "Rb8",
+                "Rc1",
+                "Rd1",
+                "Re1+",
+                "Rf1",
+                "Rg1",
+                "Rh1"
+              ],
+              [
+                "Ke8",
+                "Kg8",
+                "Rb1",
+                "Rb2",
+                "Rb3",
+                "Rb4",
+                "Rb5+",
+                "Rb8",
+                "Rh6"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Torre en la fila 6 hasta que el peón avance."
+        },
+        {
+          "id": "x5-philidor-5",
+          "tema": "philidor",
+          "posicion": "x5-phi-5",
+          "enunciado": "Juega con las negras. Las blancas amenazan mate. Solo una jugada salva la partida.",
+          "objetivo": {
+            "tipo": "mejor-jugada",
+            "soluciones": [
+              "Re1+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El jaque desde atrás aleja al rey blanco."
+        }
+      ]
+    },
+    {
+      "tema": "lucena",
+      "leccion": "5-06-lucena",
+      "tomar": 3,
+      "ejercicios": [
+        {
+          "id": "x5-lucena-1",
+          "tema": "lucena",
+          "posicion": "x5-luc-1",
+          "enunciado": "Gana con las blancas. Aleja al rey negro y prepara el puente.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "d1e1",
+              "e7f7",
+              "e1e4"
+            ],
+            "conserva": "victoria",
+            "notas": [
+              "El rey negro se aleja."
+            ],
+            "tambien": [
+              [
+                "Ra1",
+                "Rc1",
+                "Rd3",
+                "Rd4",
+                "Rd5",
+                "Rd7+",
+                "Rd8",
+                "Rf1",
+                "Rg1",
+                "Rh1"
+              ],
+              [
+                "Kd7",
+                "Kd8",
+                "Ra1",
+                "Rc1",
+                "Rd1",
+                "Re3",
+                "Re5",
+                "Rf1+",
+                "Rg1",
+                "Rh1"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre en la fila 4 espera para tapar los jaques."
+        },
+        {
+          "id": "x5-lucena-2",
+          "tema": "lucena",
+          "posicion": "x5-luc-2",
+          "enunciado": "Gana con las blancas. Saca al rey, camina hacia tu torre y tapa el jaque.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "c8d7",
+              "b1d1",
+              "d7c6",
+              "d1c1",
+              "c6d6",
+              "c1d1",
+              "d6c5",
+              "d1c1",
+              "e4c4"
+            ],
+            "conserva": "victoria",
+            "notas": [
+              "El rey sale.",
+              "Proteges el peón.",
+              "Te acercas a tu torre.",
+              "Falta tapar."
+            ],
+            "tambien": [
+              [
+                "Kd8",
+                "Ra4",
+                "Rc4",
+                "Rd4",
+                "Re2",
+                "Re3",
+                "Re5",
+                "Rf4+",
+                "Rg4",
+                "Rh4"
+              ],
+              [
+                "Kc8"
+              ],
+              [
+                "Kb6",
+                "Kb7",
+                "Kd7"
+              ],
+              [
+                "Kc6",
+                "Ke5"
+              ],
+              [
+                "Kb6",
+                "Kd6"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Construiste el puente."
+        },
+        {
+          "id": "x5-lucena-3",
+          "tema": "lucena",
+          "posicion": "x5-luc-3",
+          "enunciado": "Las negras dan jaque en c1. Completa el puente.",
+          "objetivo": {
+            "tipo": "mejor-jugada",
+            "soluciones": [
+              "Rc4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre tapa el jaque y el peón corona."
+        },
+        {
+          "id": "x5-lucena-4",
+          "tema": "lucena",
+          "posicion": "x5-luc-4",
+          "enunciado": "Gana con las blancas. Aleja al rey negro y prepara el puente.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "e1d1",
+              "d7c7",
+              "d1d4"
+            ],
+            "conserva": "victoria",
+            "notas": [
+              "El rey negro se aleja."
+            ],
+            "tambien": [
+              [
+                "Ra1",
+                "Rb1",
+                "Rc1",
+                "Re3",
+                "Re4",
+                "Re5",
+                "Re7+",
+                "Re8",
+                "Rf1",
+                "Rh1"
+              ],
+              [
+                "Ke7",
+                "Ke8",
+                "Ra1",
+                "Rb1",
+                "Rc1+",
+                "Rd3",
+                "Rd5",
+                "Re1",
+                "Rf1",
+                "Rh1"
+              ]
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre en la fila 4 espera para tapar los jaques."
+        },
+        {
+          "id": "x5-lucena-5",
+          "tema": "lucena",
+          "posicion": "x5-luc-5",
+          "enunciado": "Las negras dan jaque en f1. Completa el puente.",
+          "objetivo": {
+            "tipo": "mejor-jugada",
+            "soluciones": [
+              "Rf4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre tapa el jaque y el peón corona."
+        }
+      ]
+    }
+  ]
+}

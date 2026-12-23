@@ -39,7 +39,8 @@ function useDestino(nivel: number): Destino {
 
 export function Inicio() {
   const perfil = usePerfil();
-  const { avances, tarjetas, repasosHoy } = useEstado();
+  const { avances, sesiones, tarjetas, repasosHoy } = useEstado();
+  const partidaAMedias = [...sesiones.keys()].some((k) => k.startsWith('partida:'));
   const listos = nivelesListos(perfil.audience);
   const nivel = nivelActual(listos, avances);
   const destino = useDestino(nivel);
@@ -62,6 +63,7 @@ export function Inicio() {
             : tarjetas.length === 0 ? 'Las posiciones de tus lecciones vuelven aquí antes de que las olvides.'
             : cuandoVuelve(tarjetas, repasosHoy)}</span></a>
           <a href="#/tactica"><strong>Entrenador de táctica</strong><span>Problemas de partidas reales, por tema y dificultad.</span></a>
+          <a href="#/partidas"><strong>Partidas modelo</strong><span>{partidaAMedias ? 'Tienes una partida a medias.' : 'Diez partidas clásicas, explicadas. Adivina las jugadas clave.'}</span></a>
           <a href="#/coordenadas"><strong>Coordenadas</strong><span>Encuentra casillas por su nombre, sin reloj.</span></a>
           <a href="#/glosario"><strong>Glosario</strong><span>Cada término, explicado en una frase.</span></a>
           <a href="#/ajustes"><strong>Ajustes y copia de seguridad</strong><span>Tema, letra, voz, notación y perfiles.</span></a>

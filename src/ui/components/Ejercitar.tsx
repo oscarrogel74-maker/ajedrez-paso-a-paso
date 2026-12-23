@@ -7,26 +7,44 @@ import { Sello, Tablero } from '../board/Tablero.tsx';
 import { Texto } from './Texto.tsx';
 
 const PAUSA = 750;
+const PASO = 450;
+/** Un tramo largo de una partida pasa más rápido, para no hacer esperar. */
+const CAMINO_MAXIMO = 8000;
+
+/** Muestra una por una las jugadas que llevan hasta esta pantalla. Devuelve null cuando ya se vieron. */
+export function useCamino(antes: string[] | undefined): string | null {
+  const [i, setI] = useState(0);
+  const n = antes?.length ?? 0;
+  useEffect(() => {
+    if (i >= n) return;
+    const t = setTimeout(() => setI(i + 1), Math.min(PASO, CAMINO_MAXIMO / n));
+    return () => clearTimeout(t);
+  }, [i, n]);
+  return i < n ? antes![i]! : null;
+}
 
 /**
  * Posición que se ve. Las jugadas del rival (la previa, su respuesta y la refutación) se muestran con una pausa
  * para que se note qué cambió; el estado guardado ya es el final, así que nada se pierde al salir.
  */
 function useFenVisible(pos: Posicion, run: PasoRun): { fen: string; enPausa: boolean } {
+  const intacto = run.estado === 'activo' && run.jugadas.length === 0 && run.errores === 0 && run.pistas === 0 && !run.retro;
+  const camino = useCamino(intacto ? pos.antes : undefined);
   const antes = run.estado === 'refutado' && run.retro?.fenError ? run.retro.fenError
     : run.estado === 'activo' && run.retro?.sigue && run.tras ? run.tras
-    : pos.previa && run.estado === 'activo' && run.jugadas.length === 0 && run.errores === 0 && run.pistas === 0 && !run.retro ? pos.fen : null;
+    : pos.previa && intacto ? pos.fen : null;
   const clave = `${antes}|${run.fen}`;
   const [lista, setLista] = useState<string | null>(null);
   useEffect(() => {
-    if (!antes) return;
+    if (!antes || camino) return;
     const t = setTimeout(() => setLista(clave), PAUSA);
     return () => clearTimeout(t);
-  }, [antes, clave]);
+  }, [antes, clave, camino]);
+  if (camino) return { fen: camino, enPausa: true };
   return antes && lista !== clave ? { fen: antes, enPausa: true } : { fen: run.fen, enPausa: false };
 }
 
-export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues, examen = false }: {
+export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues, examen = false, bando }: {
   ej: Ejercicio;
   pos: Posicion;
   run: PasoRun;
@@ -37,18 +55,20 @@ export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues
   /** Contenido que va debajo de los botones, como los filtros del entrenador. */
   despues?: ReactNode;
   examen?: boolean;
+  /** Lado de quien aprende cuando la pantalla no se responde moviendo. */
+  bando?: 'w' | 'b' | undefined;
 }) {
   const { fen, enPausa } = useFenVisible(pos, run);
   const o = ej.objetivo;
   const activo = run.estado === 'activo' && !enPausa;
   // Se mira desde el bando que mueve el alumno; si solo observa, siempre desde las blancas.
   const juega = seMueve(o);
-  const orientacion = juega && turnoDe(inicioDe(pos).fen) === 'b' ? 'black' : 'white';
+  const orientacion = (juega ? turnoDe(inicioDe(pos).fen) : bando) === 'b' ? 'black' : 'white';
   const modo = !activo ? 'ver' : o.tipo === 'casillas' ? 'tocar' : juega ? 'mover' : 'ver';
   const pista = run.pistas === 2 && activo && !examen ? ((o.tipo === 'recorrido' ? run.jugadas.at(-1)?.slice(2, 4) : null) ?? siguienteJugada(ej, pos, run)?.from ?? null) : null;
   const metas = o.tipo === 'recorrido' && run.estado !== 'resuelto' ? o.metas.filter((s) => !run.visitadas.includes(s)) : [];
-  const fallo = run.retro !== null && !run.retro.sigue && run.estado !== 'resuelto';
-  const bien = run.retro?.sigue === true || (run.estado === 'resuelto' && !(examen && run.errores > 0));
+  const fallo = run.retro !== null && !run.retro.sigue && !run.retro.desvio && run.estado !== 'resuelto';
+  const bien = run.retro?.sigue === true || run.retro?.desvio === true || (run.estado === 'resuelto' && !(examen && run.errores > 0));
   const flechas = enPausa ? [] : [...(run.retro?.flechas ?? []), ...(run.retro ? [] : (ej.flechas ?? []))].map((f) => f.slice(0, 4));
 
   return (
@@ -76,6 +96,7 @@ export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues
         {titulo}
         {texto && <p className="explicacion"><Texto>{texto}</Texto></p>}
         <p className="consigna"><Texto plano>{ej.enunciado}</Texto></p>
+        {o.tipo === 'linea' && o.apertura && run.estado !== 'resuelto' && <p className="ayuda">Jugada {Math.floor(run.jugadas.length / 2) + 1} de {(o.jugadas.length + 1) / 2} de la línea.</p>}
         {o.tipo === 'tecnica' && <p className="ayuda">Llevas {Math.ceil(run.jugadas.length / 2)} de {o.tope} jugadas.</p>}
         {o.tipo === 'opcion' && (
           <div className="opciones" role="group" aria-label="Respuestas">

@@ -1,0 +1,761 @@
+{
+  "nivel": 4,
+  "audience": "adult",
+  "aprobar": 0.8,
+  "secciones": [
+    {
+      "tema": "actividad",
+      "leccion": "4-01-actividad",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-actividad-1",
+          "tema": "actividad",
+          "posicion": "x-act-1",
+          "enunciado": "¿Qué pieza blanca ataca más casillas?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El caballo de a1",
+              "El alfil de b2",
+              "El rey de g1"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "mas-activa",
+              "valores": [
+                "a1",
+                "b2",
+                "g1"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil domina la diagonal larga."
+        },
+        {
+          "id": "x4-actividad-2",
+          "tema": "actividad",
+          "posicion": "x-act-2",
+          "enunciado": "¿Qué caballo ataca más casillas?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El blanco de g3",
+              "El negro de d5",
+              "El negro de a1"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "mas-activa",
+              "valores": [
+                "g3",
+                "d5",
+                "a1"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "En el centro, un caballo ataca ocho casillas."
+        },
+        {
+          "id": "x4-actividad-3",
+          "tema": "actividad",
+          "posicion": "g-capablanca-44",
+          "enunciado": "¿Qué pieza menor ataca más casillas?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "El alfil de d3",
+              "El caballo de a5"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "mas-activa",
+              "valores": [
+                "d3",
+                "a5"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El caballo está en el borde. El alfil tiene dos diagonales."
+        }
+      ]
+    },
+    {
+      "tema": "columnas",
+      "leccion": "4-02-columnas",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-columnas-1",
+          "tema": "columnas",
+          "posicion": "lp-05g4k",
+          "enunciado": "Partida real. Lleva tu torre a la séptima fila.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "septima"
+            },
+            "soluciones": [
+              "Rb7+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre ataca desde la séptima y da jaque."
+        },
+        {
+          "id": "x4-columnas-2",
+          "tema": "columnas",
+          "posicion": "lp-05mjm",
+          "enunciado": "Partida real. Juegan las negras. Lleva una torre a la fila de los peones blancos.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "septima"
+            },
+            "soluciones": [
+              "Rcc2"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dos torres juntas en esa fila son muy peligrosas para el rey."
+        },
+        {
+          "id": "x4-columnas-3",
+          "tema": "columnas",
+          "posicion": "g-polgar-14",
+          "enunciado": "¿Qué columna está semiabierta para las negras?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "La columna c",
+              "La columna d",
+              "La columna e"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "columna",
+              "clase": "semiabierta",
+              "bando": "b",
+              "valores": [
+                "c",
+                "d",
+                "e"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Las negras capturaron en e4 con su peón de d. En esa columna solo queda el peón blanco."
+        }
+      ]
+    },
+    {
+      "tema": "casillas-debiles",
+      "leccion": "4-03-casillas-debiles",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-casillas-debiles-1",
+          "tema": "casillas-debiles",
+          "posicion": "g-smyslov-38",
+          "enunciado": "¿Qué casilla ya no puede defender ningún peón negro?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "c6",
+              "g6",
+              "e6"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "debil",
+              "bando": "b",
+              "valores": [
+                "c6",
+                "g6",
+                "e6"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de b5 ya avanzó y no puede volver para defender c6."
+        },
+        {
+          "id": "x4-casillas-debiles-2",
+          "tema": "casillas-debiles",
+          "posicion": "g-capablanca-42",
+          "enunciado": "Mira los peones blancos. ¿Qué casilla ya no pueden defender?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "b3",
+              "g4",
+              "c5"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "debil",
+              "bando": "w",
+              "valores": [
+                "b3",
+                "g4",
+                "c5"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los peones de a4 y c4 ya pasaron de largo."
+        },
+        {
+          "id": "x4-casillas-debiles-3",
+          "tema": "casillas-debiles",
+          "posicion": "g-menchik-23",
+          "enunciado": "¿Qué casilla ya no puede defender ningún peón negro?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "c6",
+              "f5",
+              "b5"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "debil",
+              "bando": "b",
+              "valores": [
+                "c6",
+                "f5",
+                "b5"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los peones de b6 y d6 ya avanzaron: ninguno puede defender c6."
+        }
+      ]
+    },
+    {
+      "tema": "puestos",
+      "leccion": "4-04-puestos",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-puestos-1",
+          "tema": "puestos",
+          "posicion": "lp-04ecl",
+          "enunciado": "Partida real. Juegan las blancas. Lleva el alfil a un puesto avanzado.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "puesto"
+            },
+            "soluciones": [
+              "Bd5+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de c4 defiende d5 y ningún peón negro puede echar al alfil."
+        },
+        {
+          "id": "x4-puestos-2",
+          "tema": "puestos",
+          "posicion": "lp-05uzy",
+          "enunciado": "Partida real. Toca el puesto avanzado de las blancas.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "e5"
+            ],
+            "regla": {
+              "tipo": "puestos",
+              "bando": "w"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de d4 defiende e5 y el caballo ya vive ahí."
+        },
+        {
+          "id": "x4-puestos-3",
+          "tema": "puestos",
+          "posicion": "lp-034yb",
+          "enunciado": "Partida real. Toca el puesto avanzado de las negras.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "d5"
+            ],
+            "regla": {
+              "tipo": "puestos",
+              "bando": "b"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de e6 defiende d5 y no hay peones blancos que lo alcancen."
+        }
+      ]
+    },
+    {
+      "tema": "alfiles",
+      "leccion": "4-05-alfiles",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-alfiles-1",
+          "tema": "alfiles",
+          "posicion": "lp-04mm6",
+          "enunciado": "Partida real. ¿Quién tiene el mejor alfil?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Son iguales"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "mejor-alfil",
+              "valores": [
+                "w",
+                "b",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los peones blancos están en el color de su alfil."
+        },
+        {
+          "id": "x4-alfiles-2",
+          "tema": "alfiles",
+          "posicion": "lp-02lqd",
+          "enunciado": "Partida real. ¿Quién tiene el mejor alfil?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Son iguales"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "mejor-alfil",
+              "valores": [
+                "w",
+                "b",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Tres peones negros están en el color de su alfil; ninguno blanco le estorba al suyo."
+        },
+        {
+          "id": "x4-alfiles-3",
+          "tema": "alfiles",
+          "posicion": "lp-03twh",
+          "enunciado": "Partida real. ¿Quién tiene el mejor alfil?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Son iguales"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "mejor-alfil",
+              "valores": [
+                "w",
+                "b",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Al alfil negro no le estorba ningún peón propio."
+        }
+      ]
+    },
+    {
+      "tema": "estructura",
+      "leccion": "4-06-estructura",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-estructura-1",
+          "tema": "estructura",
+          "posicion": "lp-02gof",
+          "enunciado": "Partida real. Toca los peones blancos doblados.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "f3",
+              "f4"
+            ],
+            "regla": {
+              "tipo": "doblados",
+              "bando": "w"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Están en la columna f y no se defienden entre ellos."
+        },
+        {
+          "id": "x4-estructura-2",
+          "tema": "estructura",
+          "posicion": "lp-0048h",
+          "enunciado": "Partida real. Toca los peones negros doblados.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "d4",
+              "d5"
+            ],
+            "regla": {
+              "tipo": "doblados",
+              "bando": "b"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Están en la columna d."
+        },
+        {
+          "id": "x4-estructura-3",
+          "tema": "estructura",
+          "posicion": "lp-02x70",
+          "enunciado": "Partida real. Toca el peón negro aislado.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "b4"
+            ],
+            "regla": {
+              "tipo": "aislados",
+              "bando": "b"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de b4 no tiene compañeros en las columnas a y c."
+        }
+      ]
+    },
+    {
+      "tema": "peon-aislado",
+      "leccion": "4-07-peon-aislado",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-peon-aislado-1",
+          "tema": "peon-aislado",
+          "posicion": "x-ais-1",
+          "enunciado": "Toca el peón blanco aislado.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "d4"
+            ],
+            "regla": {
+              "tipo": "aislados",
+              "bando": "w"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de d4 no tiene compañeros en las columnas c y e."
+        },
+        {
+          "id": "x4-peon-aislado-2",
+          "tema": "peon-aislado",
+          "posicion": "x-ais-2",
+          "enunciado": "¿Qué casilla ya no puede defender ningún peón negro?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "d4",
+              "f5",
+              "c6"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "debil",
+              "bando": "b",
+              "valores": [
+                "d4",
+                "f5",
+                "c6"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Sin peones en c y e, las negras no pueden controlar d4 con peones."
+        }
+      ]
+    },
+    {
+      "tema": "peon-pasado",
+      "leccion": "4-08-peon-pasado",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-peon-pasado-1",
+          "tema": "peon-pasado",
+          "posicion": "lp-06c7a",
+          "enunciado": "Partida real. Juegan las negras. Avanza un peón pasado.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "avanzar-pasado"
+            },
+            "soluciones": [
+              "d3"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los peones de c4 y d3 avanzan juntos y se defienden."
+        },
+        {
+          "id": "x4-peon-pasado-2",
+          "tema": "peon-pasado",
+          "posicion": "lp-00bca",
+          "enunciado": "Partida real. Juegan las negras. Bloquea el peón pasado de g7.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "bloqueo"
+            },
+            "soluciones": [
+              "Rg8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre en g8 detiene el peón."
+        },
+        {
+          "id": "x4-peon-pasado-3",
+          "tema": "peon-pasado",
+          "posicion": "lp-02utb",
+          "enunciado": "Partida real. Toca el peón negro pasado.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "h6"
+            ],
+            "regla": {
+              "tipo": "pasados",
+              "bando": "b"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Ningún peón blanco puede frenar al que está marcado."
+        },
+        {
+          "id": "x4-peon-pasado-4",
+          "tema": "peon-pasado",
+          "posicion": "lp-07olj",
+          "enunciado": "Partida real. Juegan las negras. Consigue un peón pasado.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "crear-pasado"
+            },
+            "soluciones": [
+              "Rxh4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Sin el peón de h4, el tuyo de h5 queda libre."
+        }
+      ]
+    },
+    {
+      "tema": "cuando-cambiar",
+      "leccion": "4-09-cuando-cambiar",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-cuando-cambiar-1",
+          "tema": "cuando-cambiar",
+          "posicion": "lp-07n8z",
+          "enunciado": "Partida real. Juegan las blancas con ventaja. Cambia una torre.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "cambio",
+              "pieza": "r"
+            },
+            "soluciones": [
+              "Rxe7"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Con ventaja, cada cambio acerca la victoria."
+        },
+        {
+          "id": "x4-cuando-cambiar-2",
+          "tema": "cuando-cambiar",
+          "posicion": "lp-03hww",
+          "enunciado": "Partida real. Juegan las negras con ventaja. Cambia una torre.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "cambio",
+              "pieza": "r"
+            },
+            "soluciones": [
+              "Rxh1"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Cambias una pieza activa del rival y conservas tu ventaja."
+        }
+      ]
+    },
+    {
+      "tema": "formar-plan",
+      "leccion": "4-10-formar-plan",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x4-formar-plan-1",
+          "tema": "formar-plan",
+          "posicion": "lp-022jp",
+          "enunciado": "Partida real. Juegan las negras. Los peones indican el plan: avanza el peón pasado.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "avanzar-pasado"
+            },
+            "soluciones": [
+              "c4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón pasado gana espacio con apoyo del rey."
+        },
+        {
+          "id": "x4-formar-plan-2",
+          "tema": "formar-plan",
+          "posicion": "lp-008tl",
+          "enunciado": "Partida real. Juegan las blancas. Activa tu torre en la séptima fila.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "septima"
+            },
+            "soluciones": [
+              "Rb7+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre pasa a la séptima con jaque."
+        },
+        {
+          "id": "x4-formar-plan-3",
+          "tema": "formar-plan",
+          "posicion": "lp-02lx4",
+          "enunciado": "Partida real. Juegan las blancas. Cambia la torre que domina la columna e.",
+          "objetivo": {
+            "tipo": "plan",
+            "meta": {
+              "tipo": "cambio",
+              "pieza": "r"
+            },
+            "soluciones": [
+              "Rxe5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Cambiar la pieza más activa del rival iguala el juego."
+        }
+      ]
+    }
+  ]
+}

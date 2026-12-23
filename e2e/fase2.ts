@@ -2,51 +2,18 @@
  * Niveles 1 y 2, entrenador de táctica y repaso, en 390 px (toques) y 1280 px (arrastre).
  * Uso: node e2e/fase2.ts <carpeta-de-capturas>, con la app compilada en marcha (ver recorrido.ts).
  */
-import { join } from 'node:path';
 import { abrir, deUci, inicioDe } from '../src/domain/board.ts';
 import { comoEjercicio } from '../src/domain/tactica.ts';
-import { afirmar, boton, chromium, contenido, crearPerfil, enunciados, fallos, fenDe, informe, mover, posiciones, preguntaDe, resolver, URL_APP, type Caso, type Pagina } from './comun.ts';
+import { abrirCaso, afirmar, aprobado, boton, chromium, contenido, enunciados, fallos, fenDe, informe, mover, posiciones, preguntaDe, resolver, sembrar, URL_APP, type Caso } from './comun.ts';
 
 const salida = process.argv[2] ?? '.';
 const navegador = await chromium.launch();
 
-/** Escribe en la base de datos del navegador, como si el avance ya existiera. */
-async function sembrar(p: Pagina, almacen: string, filas: object[]) {
-  await p.evaluate(async ([a, xs]: [string, any[]]) => {
-    const pedido = indexedDB.open('ajedrez-paso-a-paso');
-    const d: IDBDatabase = await new Promise((r) => { pedido.onsuccess = () => r(pedido.result); });
-    const leer = d.transaction('perfiles').objectStore('perfiles').getAll();
-    const perfiles: any[] = await new Promise((r) => { leer.onsuccess = () => r(leer.result); });
-    const tx = d.transaction(a, 'readwrite');
-    for (const x of xs) tx.objectStore(a).put({ perfilId: perfiles[0].id, ...x });
-    await new Promise((r) => { tx.oncomplete = r; });
-    d.close();
-  }, [almacen, filas]);
-  await p.reload();
-  await p.locator('.cabecera').waitFor();
-}
-const aprobado = (n: number) => ({ clave: `examen:${n}`, veces: 1, mejor: 1, aprobado: true, fecha: Date.now() });
-
-async function abrirCaso(c: Caso, nombre: string) {
-  const contexto = await navegador.newContext({ viewport: { width: c.ancho, height: c.alto }, hasTouch: c.tactil, isMobile: c.tactil, deviceScaleFactor: 2, locale: 'es-MX' });
-  const p = await contexto.newPage();
-  p.setDefaultTimeout(9000);
-  const consola: string[] = [];
-  p.on('console', (m: any) => { if (['error', 'warning'].includes(m.type())) consola.push(m.text()); });
-  p.on('pageerror', (e: Error) => consola.push(e.message));
-  await crearPerfil(p, nombre);
-  const v = (t: string) => `${c.nombre} ${nombre}: ${t}`;
-  return {
-    p, contexto, v,
-    foto: (n: string, completa = false) => p.screenshot({ path: join(salida, `${c.nombre}-${n}.png`), fullPage: completa }),
-    cerrar: async () => { afirmar(consola.length === 0, v(`consola limpia ${consola.slice(0, 3).join(' | ')}`)); await contexto.close(); },
-  };
-}
 const FOTOS: Record<string, string> = { 'n1l02-e1': 'colgadas', 'n1l07-p1': 'evitar-mate', 'n1l11-p1': 'torre-rey', 'n2l03-e1': 'clavada', 'n2l07-e1': 'jaque-doble', 'n2l11-e1': 'mate-en-dos' };
 
 /** Todas las pantallas de unas lecciones, resueltas bien. */
 async function lecciones(c: Caso, nivel: number, parte: 0 | 1) {
-  const { p, v, foto, cerrar } = await abrirCaso(c, `N${nivel}${parte ? 'b' : 'a'}`);
+  const { p, v, foto, cerrar } = await abrirCaso(navegador, salida, c, `N${nivel}${parte ? 'b' : 'a'}`);
   await sembrar(p, 'avances', Array.from({ length: nivel }, (_, i) => aprobado(i)));
   const suyas = contenido.lecciones.filter((l) => l.nivel === nivel).toSorted((a, b) => a.orden - b.orden).filter((l) => (l.orden > 6 ? 1 : 0) === parte);
   if (!parte) afirmar((await p.locator('.nivel-cabeza').innerText()).includes(`Nivel ${nivel}`), v('el inicio muestra el nivel recién abierto'));
@@ -80,7 +47,7 @@ async function lecciones(c: Caso, nivel: number, parte: 0 | 1) {
 }
 
 async function examen(c: Caso, nivel: number) {
-  const { p, v, foto, cerrar } = await abrirCaso(c, `Examen${nivel}`);
+  const { p, v, foto, cerrar } = await abrirCaso(navegador, salida, c, `Examen${nivel}`);
   await sembrar(p, 'avances', Array.from({ length: nivel }, (_, i) => aprobado(i)));
   await p.goto(`${URL_APP}#/examen/${nivel}`);
   for (let n = 1; n <= 20; n++) {
@@ -93,13 +60,13 @@ async function examen(c: Caso, nivel: number) {
   await p.locator('.cierre').waitFor();
   const texto = await p.locator('.cierre').innerText();
   afirmar(texto.includes('20 de 20') && texto.includes(`Abriste el nivel ${nivel + 1}`), v('20 de 20 y abre el siguiente'));
-  afirmar(texto.includes('en preparación') === (nivel === 2), v('solo avisa "en preparación" si el nivel siguiente no existe'));
+  afirmar(!texto.includes('en preparación'), v('el nivel siguiente ya existe'));
   await foto(`examen-${nivel}-resultado`);
   await cerrar();
 }
 
 async function practica(c: Caso) {
-  const { p, contexto, v, foto, cerrar } = await abrirCaso(c, 'Practica');
+  const { p, contexto, v, foto, cerrar } = await abrirCaso(navegador, salida, c, 'Practica');
   // Nivel cerrado: se dice cómo se abre, y ni la lección ni el examen se saltan el paso.
   for (const ruta of ['nivel/1', 'leccion/1-01-valor', 'examen/2']) {
     await p.goto(`${URL_APP}#/${ruta}`);

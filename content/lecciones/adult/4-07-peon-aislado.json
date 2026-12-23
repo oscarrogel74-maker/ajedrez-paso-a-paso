@@ -1,0 +1,157 @@
+{
+  "id": "4-07-peon-aislado",
+  "concepto": "peon-aislado",
+  "audience": "adult",
+  "nivel": 4,
+  "orden": 7,
+  "titulo": "El peón aislado del centro",
+  "corto": "Aislado",
+  "pieza": "bP",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una estructura muy común",
+      "texto": "En muchas aperturas, un bando queda con el peón de dama sin vecinos. Vale la pena saber jugar con él y contra él.",
+      "ejercicio": {
+        "id": "n4l07-p1",
+        "tema": "peon-aislado",
+        "posicion": "ais-frente",
+        "enunciado": "Toca el peón negro aislado.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "d5"
+          ],
+          "regla": {
+            "tipo": "aislados",
+            "bando": "b"
+          }
+        },
+        "pistas": [
+          "Busca un peón sin compañeros en las columnas c y e.",
+          "Está en el centro."
+        ],
+        "exito": "El peón de d5 está aislado. La casilla de adelante, d4, es la clave."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Jugar contra él",
+      "texto": "Primero, ocupa la casilla de adelante con un caballo: así el peón no avanza. Después cambia piezas menores y ataca el peón con torres y dama.",
+      "posicion": "ais-frente",
+      "flechas": [
+        "b3d4",
+        "f3d4"
+      ],
+      "marcas": [
+        "d4",
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n4l07-e1",
+        "tema": "peon-aislado",
+        "posicion": "ais-frente",
+        "enunciado": "Ocupa la casilla delante del peón aislado.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "puesto"
+          },
+          "soluciones": [
+            "Nbd4",
+            "Nfd4"
+          ]
+        },
+        "pistas": [
+          "Tu peón de c3 defiende d4.",
+          "Uno de tus caballos puede ir a d4."
+        ],
+        "exito": "El peón de d5 quedó frenado y tu caballo no puede ser expulsado por peones."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n4l07-e2",
+        "tema": "peon-aislado",
+        "posicion": "ais-bloqueo",
+        "enunciado": "¿Por qué columna van a atacar las blancas ese peón?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "La columna c",
+            "La columna d",
+            "La columna e"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "columna",
+            "clase": "semiabierta",
+            "bando": "w",
+            "valores": [
+              "c",
+              "d",
+              "e"
+            ]
+          }
+        },
+        "pistas": [
+          "Busca la columna sin peones blancos y con el peón negro.",
+          "El peón aislado está en d5."
+        ],
+        "exito": "Por la columna d. La columna e está abierta y sirve para otras cosas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x2",
+      "titulo": "Jugar con él",
+      "texto": "El peón aislado también da espacio: controla el centro y abre líneas para tus piezas. El bando que lo tiene busca atacar rápido y avanzarlo. Si las piezas se cambian, queda débil.",
+      "posicion": "ais-propio",
+      "flechas": [
+        "d4d5"
+      ],
+      "marcas": [
+        "d4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n4l07-e3",
+        "tema": "peon-aislado",
+        "posicion": "ais-propio",
+        "enunciado": "Ahora el peón aislado es tuyo. Es el momento de avanzarlo contra e6.",
+        "objetivo": {
+          "tipo": "plan",
+          "meta": {
+            "tipo": "ruptura",
+            "contra": "e6"
+          },
+          "soluciones": [
+            "d5"
+          ]
+        },
+        "pistas": [
+          "Tu alfil de b3 y tu caballo de c3 apoyan una casilla.",
+          "Avanza el peón de d4."
+        ],
+        "exito": "El avance abre líneas cuando tus piezas están mejor colocadas."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Contra el peón aislado: frénalo, cambia piezas y atácalo."
+    }
+  ]
+}

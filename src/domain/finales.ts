@@ -12,11 +12,11 @@ export interface TablaFinal {
   solo: Uint8Array;
 }
 
-const idx = (rey: number, pieza: number, solo: number) => (rey << 12) | (pieza << 6) | solo;
+export const idx = (rey: number, pieza: number, solo: number) => (rey << 12) | (pieza << 6) | solo;
 export const casillaNum = (s: string) => (Number(s[1]) - 1) * 8 + (s.charCodeAt(0) - 97);
 export const casillaTxt = (n: number) => String.fromCharCode(97 + (n & 7)) + ((n >> 3) + 1);
 
-const REY: number[][] = [];
+export const REY: number[][] = [];
 const RAYOS: number[][][] = [];
 for (let s = 0; s < 64; s++) {
   const x = s & 7;
@@ -32,10 +32,10 @@ for (let s = 0; s < 64; s++) {
   REY.push(rey);
   RAYOS.push(rayos);
 }
-const juntos = (a: number, b: number) => Math.abs((a & 7) - (b & 7)) <= 1 && Math.abs((a >> 3) - (b >> 3)) <= 1;
+export const juntos = (a: number, b: number) => Math.abs((a & 7) - (b & 7)) <= 1 && Math.abs((a >> 3) - (b >> 3)) <= 1;
 
 /** ¿La pieza de `desde` ataca `a`, con el rey propio en `tapa` como único obstáculo? */
-function ataca(fuerte: Fuerte, desde: number, a: number, tapa: number): boolean {
+export function ataca(fuerte: Fuerte, desde: number, a: number, tapa: number): boolean {
   if (desde === a) return false;
   const dx = (a & 7) - (desde & 7);
   const dy = (a >> 3) - (desde >> 3);
