@@ -70,7 +70,7 @@
           "Una sola jugada puede hacer dos cosas: sacar una pieza y defender.",
           "El caballo de b8 puede defender e5."
         ],
-        "exito": "Desarrollas y defiendes a la vez."
+        "exito": "Desarrollas y defiendes a la vez. Lo más usado es {m:Nc6}: en d6, el alfil tapa tu peón de d7."
       }
     },
     {

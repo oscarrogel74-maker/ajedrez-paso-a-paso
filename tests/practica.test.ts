@@ -102,8 +102,8 @@ describe('entrenador de táctica', () => {
     expect(mal).toMatchObject({ estado: 'refutado', errores: 1 });
     expect(avanzarPaso(ej, pos, mal, { tipo: 'reintentar' })).toMatchObject({ estado: 'activo', fen: medio.fen, jugadas: [j1, r1] });
   });
-  it('los 1.485 problemas se resuelven con su línea', () => {
-    expect(problemas).toHaveLength(1485);
+  it('los 1.484 problemas se resuelven con su línea', () => {
+    expect(problemas).toHaveLength(1484);
     for (const p of problemas) {
       const { ej, pos } = comoEjercicio(p);
       let run = iniciarPaso(pos);

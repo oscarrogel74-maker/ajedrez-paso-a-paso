@@ -31,7 +31,7 @@
           "Empieza por los jaques: ¿cuál toca también otra pieza?",
           "Mira el caballo de b2: ¿desde dónde ataca al rey y al alfil de e5?"
         ],
-        "exito": "Desde d3, el caballo ataca al rey y al alfil a la vez. El rey se aparta y capturas el alfil."
+        "exito": "Desde d3, el caballo ataca al rey y al alfil a la vez. El rival pone a salvo al rey y capturas el alfil."
       }
     },
     {
@@ -65,7 +65,7 @@
           "¿Qué pieza rival no tiene defensa? Atácala con jaque.",
           "Mira el caballo de b5: ¿desde dónde ataca al rey y al alfil de b7?"
         ],
-        "exito": "Desde d6, el caballo ataca al rey y al alfil a la vez. Primero hay que salvar al rey y capturas el alfil."
+        "exito": "Desde d6, el caballo ataca al rey y al alfil a la vez. El rival responde al jaque y capturas el alfil."
       }
     },
     {
@@ -88,7 +88,7 @@
           "Un jaque puede tener un segundo objetivo.",
           "Mira el caballo de e2: ¿desde dónde ataca al rey y a la dama de f5?"
         ],
-        "exito": "Desde d4, el caballo ataca al rey y a la dama a la vez. El rey no puede hacer nada más que moverse y capturas la dama."
+        "exito": "Desde d4, el caballo ataca al rey y a la dama a la vez. El rival atiende el jaque y capturas la dama."
       }
     },
     {
@@ -111,7 +111,7 @@
           "Busca un jaque que ataque otra pieza al mismo tiempo.",
           "Mira el caballo de e4: ¿desde dónde ataca al rey y a la torre de d1?"
         ],
-        "exito": "Desde f2, el caballo ataca al rey y a la torre a la vez. El rival atiende el jaque y capturas la torre."
+        "exito": "Desde f2, el caballo ataca al rey y a la torre a la vez. El rival pone a salvo al rey y capturas la torre."
       }
     },
     {

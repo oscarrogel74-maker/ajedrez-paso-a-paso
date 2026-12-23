@@ -490,7 +490,7 @@
           "id": "x1-rey-seguro-2",
           "tema": "rey-seguro",
           "posicion": "ex1-pastor",
-          "enunciado": "Juegan las blancas. Las negras olvidaron su punto débil.",
+          "enunciado": "Juegan las blancas. Las negras olvidaron su punto débil. Da jaque mate.",
           "objetivo": {
             "tipo": "mate",
             "en": 1,

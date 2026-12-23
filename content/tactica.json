@@ -968,7 +968,6 @@
 {"id":"6XDse","fen":"r2q1rk1/pp2bppp/1n6/2pP4/8/2N4P/PP2QPP1/R1B2RK1 b - - 0 14","jugadas":"b6d5 c3d5 d8d5 e2e7","rating":947,"tema":"quitar-defensor"},
 {"id":"39Aqp","fen":"1r6/ppRPr3/5pk1/5p1p/1P2p3/P6P/5PP1/3R2K1 w - - 4 37","jugadas":"d7d8q b8d8 d1d8 e7c7","rating":953,"tema":"quitar-defensor"},
 {"id":"2bpGY","fen":"6k1/1b1q1pb1/p2p2p1/2pP2Nn/2P2B2/P2B2QP/5PP1/6K1 w - - 4 30","jugadas":"g3g4 d7g4 h3g4 h5f4","rating":955,"tema":"quitar-defensor"},
-{"id":"24038","fen":"4r3/5pkp/6p1/1P1QNp2/3P4/P6P/6P1/3qbR1K w - - 0 40","jugadas":"d5d7 e8e5 d4e5 d1d7","rating":957,"tema":"quitar-defensor"},
 {"id":"3RGL5","fen":"3q2k1/5b1p/6p1/2Q2p2/p1P5/3pP1P1/R4P1P/6K1 w - - 1 42","jugadas":"c5d4 d8d4 e3d4 f7c4","rating":957,"tema":"quitar-defensor"},
 {"id":"3arLf","fen":"4rrk1/pp3pp1/2p2q1p/3pNb2/3P4/5R1P/PP1Q1PP1/2R3K1 b - - 5 20","jugadas":"f6g5 d2g5 h6g5 f3f5","rating":957,"tema":"quitar-defensor"},
 {"id":"9Us3V","fen":"2brr1k1/pp3ppp/2n5/2Pp4/1P1N1P2/6P1/P3B1P1/3R1RK1 w - - 1 26","jugadas":"a2a3 c6d4 d1d4 e8e2","rating":957,"tema":"quitar-defensor"},

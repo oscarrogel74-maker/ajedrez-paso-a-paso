@@ -25,7 +25,7 @@
             "",
             ""
           ],
-          "exito": "Desde f4, el caballo ataca al rey y al alfil a la vez. El rey se aparta y capturas el alfil."
+          "exito": "Desde f4, el caballo ataca al rey y al alfil a la vez. El rival responde al jaque y capturas el alfil."
         },
         {
           "id": "x2-doble-caballo-2",
@@ -44,7 +44,7 @@
             "",
             ""
           ],
-          "exito": "Desde c5, el caballo ataca al rey y a la torre a la vez. Primero hay que salvar al rey y capturas la torre."
+          "exito": "Desde c5, el caballo ataca al rey y a la torre a la vez. El rival atiende el jaque y capturas la torre."
         },
         {
           "id": "x2-doble-caballo-3",
@@ -63,7 +63,7 @@
             "",
             ""
           ],
-          "exito": "Desde f2, el caballo ataca al rey y a la torre a la vez. El rey no puede hacer nada más que moverse y capturas la torre."
+          "exito": "Desde f2, el caballo ataca al rey y a la torre a la vez. El rival pone a salvo al rey y capturas la torre."
         }
       ]
     },
@@ -89,7 +89,7 @@
             "",
             ""
           ],
-          "exito": "Desde c4, el alfil ataca al rey y a la torre a la vez. El rival atiende el jaque y capturas la torre."
+          "exito": "Desde c4, el alfil ataca al rey y a la torre a la vez. El rival responde al jaque y capturas la torre."
         },
         {
           "id": "x2-doble-2",
@@ -108,7 +108,7 @@
             "",
             ""
           ],
-          "exito": "Desde c6, la torre ataca al rey y al alfil a la vez. El rey se aparta y capturas el alfil."
+          "exito": "Desde c6, la torre ataca al rey y al alfil a la vez. El rival atiende el jaque y capturas el alfil."
         },
         {
           "id": "x2-doble-3",
@@ -127,7 +127,7 @@
             "",
             ""
           ],
-          "exito": "Desde d4, el peón ataca al rey y a la torre a la vez. Primero hay que salvar al rey y capturas la torre."
+          "exito": "Desde d4, el peón ataca al rey y a la torre a la vez. El rival pone a salvo al rey y capturas la torre."
         }
       ]
     },
@@ -153,7 +153,7 @@
             "",
             ""
           ],
-          "exito": "El alfil de h5 queda clavado: detrás está el rey. No puede escapar y lo capturas."
+          "exito": "El alfil de h5 queda clavado: detrás está el rey. No puede salir de la línea y lo capturas."
         },
         {
           "id": "x2-clavada-2",
@@ -172,7 +172,7 @@
             "",
             ""
           ],
-          "exito": "La dama de d5 queda clavada: detrás está el rey. No puede escapar y la capturas."
+          "exito": "La dama de d5 queda clavada: detrás está el rey. No puede salir de la línea y la capturas."
         },
         {
           "id": "x2-clavada-3",
@@ -191,7 +191,7 @@
             "",
             ""
           ],
-          "exito": "El caballo de d4 queda clavado: detrás está el rey. No puede escapar y lo capturas."
+          "exito": "El caballo de d4 queda clavado: detrás está el rey. No puede salir de la línea y lo capturas."
         }
       ]
     },
@@ -459,44 +459,6 @@
         {
           "id": "x2-quitar-defensor-1",
           "tema": "quitar-defensor",
-          "posicion": "li-3ab4f",
-          "enunciado": "Juegan las negras. Encuentra la jugada que gana material.",
-          "objetivo": {
-            "tipo": "linea",
-            "jugadas": [
-              "b4a3",
-              "e2a2",
-              "a5a4"
-            ]
-          },
-          "pistas": [
-            "",
-            ""
-          ],
-          "exito": "La torre de a3 defendía el peón de a4. Sin defensor, la segunda captura gana material."
-        },
-        {
-          "id": "x2-quitar-defensor-2",
-          "tema": "quitar-defensor",
-          "posicion": "li-3cypk",
-          "enunciado": "Juegan las blancas. Encuentra la jugada que gana material.",
-          "objetivo": {
-            "tipo": "linea",
-            "jugadas": [
-              "b2a3",
-              "b4a3",
-              "b1b3"
-            ]
-          },
-          "pistas": [
-            "",
-            ""
-          ],
-          "exito": "La torre de a3 defendía el peón de b3. Sin defensor, la segunda captura gana material."
-        },
-        {
-          "id": "x2-quitar-defensor-3",
-          "tema": "quitar-defensor",
           "posicion": "li-4o4e6",
           "enunciado": "Juegan las blancas. Encuentra la jugada que gana material.",
           "objetivo": {
@@ -512,6 +474,44 @@
             ""
           ],
           "exito": "El alfil de d4 defendía el caballo de f2. Sin defensor, la segunda captura gana material."
+        },
+        {
+          "id": "x2-quitar-defensor-2",
+          "tema": "quitar-defensor",
+          "posicion": "li-24038",
+          "enunciado": "Juegan las negras. Encuentra la jugada que gana material.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "e8e5",
+              "d4e5",
+              "d1d7"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El caballo de e5 defendía la dama de d7. Sin defensor, la segunda captura gana material."
+        },
+        {
+          "id": "x2-quitar-defensor-3",
+          "tema": "quitar-defensor",
+          "posicion": "li-0zfz5",
+          "enunciado": "Juegan las negras. Encuentra la jugada que gana material.",
+          "objetivo": {
+            "tipo": "linea",
+            "jugadas": [
+              "f6d5",
+              "c3d4",
+              "e7e6"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil de d5 defendía el caballo de e6. Sin defensor, la segunda captura gana material."
         }
       ]
     },

@@ -82,7 +82,7 @@ function Entrenador({ problemas, vistos: iniciales }: { problemas: Problema[]; v
       </header>
       <main>
         {ej && pos && r ? (
-          <Ejercitar key={ej.id} ej={ej} pos={pos} run={r} despachar={despachar} titulo={<h1>Táctica</h1>} despues={filtros}
+          <Ejercitar key={ej.id} ej={ej} pos={pos} run={r} despachar={despachar} titulo={<h1>Entrenador de táctica</h1>} despues={filtros}
             pie={
               <>
                 {costo && <p className="ayuda">Este problema volverá en tu repaso.</p>}
@@ -91,7 +91,7 @@ function Entrenador({ problemas, vistos: iniciales }: { problemas: Problema[]; v
                 } />
               </>
             } />
-        ) : <div className="contenido"><h1>Táctica</h1><p>No hay problemas con este filtro. Prueba otra dificultad.</p>{filtros}</div>}
+        ) : <div className="contenido"><h1>Entrenador de táctica</h1><p>No hay problemas con este filtro. Prueba otra dificultad.</p>{filtros}</div>}
       </main>
     </>
   );

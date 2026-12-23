@@ -31,7 +31,7 @@
           "¿Qué pieza rival no tiene defensa? Atácala con jaque.",
           "Mira la torre de a5: ¿desde dónde ataca al rey y al caballo de f4?"
         ],
-        "exito": "Desde f5, la torre ataca al rey y al caballo a la vez. Primero hay que salvar al rey y capturas el caballo."
+        "exito": "Desde f5, la torre ataca al rey y al caballo a la vez. El rival atiende el jaque y capturas el caballo."
       }
     },
     {
@@ -65,7 +65,7 @@
           "Un jaque puede tener un segundo objetivo.",
           "Mira el alfil de e4: ¿desde dónde ataca al rey y a la torre de d1?"
         ],
-        "exito": "Desde f3, el alfil ataca al rey y a la torre a la vez. El rey no puede hacer nada más que moverse y capturas la torre."
+        "exito": "Desde f3, el alfil ataca al rey y a la torre a la vez. El rival pone a salvo al rey y capturas la torre."
       }
     },
     {
@@ -88,7 +88,7 @@
           "Busca un jaque que ataque otra pieza al mismo tiempo.",
           "Mira la dama de a5: ¿desde dónde ataca al rey y a la torre de d1?"
         ],
-        "exito": "Desde h5, la dama ataca al rey y a la torre a la vez. El rival atiende el jaque y capturas la torre."
+        "exito": "Desde h5, la dama ataca al rey y a la torre a la vez. El rival responde al jaque y capturas la torre."
       }
     },
     {
@@ -111,7 +111,7 @@
           "Empieza por los jaques: ¿cuál toca también otra pieza?",
           "Mira el peón de f5: ¿desde dónde ataca al rey y al caballo de e7?"
         ],
-        "exito": "Desde f6, el peón ataca al rey y al caballo a la vez. El rey se aparta y capturas el caballo."
+        "exito": "Desde f6, el peón ataca al rey y al caballo a la vez. El rival atiende el jaque y capturas el caballo."
       }
     },
     {
@@ -134,7 +134,7 @@
           "¿Qué pieza rival no tiene defensa? Atácala con jaque.",
           "Mira la dama de d6: ¿desde dónde ataca al rey y a la torre de h8?"
         ],
-        "exito": "Desde e5, la dama ataca al rey y a la torre a la vez. Primero hay que salvar al rey y capturas la torre."
+        "exito": "Desde e5, la dama ataca al rey y a la torre a la vez. El rival pone a salvo al rey y capturas la torre."
       }
     },
     {

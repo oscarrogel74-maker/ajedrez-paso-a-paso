@@ -135,7 +135,7 @@
         "id": "n1l04-e4",
         "tema": "segura",
         "posicion": "segura-dos-atacantes",
-        "enunciado": "Juegan las negras. El caballo de d5 está defendido una vez. ¿Conviene capturarlo?",
+        "enunciado": "Juegan las negras. El caballo de d5 está defendido una vez. Cuenta y haz la captura que conviene.",
         "objetivo": {
           "tipo": "ganar-material",
           "soluciones": [

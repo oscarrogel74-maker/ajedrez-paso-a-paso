@@ -2,7 +2,7 @@
 
 App web para aprender ajedrez en español, desde cero. Funciona sin conexión, sin cuentas y sin servidor: el progreso se guarda solo en el dispositivo.
 
-Estado: fase 1 de 5. Incluye el nivel 0 (15 lecciones y examen), perfiles, glosario, entrenador de coordenadas y copia de seguridad.
+Estado: fase 2 de 5. Incluye los niveles 0, 1 y 2 (37 lecciones y 3 exámenes), entrenador de táctica, repaso espaciado, perfiles, glosario, entrenador de coordenadas y copia de seguridad.
 
 ## Desarrollo
 
@@ -12,6 +12,7 @@ Necesita Node 22.18 o posterior.
 | --- | --- |
 | `npm run dev` | Abre la app en desarrollo |
 | `npm run validate:content` | Comprueba todo el contenido; falla si hay un error |
+| `npm run content:respuestas` | Recalcula con Stockfish las respuestas a los errores; hace falta al cambiar una posición |
 | `npm test` | Pruebas unitarias |
 | `npm run typecheck` | Tipos |
 | `npm run build` | Valida el contenido, comprueba tipos y compila en `dist/` |
@@ -20,20 +21,35 @@ Recorrido en navegador (requiere Playwright con Chromium en el equipo; no es dep
 
 ```sh
 npm run build && npx vite preview --port 4173 &
-node e2e/recorrido.ts carpeta-de-capturas   # las 15 lecciones y el examen, a 390 y 1280 px
+node e2e/recorrido.ts carpeta-de-capturas   # nivel 0 y su examen, a 390 y 1280 px
+node e2e/fase2.ts carpeta-de-capturas       # niveles 1 y 2, exámenes, táctica y repaso; admite practica|nivel1|nivel2|examen
 node e2e/recarga-inmediata.ts               # ninguna jugada se pierde al cerrar
 node e2e/extras.ts                          # dedo, pausa, coordenadas, perfiles, voz
 ```
 
 ## Organización
 
-- `content/`: lecciones, posiciones, exámenes y glosario en JSON. No hay contenido dentro del código.
+- `content/`: lecciones, posiciones, exámenes, problemas de táctica y glosario en JSON. No hay contenido dentro del código.
 - `src/domain/`: reglas, corrección de ejercicios, lección y examen. Sin React y sin navegador.
 - `src/data/`: perfiles, progreso y copia de seguridad en IndexedDB.
 - `src/ui/`: tablero y pantallas.
 - `scripts/`: validador de contenido. Usa Stockfish solo en desarrollo.
 
 Cada acción guarda el estado completo de la lección o del examen, así que se puede cerrar en cualquier momento.
+
+### Problemas de táctica
+
+`content/tactica.json` tiene 1.484 problemas de Lichess, repartidos en 11 temas y 3 dificultades. Para volver a generarlo:
+
+```sh
+curl -s https://database.lichess.org/lichess_db_puzzle.csv.zst | zstd -dc | node scripts/importar-tactica.ts
+```
+
+El importador lee solo hasta llenar cada grupo; no guarda la base completa. En esa base, la posición es anterior a la jugada del rival: la app hace esa jugada y la persona resuelve desde la segunda.
+
+### Repaso espaciado
+
+Cada ejercicio de una lección terminada y cada problema fallado se vuelve una tarjeta. El calendario lo calcula [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs), con un máximo de 10 repasos al día.
 
 ### Contenido por audiencia
 
@@ -43,7 +59,8 @@ Cada lección pertenece a un `concepto` y a una `audience` (`adult` o `child`). 
 
 1. Agrega la posición en `content/posiciones/` con su `fuente`.
 2. Agrega el ejercicio en la lección, con dos pistas.
-3. Ejecuta `npm run validate:content`. El validador recalcula la respuesta; no la da por buena.
+3. Ejecuta `npm run content:respuestas` si la posición es nueva o cambió.
+4. Ejecuta `npm run validate:content`. El validador recalcula la respuesta; no la da por buena.
 
 Las posiciones de tipo `sandbox` pueden no tener reyes y solo sirven para practicar movimientos. Todas las demás deben ser legales.
 

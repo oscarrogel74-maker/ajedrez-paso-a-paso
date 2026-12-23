@@ -1,78 +1,15 @@
 /**
  * Recorre la app compilada como lo haría una alumna, en 390 px (toques) y 1280 px (arrastre).
  * Uso: npm run build && npx vite preview --port 4173 &  node e2e/recorrido.ts <carpeta-de-capturas>
- * Necesita Playwright con Chromium instalado en el equipo; no es dependencia del proyecto.
  */
-import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { abrir, type Jugada } from '../src/domain/board.ts';
+import { abrir } from '../src/domain/board.ts';
 import { esDeJugada, solucionDe } from '../src/domain/judge.ts';
-import type { Ejercicio } from '../src/domain/schema.ts';
-import { leerContenido } from '../scripts/validar/leer.ts';
+import { afirmar, boton, chromium, contenido, crearPerfil, enunciados, fallos, fenDe, informe, mover, posiciones, preguntaDe, resolver, tocar, URL_APP, type Caso } from './comun.ts';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
-const URL_APP = process.env['APP'] ?? 'http://localhost:4173/';
 const salida = process.argv[2] ?? '.';
-const { contenido } = leerContenido(join(import.meta.dirname, '../content'));
-const { posiciones } = contenido;
-const lecciones = contenido.lecciones.toSorted((a, b) => a.orden - b.orden);
-const enunciados = new Map(contenido.examenes.flatMap((e) => e.secciones.flatMap((s) => s.ejercicios)).map((e) => [e.id, e]));
-
-type Pagina = any;
-interface Caso { nombre: string; ancho: number; alto: number; tactil: boolean }
-const fallos: string[] = [];
-const hechos: string[] = [];
-function afirmar(ok: boolean, que: string) {
-  (ok ? hechos : fallos).push(que);
-  if (!ok) console.log('  FALLO', que);
-}
-
-const casilla = (p: Pagina, s: string) => p.locator(`[data-square="${s}"]`);
-const fenDe = (p: Pagina): Promise<string> => p.locator('.tablero').getAttribute('data-fen');
-const boton = (p: Pagina, n: string) => p.getByRole('button', { name: n, exact: true });
-
-async function tocar(p: Pagina, c: Caso, s: string) {
-  if (c.tactil) await casilla(p, s).tap();
-  else await casilla(p, s).click();
-}
-
-async function mover(p: Pagina, c: Caso, j: Jugada, arrastrar = !c.tactil) {
-  if (arrastrar) {
-    const a = await casilla(p, j.from).boundingBox();
-    const b = await casilla(p, j.to).boundingBox();
-    await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
-    await p.mouse.down();
-    await p.mouse.move(a.x + a.width / 2 + 12, a.y + a.height / 2 + 12, { steps: 3 });
-    await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 4 });
-    await p.mouse.up();
-    await p.waitForTimeout(80); // dnd-kit descarta los clics de los 50 ms posteriores al arrastre
-  } else {
-    await tocar(p, c, j.from);
-    await tocar(p, c, j.to);
-  }
-  if (j.promotion) await p.getByRole('button', { name: { q: 'Dama', r: 'Torre', b: 'Alfil', n: 'Caballo' }[j.promotion], exact: true }).click();
-}
-
-async function resolver(p: Pagina, c: Caso, ej: Ejercicio) {
-  const pos = posiciones.get(ej.posicion)!;
-  const o = ej.objetivo;
-  if (o.tipo === 'opcion') await p.locator('.opcion').nth(o.correcta).click();
-  else if (o.tipo === 'casillas') {
-    for (const s of o.correctas) await tocar(p, c, s);
-    if (o.correctas.length > 1) await p.getByRole('button', { name: /^(Comprobar|Responder)$/ }).click();
-  } else {
-    if (pos.previa) await p.waitForTimeout(850);
-    for (const j of solucionDe(ej, pos).jugadas) await mover(p, c, j);
-  }
-  await boton(p, 'Continuar').waitFor({ timeout: 5000 });
-}
-
-async function crearPerfil(p: Pagina, nombre: string) {
-  await p.goto(URL_APP);
-  await p.getByLabel('Tu nombre').fill(nombre);
-  await boton(p, 'Crear perfil').click();
-  await p.locator('.mapa').waitFor();
-}
+/** El Nivel 0 y lo general de la app. Los niveles 1 y 2, la táctica y el repaso están en fase2.ts. */
+const lecciones = contenido.lecciones.filter((l) => l.nivel === 0).toSorted((a, b) => a.orden - b.orden);
 
 async function recorrer(navegador: any, c: Caso) {
   const contexto = await navegador.newContext({
@@ -185,15 +122,7 @@ async function recorrer(navegador: any, c: Caso) {
       await p.getByRole('heading', { name: 'Pregunta 11 de 20' }).waitFor();
       afirmar(true, v('el examen retoma la pregunta 11 al recargar'));
     }
-    const id: string = await p.evaluate(async () => {
-      const abrirDb = indexedDB.open('ajedrez-paso-a-paso');
-      const d: IDBDatabase = await new Promise((r) => { abrirDb.onsuccess = () => r(abrirDb.result); });
-      const q = d.transaction('sesiones').objectStore('sesiones').getAll();
-      const s: any[] = await new Promise((r) => { q.onsuccess = () => r(q.result); });
-      d.close();
-      const e = s.find((x) => x.clave === 'examen:0');
-      return e ? e.datos.orden[e.datos.indice] : '';
-    });
+    const id = await preguntaDe(p, 0);
     await resolver(p, c, enunciados.get(id)!);
     await boton(p, 'Continuar').click();
   }
@@ -237,7 +166,10 @@ async function recorrer(navegador: any, c: Caso) {
   await q.getByRole('button', { name: 'Restaurar', exact: true }).click();
   await q.getByRole('button', { name: 'Prueba' }).click();
   await q.locator('.mapa').waitFor();
-  afirmar((await q.locator('.nivel-cabeza').innerText()).includes('15 de 15'), v('la copia restaura el avance en otro navegador'));
+  afirmar((await q.locator('.nivel-cabeza').innerText()).includes('Nivel 1'), v('con el examen aprobado, el inicio pasa al nivel 1'));
+  await q.goto(`${URL_APP}#/nivel/0`);
+  await q.getByRole('heading', { name: 'Nivel 0' }).waitFor();
+  afirmar((await q.locator('.nivel').innerText()).includes('15 de 15'), v('la copia restaura el avance en otro navegador'));
   await otro.close();
 
   afirmar(consola.length === 0, v(`consola limpia${consola.length ? `: ${consola.slice(0, 3).join(' | ')}` : ''}`));
@@ -288,6 +220,4 @@ const casos: Caso[] = [
 const r = await Promise.allSettled([...casos.map((c) => recorrer(navegador, c)), teclado(navegador)]);
 for (const x of r) if (x.status === 'rejected') fallos.push(String(x.reason?.stack ?? x.reason).slice(0, 900));
 await navegador.close();
-console.log(`${hechos.length} comprobaciones correctas, ${fallos.length} fallos`);
-for (const f of fallos) console.log('-', f);
-process.exit(fallos.length ? 1 : 0);
+informe();

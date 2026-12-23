@@ -17,3 +17,4 @@ if (todos.length) {
 const s = r.resumen as Record<string, number>;
 console.log(`Contenido válido: ${s.lecciones} lecciones, ${s.posiciones} posiciones, ${s.ejercicios} ejercicios.`);
 console.log(`  ${s.calculadas} respuestas recalculadas con las reglas (${s.mates} mates en 1), ${s.motor} comparadas con Stockfish (${motor.nuevos()} análisis nuevos).`);
+console.log(`  ${s.problemas} problemas del entrenador y ${s.respuestas} respuestas guardadas, comprobados.`);

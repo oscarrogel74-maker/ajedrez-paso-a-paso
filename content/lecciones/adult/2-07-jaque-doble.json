@@ -38,7 +38,7 @@
       "tipo": "explicacion",
       "id": "x1",
       "titulo": "El jaque más fuerte",
-      "texto": "El peón y la torre dan jaque juntos. Aunque el rival pudiera capturar una de las dos, la otra seguiría atacando. Por eso puedes dejar piezas atacadas: no tendrá tiempo de capturarlas.",
+      "texto": "El peón y la torre dan jaque juntos. Aunque el rival pudiera capturar una de las dos, la otra seguiría atacando. Por eso puedes dejar piezas atacadas: solo el rey podría capturar algo.",
       "posicion": "tras-28fyd",
       "flechas": [
         "f5g6",
