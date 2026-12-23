@@ -1,0 +1,158 @@
+{
+  "id": "0-01-tablero",
+  "concepto": "tablero",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 1,
+  "titulo": "Cada casilla tiene un nombre",
+  "corto": "Tablero",
+  "pieza": "wR",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Letra y número",
+      "texto": "El tablero tiene 64 casillas. Las {t:columna|columnas} llevan letras, de la «a» hasta la «h»; las {t:fila|filas}, números del 1 al 8. El nombre de una casilla une su letra y su número.",
+      "ejercicio": {
+        "id": "l01-p1",
+        "tema": "tablero",
+        "posicion": "torre-a1",
+        "enunciado": "Mueve la torre a la estrella: la casilla a5.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "a1",
+          "metas": [
+            "a5"
+          ],
+          "maxJugadas": 1
+        },
+        "pistas": [
+          "La estrella está en la misma columna que la torre.",
+          "Toca la torre en a1 y después la estrella en a5."
+        ],
+        "exito": "Eso es a5: columna a, fila 5."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Para qué sirve",
+      "texto": "Con estos nombres puedes seguir una lección, anotar tu partida y hablar de ella. Un detalle al colocar el tablero: la casilla de la esquina derecha, junto a ti, siempre es clara. Aquí es h1.",
+      "posicion": "vacio",
+      "marcas": [
+        "h1"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l01-e1",
+        "tema": "tablero",
+        "posicion": "vacio",
+        "enunciado": "Toca la casilla e4.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "e4"
+          ],
+          "regla": {
+            "tipo": "nombre"
+          }
+        },
+        "pistas": [
+          "Primero busca la letra e abajo.",
+          "Desde la letra e, sube hasta la fila 4."
+        ],
+        "exito": "Muy bien: columna e, fila 4. Está en el centro del tablero."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l01-e2",
+        "tema": "tablero",
+        "posicion": "vacio",
+        "enunciado": "Toca la casilla c6.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "c6"
+          ],
+          "regla": {
+            "tipo": "nombre"
+          }
+        },
+        "pistas": [
+          "La columna c es la tercera desde la izquierda.",
+          "Desde la letra c, sube hasta la fila 6."
+        ],
+        "exito": "Correcto: c6."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l01-e3",
+        "tema": "tablero",
+        "posicion": "torre-f3",
+        "enunciado": "¿En qué casilla está la torre?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "3f",
+            "f3",
+            "c6"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "casilla-de",
+            "pieza": "wR",
+            "valores": [
+              "3f",
+              "f3",
+              "c6"
+            ]
+          }
+        },
+        "pistas": [
+          "La letra siempre va primero.",
+          "Mira la letra de abajo y luego el número de la izquierda."
+        ],
+        "exito": "La torre está en f3."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l01-e4",
+        "tema": "tablero",
+        "posicion": "torre-h1",
+        "enunciado": "Visita h6 y b6 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "h1",
+          "metas": [
+            "h6",
+            "b6"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "La torre va en línea recta: primero sube.",
+          "De h1 a h6, y de h6 a b6."
+        ],
+        "exito": "Primero por la columna h, después por la fila 6."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Primero la letra, después el número: e4."
+    }
+  ]
+}

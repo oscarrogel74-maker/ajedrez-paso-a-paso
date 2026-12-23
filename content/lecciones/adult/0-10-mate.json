@@ -1,0 +1,145 @@
+{
+  "id": "0-10-mate",
+  "concepto": "mate",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 10,
+  "titulo": "Jaque mate: el final de la partida",
+  "corto": "Mate",
+  "pieza": "bK",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Sin salida",
+      "texto": "El {t:jaque-mate|jaque mate} es un jaque del que no se puede salir: ni mover, ni capturar, ni bloquear. Quien lo da gana la partida.",
+      "ejercicio": {
+        "id": "l10-p1",
+        "tema": "mate",
+        "posicion": "mate-1jlwh",
+        "enunciado": "Da jaque mate con la torre.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Rd8#"
+          ]
+        },
+        "pistas": [
+          "El rey negro está en la última fila.",
+          "Lleva la torre a la fila 8."
+        ],
+        "exito": "El rey no puede huir: su salida está vigilada o tapada."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cómo comprobarlo",
+      "texto": "Antes de anunciar mate, pregunta tres cosas: ¿puede moverse el rey?, ¿puede capturar a quien ataca?, ¿puede bloquear? Aquí la torre domina la fila 8, y el rey blanco vigila g7 y h7.",
+      "posicion": "mate-esquina",
+      "flechas": [
+        "a8h8"
+      ],
+      "marcas": [
+        "g7",
+        "h7",
+        "g8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l10-e1",
+        "tema": "mate",
+        "posicion": "mate-2yw7m",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Re8#"
+          ]
+        },
+        "pistas": [
+          "El caballo ya vigila varias casillas del rey.",
+          "Usa la torre en la fila 8."
+        ],
+        "exito": "La torre ataca y el caballo cierra las salidas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l10-e2",
+        "tema": "mate",
+        "posicion": "mate-387nm",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Ra8#"
+          ]
+        },
+        "pistas": [
+          "El rey negro quedó en el borde.",
+          "Tu torre está en la fila 8. ¿Desde dónde ataca a a7?"
+        ],
+        "exito": "El alfil protege a la torre: el rey no puede capturarla."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l10-e3",
+        "tema": "mate",
+        "posicion": "mate-2ma4u",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qh8#"
+          ]
+        },
+        "pistas": [
+          "La dama puede llegar a la esquina.",
+          "Recorre la diagonal larga desde d4."
+        ],
+        "exito": "La dama ataca por la columna h y no hay salida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l10-e4",
+        "tema": "mate",
+        "posicion": "mate-2fpas",
+        "enunciado": "Juegas con las negras. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Rg1#"
+          ]
+        },
+        "pistas": [
+          "El rey blanco está en la esquina.",
+          "Las dos torres están en la columna g y se protegen."
+        ],
+        "exito": "Una torre protege a la otra: el rey no puede capturar."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Mate: jaque, sin mover, sin capturar y sin bloquear."
+    }
+  ]
+}

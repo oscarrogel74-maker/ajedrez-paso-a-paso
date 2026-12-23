@@ -1,0 +1,177 @@
+{
+  "id": "0-06-peon",
+  "concepto": "peon",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 6,
+  "titulo": "El peón avanza y no vuelve",
+  "corto": "Peón",
+  "pieza": "wP",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Hacia adelante",
+      "texto": "El peón avanza una casilla. Desde su casilla inicial puede avanzar dos. Nunca retrocede.",
+      "ejercicio": {
+        "id": "l06-p1",
+        "tema": "peon",
+        "posicion": "peon-e2",
+        "enunciado": "Avanza el peón dos casillas, hasta e4.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "e2",
+          "metas": [
+            "e4"
+          ],
+          "maxJugadas": 1
+        },
+        "pistas": [
+          "Está en su casilla inicial: puede dar un paso doble.",
+          "Lleva el peón de e2 a e4."
+        ],
+        "exito": "Ese paso doble solo se permite la primera vez."
+      }
+    },
+    {
+      "tipo": "practica",
+      "id": "p2",
+      "titulo": "Captura distinto",
+      "texto": "El peón es la única pieza que captura de otra manera: avanza recto, pero captura una casilla en diagonal. Si tiene una pieza enfrente, queda bloqueado.",
+      "ejercicio": {
+        "id": "l06-p2",
+        "tema": "peon",
+        "posicion": "peon-captura",
+        "enunciado": "Captura un peón negro.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "e4",
+          "metas": [
+            "d5"
+          ],
+          "maxJugadas": 1
+        },
+        "pistas": [
+          "El peón de enfrente no se puede capturar.",
+          "Captura en diagonal, de e4 a d5."
+        ],
+        "exito": "En diagonal sí. El de e5 solo bloqueaba."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l06-e1",
+        "tema": "peon",
+        "posicion": "peon-b2",
+        "enunciado": "Toca todas las casillas a las que puede ir el peón.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "a3",
+            "b3",
+            "b4",
+            "c3"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "b2"
+          }
+        },
+        "pistas": [
+          "Cuenta los avances y también las capturas.",
+          "Dos avances rectos y dos capturas en diagonal."
+        ],
+        "exito": "Cuatro opciones: dos avances y dos capturas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l06-e2",
+        "tema": "peon",
+        "posicion": "peon-bloqueado",
+        "enunciado": "Toca la única casilla a la que puede ir el peón blanco.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "e5"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "d4"
+          }
+        },
+        "pistas": [
+          "Enfrente hay un peón: por ahí no pasa.",
+          "Mira la diagonal donde está el caballo."
+        ],
+        "exito": "Bloqueado de frente, pero puede capturar en e5."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l06-e3",
+        "tema": "peon",
+        "posicion": "peon-escalera",
+        "enunciado": "Captura los dos peones en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "c2",
+          "metas": [
+            "d3",
+            "e4"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "Las capturas van en diagonal, una tras otra.",
+          "Primero d3, después e4."
+        ],
+        "exito": "Al capturar, el peón cambia de columna."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l06-e4",
+        "tema": "peon",
+        "posicion": "peon-e5",
+        "enunciado": "¿Podrá este peón volver a e4?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí, retrocediendo",
+            "No, nunca"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "alcanza",
+            "desde": "e5",
+            "hasta": "e4",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "Piensa en qué dirección se mueve.",
+          "El peón solo avanza."
+        ],
+        "exito": "Cada avance de peón es definitivo. Piénsalo antes de jugar."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Avanza recto, captura en diagonal y nunca retrocede."
+    }
+  ]
+}

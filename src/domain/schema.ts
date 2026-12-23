@@ -1,0 +1,178 @@
+import { z } from 'zod';
+
+/**
+ * Esquema del contenido. Los JSON de /content se escriben en español y se validan aquí,
+ * tanto en `npm run validate:content` como en las pruebas.
+ */
+
+export const Casilla = z.string().regex(/^[a-h][1-8]$/, 'casilla inválida');
+export const Uci = z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?$/, 'jugada UCI inválida');
+/** SAN en inglés: es el formato interno. La traducción a R, D, T, A, C ocurre solo al mostrar. */
+export const San = z
+  .string()
+  .regex(/^(O-O(-O)?|[KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](=[QRBN])?)[+#]?$/, 'SAN inválido');
+
+export const Audiencia = z.enum(['adult', 'child']);
+const Id = z.string().regex(/^[a-z0-9-]+$/, 'id inválido');
+
+export const Fuente = z.discriminatedUnion('tipo', [
+  /** Construida para la lección; el validador comprueba todo lo que se afirma sobre ella. */
+  z.strictObject({ tipo: z.literal('construida') }),
+  /** Base de problemas de Lichess (CC0). */
+  z.strictObject({ tipo: z.literal('lichess'), id: z.string(), rating: z.number().int() }),
+  /** lichess-org/chess-openings (CC0): el validador reproduce `pgn` y exige llegar al mismo FEN. */
+  z.strictObject({ tipo: z.literal('apertura'), eco: z.string(), nombre: z.string(), pgn: z.string() }),
+  /** Posición inicial reglamentaria. */
+  z.strictObject({ tipo: z.literal('reglas') }),
+]);
+
+export const Posicion = z.strictObject({
+  id: Id,
+  fen: z.string(),
+  /** legal: posición de ajedrez completa. sandbox: solo mueve el alumno y puede faltar un rey. */
+  tipo: z.enum(['legal', 'sandbox']),
+  /** Jugada del rival que la app hace sola antes de que el alumno responda. */
+  previa: Uci.optional(),
+  fuente: Fuente,
+});
+
+const Soluciones = z.array(San).min(1);
+const PiezaColor = z.string().regex(/^[wb][KQRBNP]$/);
+
+export const Objetivo = z.discriminatedUnion('tipo', [
+  z.strictObject({ tipo: z.literal('jugada'), soluciones: Soluciones }),
+  z.strictObject({ tipo: z.literal('mejor-jugada'), soluciones: Soluciones }),
+  z.strictObject({ tipo: z.literal('mate'), en: z.literal(1), soluciones: Soluciones }),
+  z.strictObject({ tipo: z.literal('jaque'), soluciones: Soluciones }),
+  z.strictObject({
+    tipo: z.literal('salir-de-jaque'),
+    metodo: z.enum(['mover', 'capturar', 'bloquear']).optional(),
+    soluciones: Soluciones,
+  }),
+  z.strictObject({ tipo: z.literal('enroque'), lado: z.enum(['corto', 'largo']), soluciones: Soluciones }),
+  z.strictObject({ tipo: z.literal('al-paso'), soluciones: Soluciones }),
+  z.strictObject({ tipo: z.literal('coronar'), pieza: z.enum(['q', 'r', 'b', 'n']).optional(), soluciones: Soluciones }),
+  z.strictObject({
+    tipo: z.literal('recorrido'),
+    /** Casilla de la pieza que se practica: solo ella puede moverse. */
+    desde: Casilla,
+    metas: z.array(Casilla).min(1),
+    maxJugadas: z.number().int().min(1).max(8),
+  }),
+  z.strictObject({
+    tipo: z.literal('casillas'),
+    correctas: z.array(Casilla).min(1),
+    regla: z.discriminatedUnion('tipo', [
+      z.strictObject({ tipo: z.literal('nombre') }),
+      z.strictObject({ tipo: z.literal('movimientos'), desde: Casilla }),
+      z.strictObject({ tipo: z.literal('piezas'), pieza: PiezaColor }),
+      z.strictObject({ tipo: z.literal('inicial'), pieza: PiezaColor }),
+    ]),
+  }),
+  z.strictObject({
+    tipo: z.literal('opcion'),
+    opciones: z.array(z.string()).min(2).max(4),
+    correcta: z.number().int().min(0),
+    /** Cada pregunta se responde con las reglas: el validador calcula la respuesta. */
+    regla: z.discriminatedUnion('tipo', [
+      z.strictObject({ tipo: z.literal('estado'), valores: z.array(z.enum(['jaque', 'mate', 'ahogado', 'normal'])) }),
+      z.strictObject({ tipo: z.literal('puede-enrocar'), lado: z.enum(['corto', 'largo']), valores: z.array(z.boolean()) }),
+      z.strictObject({ tipo: z.literal('puede-al-paso'), valores: z.array(z.boolean()) }),
+      z.strictObject({ tipo: z.literal('alcanza'), desde: Casilla, hasta: Casilla, valores: z.array(z.boolean()) }),
+      z.strictObject({ tipo: z.literal('casilla-de'), pieza: PiezaColor, valores: z.array(z.string()) }),
+      z.strictObject({ tipo: z.literal('notacion'), jugada: Uci, valores: z.array(z.string()) }),
+      z.strictObject({ tipo: z.literal('turno'), valores: z.array(z.enum(['w', 'b'])) }),
+    ]),
+  }),
+]);
+
+export const Refutacion = z.strictObject({
+  /** SAN del error. */
+  jugada: San,
+  /** Respuesta del rival que se muestra en el tablero. */
+  respuesta: San.optional(),
+  texto: z.string(),
+});
+
+export const Ejercicio = z.strictObject({
+  id: Id,
+  tema: Id,
+  posicion: Id,
+  enunciado: z.string(),
+  objetivo: Objetivo,
+  /** Dos pistas: primero la idea, después dónde mirar. */
+  pistas: z.tuple([z.string(), z.string()]),
+  exito: z.string(),
+  refutaciones: z.array(Refutacion).optional(),
+  /** Sin colocar piezas: muestra una jugada con flecha (para preguntas de notación). */
+  flechas: z.array(Uci).optional(),
+});
+
+const Texto = { titulo: z.string(), texto: z.string() };
+
+export const Paso = z.discriminatedUnion('tipo', [
+  z.strictObject({
+    tipo: z.literal('explicacion'), id: Id, ...Texto, posicion: Id,
+    flechas: z.array(Uci).optional(), marcas: z.array(Casilla).optional(),
+  }),
+  z.strictObject({ tipo: z.literal('practica'), id: Id, ...Texto, ejercicio: Ejercicio }),
+  z.strictObject({ tipo: z.literal('ejercicio'), id: Id, ejercicio: Ejercicio }),
+  z.strictObject({ tipo: z.literal('conclusion'), id: Id, texto: z.string() }),
+]);
+
+export const Leccion = z.strictObject({
+  id: Id,
+  concepto: Id,
+  audience: Audiencia,
+  nivel: z.number().int().min(0).max(6),
+  orden: z.number().int().min(1),
+  titulo: z.string(),
+  corto: z.string().max(11),
+  /** Pieza que ocupa la casilla del mapa al terminar la lección. */
+  pieza: PiezaColor,
+  minutos: z.number().int().min(5).max(8),
+  pasos: z.array(Paso).min(5),
+});
+
+/** Un concepto agrupa posiciones validadas que comparten las versiones adulta e infantil. */
+export const Concepto = z.strictObject({
+  id: Id,
+  nivel: z.number().int().min(0).max(6),
+  nombre: z.string(),
+  posiciones: z.array(Id),
+});
+
+export const Examen = z.strictObject({
+  nivel: z.number().int().min(0).max(6),
+  audience: Audiencia,
+  aprobar: z.number().min(0).max(1),
+  secciones: z.array(
+    z.strictObject({ tema: Id, leccion: Id, tomar: z.number().int().min(1), ejercicios: z.array(Ejercicio) }),
+  ),
+});
+
+export const Termino = z.strictObject({
+  id: Id,
+  termino: z.string(),
+  definicion: z.string(),
+  leccion: Id,
+});
+
+export type Casilla = string;
+export type Audiencia = z.infer<typeof Audiencia>;
+export type Posicion = z.infer<typeof Posicion>;
+export type Objetivo = z.infer<typeof Objetivo>;
+export type Ejercicio = z.infer<typeof Ejercicio>;
+export type Paso = z.infer<typeof Paso>;
+export type Leccion = z.infer<typeof Leccion>;
+export type Concepto = z.infer<typeof Concepto>;
+export type Examen = z.infer<typeof Examen>;
+export type Termino = z.infer<typeof Termino>;
+
+export interface Contenido {
+  posiciones: Map<string, Posicion>;
+  conceptos: Concepto[];
+  lecciones: Leccion[];
+  examenes: Examen[];
+  glosario: Termino[];
+}

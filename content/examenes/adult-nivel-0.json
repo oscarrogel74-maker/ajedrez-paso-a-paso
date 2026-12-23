@@ -1,0 +1,733 @@
+{
+  "nivel": 0,
+  "audience": "adult",
+  "aprobar": 0.8,
+  "secciones": [
+    {
+      "tema": "tablero",
+      "leccion": "0-01-tablero",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-tablero-1",
+          "tema": "tablero",
+          "posicion": "vacio",
+          "enunciado": "Toca la casilla g3.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "g3"
+            ],
+            "regla": {
+              "tipo": "nombre"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Correcto: g3."
+        },
+        {
+          "id": "x-tablero-2",
+          "tema": "tablero",
+          "posicion": "vacio",
+          "enunciado": "Toca la casilla b7.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "b7"
+            ],
+            "regla": {
+              "tipo": "nombre"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Correcto: b7."
+        },
+        {
+          "id": "x-tablero-3",
+          "tema": "tablero",
+          "posicion": "ex-caballo-d6",
+          "enunciado": "¿En qué casilla está el caballo?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "6d",
+              "d6",
+              "f4"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "casilla-de",
+              "pieza": "wN",
+              "valores": [
+                "6d",
+                "d6",
+                "f4"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Está en d6."
+        }
+      ]
+    },
+    {
+      "tema": "lineas",
+      "leccion": "0-04-dama",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-lineas-1",
+          "tema": "lineas",
+          "posicion": "ex-torre-g6",
+          "enunciado": "Toca todas las casillas a las que puede ir la torre.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "d6",
+              "e6",
+              "f6",
+              "g5",
+              "h6"
+            ],
+            "regla": {
+              "tipo": "movimientos",
+              "desde": "g6"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Bien, captura incluida."
+        },
+        {
+          "id": "x-lineas-2",
+          "tema": "lineas",
+          "posicion": "ex-alfil-g1",
+          "enunciado": "Lleva el alfil a c1 en dos jugadas.",
+          "objetivo": {
+            "tipo": "recorrido",
+            "desde": "g1",
+            "metas": [
+              "c1"
+            ],
+            "maxJugadas": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dos diagonales."
+        },
+        {
+          "id": "x-lineas-3",
+          "tema": "lineas",
+          "posicion": "ex-dama-a8",
+          "enunciado": "Visita e4 y b1 en dos jugadas.",
+          "objetivo": {
+            "tipo": "recorrido",
+            "desde": "a8",
+            "metas": [
+              "e4",
+              "b1"
+            ],
+            "maxJugadas": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dos diagonales de dama."
+        }
+      ]
+    },
+    {
+      "tema": "caballo",
+      "leccion": "0-05-caballo",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-caballo-1",
+          "tema": "caballo",
+          "posicion": "ex-caballo-h3",
+          "enunciado": "Toca todas las casillas a las que puede saltar el caballo.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "f4",
+              "g1",
+              "g5"
+            ],
+            "regla": {
+              "tipo": "movimientos",
+              "desde": "h3"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Tres saltos posibles."
+        },
+        {
+          "id": "x-caballo-2",
+          "tema": "caballo",
+          "posicion": "ex-caballo-f1",
+          "enunciado": "Lleva el caballo a e4 en dos saltos.",
+          "objetivo": {
+            "tipo": "recorrido",
+            "desde": "f1",
+            "metas": [
+              "e4"
+            ],
+            "maxJugadas": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dos saltos y mismo color."
+        },
+        {
+          "id": "x-caballo-3",
+          "tema": "caballo",
+          "posicion": "ex-caballo-c3",
+          "enunciado": "Captura los dos peones en dos saltos.",
+          "objetivo": {
+            "tipo": "recorrido",
+            "desde": "c3",
+            "metas": [
+              "d5",
+              "f6"
+            ],
+            "maxJugadas": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dos capturas."
+        }
+      ]
+    },
+    {
+      "tema": "peon",
+      "leccion": "0-06-peon",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-peon-1",
+          "tema": "peon",
+          "posicion": "ex-peon-g2",
+          "enunciado": "Toca todas las casillas a las que puede ir el peón blanco.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "g3",
+              "g4",
+              "h3"
+            ],
+            "regla": {
+              "tipo": "movimientos",
+              "desde": "g2"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dos avances y una captura."
+        },
+        {
+          "id": "x-peon-2",
+          "tema": "peon",
+          "posicion": "ex-peon-c4",
+          "enunciado": "Toca todas las casillas a las que puede ir el peón blanco.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "b5",
+              "d5"
+            ],
+            "regla": {
+              "tipo": "movimientos",
+              "desde": "c4"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Bloqueado de frente; captura en diagonal."
+        },
+        {
+          "id": "x-peon-3",
+          "tema": "peon",
+          "posicion": "ex-peon-f7",
+          "enunciado": "Juegas con las negras. Captura las dos piezas en dos jugadas.",
+          "objetivo": {
+            "tipo": "recorrido",
+            "desde": "f7",
+            "metas": [
+              "e6",
+              "d5"
+            ],
+            "maxJugadas": 2
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón negro captura hacia abajo."
+        }
+      ]
+    },
+    {
+      "tema": "jaque",
+      "leccion": "0-09-escapar",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-jaque-1",
+          "tema": "jaque",
+          "posicion": "ex-jaque-torre",
+          "enunciado": "Da jaque con la torre.",
+          "objetivo": {
+            "tipo": "jaque",
+            "soluciones": [
+              "Rc8+",
+              "Rg3+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre ataca al rey."
+        },
+        {
+          "id": "x-jaque-2",
+          "tema": "jaque",
+          "posicion": "ex-escapa-alfil",
+          "enunciado": "Sal del jaque capturando.",
+          "objetivo": {
+            "tipo": "salir-de-jaque",
+            "metodo": "capturar",
+            "soluciones": [
+              "Bxg8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil captura a la torre."
+        },
+        {
+          "id": "x-jaque-3",
+          "tema": "jaque",
+          "posicion": "ex-escapa-bloqueo",
+          "enunciado": "Juegas con las negras. Sal del jaque.",
+          "objetivo": {
+            "tipo": "salir-de-jaque",
+            "metodo": "bloquear",
+            "soluciones": [
+              "Bf8"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil bloquea en f8."
+        }
+      ]
+    },
+    {
+      "tema": "mate",
+      "leccion": "0-10-mate",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-mate-1",
+          "tema": "mate",
+          "posicion": "ex-mate-4txqv",
+          "enunciado": "Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Rh8#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Mate en la columna h."
+        },
+        {
+          "id": "x-mate-2",
+          "tema": "mate",
+          "posicion": "ex-mate-2vrn5",
+          "enunciado": "Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Rd8#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Mate en la última fila."
+        },
+        {
+          "id": "x-mate-3",
+          "tema": "mate",
+          "posicion": "ex-mate-0jdgb",
+          "enunciado": "Juegas con las negras. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qh1#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Mate en la esquina."
+        }
+      ]
+    },
+    {
+      "tema": "ahogado",
+      "leccion": "0-11-ahogado",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-ahogado-1",
+          "tema": "ahogado",
+          "posicion": "ex-ahogado-h1",
+          "enunciado": "Juegan las negras. ¿Qué pasa aquí?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Es jaque mate",
+              "Es ahogado",
+              "Es jaque"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "estado",
+              "valores": [
+                "mate",
+                "ahogado",
+                "jaque"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Sin jaque y sin jugadas: tablas."
+        },
+        {
+          "id": "x-ahogado-2",
+          "tema": "ahogado",
+          "posicion": "ex-mate-a1",
+          "enunciado": "Juegan las negras. ¿Qué pasa aquí?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Es jaque mate",
+              "Es ahogado",
+              "Es jaque"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "estado",
+              "valores": [
+                "mate",
+                "ahogado",
+                "jaque"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Jaque sin salida: mate."
+        },
+        {
+          "id": "x-ahogado-3",
+          "tema": "ahogado",
+          "posicion": "ex-mate-no-ahogado",
+          "enunciado": "Da jaque mate. Cuidado con el ahogado.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qa3#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Mate en la columna a."
+        }
+      ]
+    },
+    {
+      "tema": "coronar",
+      "leccion": "0-12-coronar",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x-coronar-1",
+          "tema": "coronar",
+          "posicion": "ex-corona-f8",
+          "enunciado": "Con dama sería ahogado. Elige la coronación que gana.",
+          "objetivo": {
+            "tipo": "mejor-jugada",
+            "soluciones": [
+              "f8=R"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre deja salir al rey y gana."
+        },
+        {
+          "id": "x-coronar-2",
+          "tema": "coronar",
+          "posicion": "ex-corona-1cwwp",
+          "enunciado": "Corona y da jaque mate.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "e8=Q#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Coronación y mate."
+        }
+      ]
+    },
+    {
+      "tema": "al-paso",
+      "leccion": "0-14-al-paso",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x-al-paso-1",
+          "tema": "al-paso",
+          "posicion": "ex-al-paso-1ztg5",
+          "enunciado": "Juegas con las negras. Captura al paso.",
+          "objetivo": {
+            "tipo": "al-paso",
+            "soluciones": [
+              "cxb3"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Captura al paso en b3."
+        },
+        {
+          "id": "x-al-paso-2",
+          "tema": "al-paso",
+          "posicion": "ex-al-paso-3zdcc",
+          "enunciado": "Captura al paso.",
+          "objetivo": {
+            "tipo": "al-paso",
+            "soluciones": [
+              "hxg6"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Captura al paso en g6."
+        }
+      ]
+    },
+    {
+      "tema": "enroque",
+      "leccion": "0-13-enroque",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-enroque-1",
+          "tema": "enroque",
+          "posicion": "ex-londres",
+          "enunciado": "Juegas con las negras. Enroca.",
+          "objetivo": {
+            "tipo": "enroque",
+            "lado": "corto",
+            "soluciones": [
+              "O-O"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Rey a g8 y torre a f8."
+        },
+        {
+          "id": "x-enroque-2",
+          "tema": "enroque",
+          "posicion": "ex-enroque-caballo",
+          "enunciado": "¿Pueden las blancas hacer el enroque largo?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "puede-enrocar",
+              "lado": "largo",
+              "valores": [
+                true,
+                false
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El caballo de b1 está en medio."
+        },
+        {
+          "id": "x-enroque-3",
+          "tema": "enroque",
+          "posicion": "ex-enroque-libre",
+          "enunciado": "¿Pueden las blancas hacer el enroque corto?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "puede-enrocar",
+              "lado": "corto",
+              "valores": [
+                true,
+                false
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil no ataca e1, f1 ni g1."
+        }
+      ]
+    },
+    {
+      "tema": "notacion",
+      "leccion": "0-15-notacion",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x-notacion-1",
+          "tema": "notacion",
+          "posicion": "ex-peon-dama",
+          "enunciado": "Juega {m:Nc3}.",
+          "objetivo": {
+            "tipo": "jugada",
+            "soluciones": [
+              "Nc3"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Caballo a c3."
+        },
+        {
+          "id": "x-notacion-2",
+          "tema": "notacion",
+          "posicion": "ex-escandinava",
+          "enunciado": "La flecha muestra una jugada. ¿Cómo se escribe?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "{m:Bxd5}",
+              "{m:exd5}",
+              "{m:Nxd5}"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "notacion",
+              "jugada": "e4d5",
+              "valores": [
+                "Bxd5",
+                "exd5",
+                "Nxd5"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón se nombra por su columna.",
+          "flechas": [
+            "e4d5"
+          ]
+        },
+        {
+          "id": "x-notacion-3",
+          "tema": "notacion",
+          "posicion": "ex-siciliana",
+          "enunciado": "Juega {m:Bb5+}.",
+          "objetivo": {
+            "tipo": "jugada",
+            "soluciones": [
+              "Bb5+"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Alfil a b5 con jaque."
+        }
+      ]
+    }
+  ]
+}

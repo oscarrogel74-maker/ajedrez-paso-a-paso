@@ -1,0 +1,167 @@
+{
+  "id": "0-08-jaque",
+  "concepto": "jaque",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 8,
+  "titulo": "El rey y el jaque",
+  "corto": "Jaque",
+  "pieza": "wK",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un paso y con cuidado",
+      "texto": "El rey avanza una casilla en cualquier dirección. Nunca puede ir a una casilla atacada por el rival.",
+      "ejercicio": {
+        "id": "l08-p1",
+        "tema": "jaque",
+        "posicion": "rey-columna-vigilada",
+        "enunciado": "Lleva el rey a e4 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "e2",
+          "metas": [
+            "e4"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "La torre negra vigila toda la columna d.",
+          "Sube recto: e3 y después e4."
+        ],
+        "exito": "El rey avanzó sin pisar la columna vigilada."
+      }
+    },
+    {
+      "tipo": "practica",
+      "id": "p2",
+      "titulo": "Atacar al rey",
+      "texto": "Cuando una pieza ataca al rey, hay {t:jaque}. El rival está obligado a resolverlo en su siguiente jugada: no puede hacer otra cosa.",
+      "ejercicio": {
+        "id": "l08-p2",
+        "tema": "jaque",
+        "posicion": "jaque-torre",
+        "enunciado": "Da jaque con la torre.",
+        "objetivo": {
+          "tipo": "jaque",
+          "soluciones": [
+            "Ra8+",
+            "Re1+"
+          ]
+        },
+        "pistas": [
+          "Busca una línea recta que llegue al rey negro.",
+          "Usa la fila 8 o la columna e."
+        ],
+        "exito": "El rey está atacado: es jaque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l08-e1",
+        "tema": "jaque",
+        "posicion": "rey-tres-casillas",
+        "enunciado": "Toca todas las casillas a las que puede ir el rey blanco.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "g2",
+            "h1",
+            "h2"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "g1"
+          }
+        },
+        "pistas": [
+          "La torre negra vigila toda la columna f.",
+          "Descarta f1 y f2. Quedan tres."
+        ],
+        "exito": "Las casillas de la columna f están atacadas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l08-e2",
+        "tema": "jaque",
+        "posicion": "jaque-alfil",
+        "enunciado": "Da jaque con el alfil.",
+        "objetivo": {
+          "tipo": "jaque",
+          "soluciones": [
+            "Bb5+"
+          ]
+        },
+        "pistas": [
+          "Busca una diagonal que termine en el rey.",
+          "La diagonal que llega a e8 pasa por b5."
+        ],
+        "exito": "Desde b5, el alfil apunta directo al rey."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l08-e3",
+        "tema": "jaque",
+        "posicion": "jaque-caballo",
+        "enunciado": "Da jaque con el caballo.",
+        "objetivo": {
+          "tipo": "jaque",
+          "soluciones": [
+            "Nd6+",
+            "Nf6+"
+          ]
+        },
+        "pistas": [
+          "Busca una casilla que esté a un salto del rey.",
+          "Prueba d6 o f6."
+        ],
+        "exito": "El caballo ataca aunque haya piezas en medio."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l08-e4",
+        "tema": "jaque",
+        "posicion": "rey-protegido",
+        "enunciado": "¿Está en jaque el rey blanco?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "estado",
+            "valores": [
+              "jaque",
+              "normal"
+            ]
+          }
+        },
+        "pistas": [
+          "Sigue la diagonal del alfil hasta el rey.",
+          "¿Qué hay en d2?"
+        ],
+        "exito": "El peón de d2 tapa la diagonal."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Jaque es un ataque al rey, y siempre hay que responderlo."
+    }
+  ]
+}

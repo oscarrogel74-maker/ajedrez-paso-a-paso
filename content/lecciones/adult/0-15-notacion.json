@@ -1,0 +1,147 @@
+{
+  "id": "0-15-notacion",
+  "concepto": "notacion",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 15,
+  "titulo": "Leer y escribir jugadas",
+  "corto": "Notación",
+  "pieza": "wN",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una letra por pieza",
+      "texto": "En español, cada pieza tiene su letra: R rey, D dama, T torre, A alfil y C caballo. El peón no lleva letra. Esa forma de escribir jugadas se llama {t:notacion|notación}.",
+      "ejercicio": {
+        "id": "l15-p1",
+        "tema": "notacion",
+        "posicion": "inicial",
+        "enunciado": "Juega {m:Nf3}: el caballo a f3.",
+        "objetivo": {
+          "tipo": "jugada",
+          "soluciones": [
+            "Nf3"
+          ]
+        },
+        "pistas": [
+          "Es uno de los caballos blancos.",
+          "El caballo de g1 llega a f3."
+        ],
+        "exito": "Leíste y jugaste tu primera jugada escrita."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Los signos",
+      "texto": "Una x indica captura; +, jaque; #, jaque mate. El enroque corto se escribe {m:O-O} y el largo, {m:O-O-O}. Al coronar se agrega la pieza: {m:e8=Q}. En Ajustes puedes ver las piezas como figuras o en inglés.",
+      "posicion": "italiana"
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l15-e1",
+        "tema": "notacion",
+        "posicion": "espanola-a6",
+        "enunciado": "Juega {m:Bxc6}.",
+        "objetivo": {
+          "tipo": "jugada",
+          "soluciones": [
+            "Bxc6"
+          ]
+        },
+        "pistas": [
+          "La x indica que hay una captura en c6.",
+          "El alfil está en b5."
+        ],
+        "exito": "El alfil captura en c6."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l15-e2",
+        "tema": "notacion",
+        "posicion": "peon-rey",
+        "enunciado": "La flecha muestra una jugada. ¿Cómo se escribe?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "{m:Nf3}",
+            "{m:Bf3}",
+            "{m:f3}"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "notacion",
+            "jugada": "g1f3",
+            "valores": [
+              "Nf3",
+              "Bf3",
+              "f3"
+            ]
+          }
+        },
+        "pistas": [
+          "¿Qué pieza se mueve?",
+          "Sale de g1: es un caballo."
+        ],
+        "exito": "Letra de la pieza y casilla de llegada.",
+        "flechas": [
+          "g1f3"
+        ]
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l15-e3",
+        "tema": "notacion",
+        "posicion": "mate-1usck",
+        "enunciado": "Juega {m:Rxh6#}.",
+        "objetivo": {
+          "tipo": "jugada",
+          "soluciones": [
+            "Rxh6#"
+          ]
+        },
+        "pistas": [
+          "La jugada captura en h6 y da mate.",
+          "La torre está en la fila 6."
+        ],
+        "exito": "Torre captura en h6, jaque mate."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l15-e4",
+        "tema": "notacion",
+        "posicion": "espanola-berlin",
+        "enunciado": "Juega {m:O-O}.",
+        "objetivo": {
+          "tipo": "jugada",
+          "soluciones": [
+            "O-O"
+          ]
+        },
+        "pistas": [
+          "Es una jugada del rey y la torre.",
+          "Mueve el rey de e1 a g1."
+        ],
+        "exito": "Enroque corto, la jugada que se escribe con ceros o letras O."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Letra de la pieza y casilla de llegada: así se escribe el ajedrez."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "0-07-inicio",
+  "concepto": "inicio",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 7,
+  "titulo": "Así empieza una partida",
+  "corto": "Inicio",
+  "pieza": "wP",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dos ejércitos",
+      "texto": "Cada bando tiene 16 piezas: ocho peones, dos torres, dos caballos, dos alfiles, una dama y un rey. Las blancas juegan primero y después se alternan.",
+      "ejercicio": {
+        "id": "l07-p1",
+        "tema": "inicio",
+        "posicion": "inicial",
+        "enunciado": "Haz tu primera jugada: avanza el peón de e2 a e4.",
+        "objetivo": {
+          "tipo": "jugada",
+          "soluciones": [
+            "e4"
+          ]
+        },
+        "pistas": [
+          "Es el peón que está delante del rey.",
+          "Toca e2 y después e4."
+        ],
+        "exito": "Es una de las primeras jugadas más comunes: abre paso a la dama y a un alfil."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cómo colocarlas",
+      "texto": "En la primera fila, desde la esquina: torre, caballo, alfil. En el centro van la dama y el rey. La dama empieza en su propio color: la blanca en casilla clara, la negra en casilla oscura.",
+      "posicion": "inicial",
+      "marcas": [
+        "d1",
+        "d8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l07-e1",
+        "tema": "inicio",
+        "posicion": "inicial",
+        "enunciado": "Toca las casillas de las dos torres blancas.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "a1",
+            "h1"
+          ],
+          "regla": {
+            "tipo": "piezas",
+            "pieza": "wR"
+          }
+        },
+        "pistas": [
+          "Las torres empiezan lejos del centro.",
+          "Están en las dos esquinas de abajo."
+        ],
+        "exito": "Las torres empiezan en las esquinas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l07-e2",
+        "tema": "inicio",
+        "posicion": "inicial-sin-damas",
+        "enunciado": "Faltan las damas. Toca la casilla donde empieza la dama negra.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "d8"
+          ],
+          "regla": {
+            "tipo": "inicial",
+            "pieza": "bQ"
+          }
+        },
+        "pistas": [
+          "La dama negra empieza en una casilla oscura.",
+          "Va junto a su rey, en la columna d."
+        ],
+        "exito": "d8: casilla oscura para la dama negra."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l07-e3",
+        "tema": "inicio",
+        "posicion": "inicial-sin-caballos",
+        "enunciado": "Faltan los caballos blancos. Toca sus dos casillas.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "b1",
+            "g1"
+          ],
+          "regla": {
+            "tipo": "inicial",
+            "pieza": "wN"
+          }
+        },
+        "pistas": [
+          "Van junto a las torres.",
+          "Son las casillas libres de la primera fila."
+        ],
+        "exito": "Torre, caballo, alfil: ese es el orden."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l07-e4",
+        "tema": "inicio",
+        "posicion": "inicial",
+        "enunciado": "¿Quién hace la primera jugada?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "turno",
+            "valores": [
+              "w",
+              "b"
+            ]
+          }
+        },
+        "pistas": [
+          "Siempre empieza el mismo bando.",
+          "Lo viste en la primera pantalla."
+        ],
+        "exito": "Las blancas, siempre."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Torre, caballo, alfil; y la dama en su color."
+    }
+  ]
+}

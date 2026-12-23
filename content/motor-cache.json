@@ -1,0 +1,44 @@
+{
+  "602455e9250437e3": {
+    "fen": "8/1P6/k7/8/1K6/8/8/8 w - - 0 1",
+    "lineas": [
+      {
+        "uci": "b7b8r",
+        "valor": 99992
+      },
+      {
+        "uci": "b7b8n",
+        "valor": 6
+      },
+      {
+        "uci": "b7b8b",
+        "valor": 0
+      },
+      {
+        "uci": "b7b8q",
+        "valor": 0
+      }
+    ]
+  },
+  "82ba2ac95fa5f15b": {
+    "fen": "8/5P1k/8/7K/8/8/8/8 w - - 0 1",
+    "lineas": [
+      {
+        "uci": "f7f8r",
+        "valor": 99994
+      },
+      {
+        "uci": "f7f8n",
+        "valor": 0
+      },
+      {
+        "uci": "f7f8b",
+        "valor": 6
+      },
+      {
+        "uci": "f7f8q",
+        "valor": 0
+      }
+    ]
+  }
+}

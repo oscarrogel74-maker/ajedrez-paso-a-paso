@@ -1,0 +1,137 @@
+{
+  "id": "0-04-dama",
+  "concepto": "dama",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 4,
+  "titulo": "La dama: torre y alfil en una",
+  "corto": "Dama",
+  "pieza": "wQ",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "La pieza más fuerte",
+      "texto": "La dama se mueve como la torre y también como el alfil: en línea recta o en diagonal, sin saltar.",
+      "ejercicio": {
+        "id": "l04-p1",
+        "tema": "dama",
+        "posicion": "dama-d1",
+        "enunciado": "Visita d7 y h3 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "d1",
+          "metas": [
+            "d7",
+            "h3"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "Primero muévela como una torre.",
+          "De d1 a d7, y de d7 a h3 en diagonal."
+        ],
+        "exito": "Primero como torre, después como alfil."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Mucho alcance, mucho cuidado",
+      "texto": "Desde el centro, la dama llega a 27 casillas en ocho direcciones. Por eso vale tanto y por eso conviene cuidarla: perderla suele decidir la partida.",
+      "posicion": "dama-d4",
+      "flechas": [
+        "d4d8",
+        "d4h8",
+        "d4h4",
+        "d4g1",
+        "d4d1",
+        "d4a1",
+        "d4a4",
+        "d4a7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l04-e1",
+        "tema": "dama",
+        "posicion": "dama-entre-piezas",
+        "enunciado": "Toca todas las casillas a las que puede ir la dama.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "b2",
+            "c3",
+            "d4"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "a1"
+          }
+        },
+        "pistas": [
+          "Tus piezas le cierran la fila y la columna.",
+          "Solo queda la diagonal, hasta el peón negro inclusive."
+        ],
+        "exito": "Correcto: dos casillas libres y una captura."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l04-e2",
+        "tema": "dama",
+        "posicion": "dama-b1",
+        "enunciado": "Visita g6 y a6 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "b1",
+          "metas": [
+            "g6",
+            "a6"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "La primera estrella está en diagonal.",
+          "De b1 a g6, y luego por la fila 6 hasta a6."
+        ],
+        "exito": "Diagonal y fila: la dama combina las dos."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l04-e3",
+        "tema": "dama",
+        "posicion": "dama-tres-peones",
+        "enunciado": "Captura los tres peones en tres jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "d1",
+          "metas": [
+            "d6",
+            "a3",
+            "g3"
+          ],
+          "maxJugadas": 3
+        },
+        "pistas": [
+          "Empieza por el peón que está en la columna de la dama.",
+          "Primero d6, después a3 en diagonal y al final g3."
+        ],
+        "exito": "Tres capturas en tres direcciones distintas."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "La dama une a la torre y al alfil. Cuídala."
+    }
+  ]
+}

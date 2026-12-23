@@ -1,0 +1,14 @@
+[
+  {"id":"columna","termino":"Columna","definicion":"Línea vertical de ocho casillas. Se nombra con una letra, de la «a» a la «h».","leccion":"0-01-tablero"},
+  {"id":"fila","termino":"Fila","definicion":"Línea horizontal de ocho casillas. Se nombra con un número, del 1 al 8.","leccion":"0-01-tablero"},
+  {"id":"captura","termino":"Captura","definicion":"Ocupar con tu pieza la casilla de una pieza rival, que sale del tablero.","leccion":"0-02-torre"},
+  {"id":"diagonal","termino":"Diagonal","definicion":"Línea inclinada de casillas del mismo color que se tocan por las esquinas.","leccion":"0-02-torre"},
+  {"id":"jaque","termino":"Jaque","definicion":"Ataque directo al rey. Hay que resolverlo en la jugada siguiente.","leccion":"0-08-jaque"},
+  {"id":"jaque-mate","termino":"Jaque mate","definicion":"Jaque del que no se puede salir. Termina la partida y gana quien lo da.","leccion":"0-10-mate"},
+  {"id":"ahogado","termino":"Ahogado","definicion":"Quien debe jugar no está en jaque, pero no tiene ninguna jugada legal. Son tablas.","leccion":"0-11-ahogado"},
+  {"id":"tablas","termino":"Tablas","definicion":"Empate: la partida termina sin ganador.","leccion":"0-11-ahogado"},
+  {"id":"coronar","termino":"Coronar","definicion":"Convertir un peón que llega a la última fila en dama, torre, alfil o caballo.","leccion":"0-12-coronar"},
+  {"id":"enroque","termino":"Enroque","definicion":"Jugada en la que el rey avanza dos casillas hacia una torre y la torre pasa a su otro lado.","leccion":"0-13-enroque"},
+  {"id":"al-paso","termino":"Al paso","definicion":"Captura de un peón que acaba de avanzar dos casillas, como si hubiera avanzado una.","leccion":"0-14-al-paso"},
+  {"id":"notacion","termino":"Notación","definicion":"Forma de escribir las jugadas: letra de la pieza y casilla de llegada.","leccion":"0-15-notacion"}
+]

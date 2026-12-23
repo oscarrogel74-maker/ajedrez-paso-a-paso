@@ -1,0 +1,171 @@
+{
+  "id": "0-11-ahogado",
+  "concepto": "ahogado",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 11,
+  "titulo": "Ahogado: la partida termina en tablas",
+  "corto": "Ahogado",
+  "pieza": "bK",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Sin jaque y sin jugadas",
+      "texto": "Si quien debe jugar no está en jaque, pero no tiene ninguna jugada legal, hay {t:ahogado}. La partida termina en {t:tablas}: nadie gana.",
+      "ejercicio": {
+        "id": "l11-p1",
+        "tema": "ahogado",
+        "posicion": "ahogado-dama",
+        "enunciado": "Juegan las negras. ¿Qué pasa aquí?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Es jaque mate",
+            "Es ahogado",
+            "Es jaque"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "estado",
+            "valores": [
+              "mate",
+              "ahogado",
+              "jaque"
+            ]
+          }
+        },
+        "pistas": [
+          "Primero revisa si la dama ataca al rey.",
+          "El rey en a8 no está atacado. ¿Puede moverse?"
+        ],
+        "exito": "No hay jaque y no hay jugadas: tablas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Por qué importa",
+      "texto": "Con mucha ventaja, el ahogado regala medio punto al rival. Aquí la torre vigila la columna b y el rey blanco vigila a7. Antes de cada jugada, deja una casilla libre al rey rival, o da jaque.",
+      "posicion": "ahogado-torre",
+      "flechas": [
+        "b1b8"
+      ],
+      "marcas": [
+        "a7",
+        "b7",
+        "b8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l11-e1",
+        "tema": "ahogado",
+        "posicion": "mate-torre-a8",
+        "enunciado": "Juegan las negras. ¿Qué pasa aquí?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Es jaque mate",
+            "Es ahogado"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "estado",
+            "valores": [
+              "mate",
+              "ahogado"
+            ]
+          }
+        },
+        "pistas": [
+          "¿La torre ataca al rey?",
+          "La torre de h8 domina toda la fila 8."
+        ],
+        "exito": "El rey está atacado y no tiene salida: es mate."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l11-e2",
+        "tema": "ahogado",
+        "posicion": "queda-un-peon",
+        "enunciado": "Juegan las negras. ¿Es ahogado?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí, es ahogado",
+            "No, la partida sigue"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "estado",
+            "valores": [
+              "ahogado",
+              "normal"
+            ]
+          }
+        },
+        "pistas": [
+          "El rey no puede moverse. ¿Y el resto de sus piezas?",
+          "Mira el peón de h7."
+        ],
+        "exito": "El peón todavía puede avanzar: no hay ahogado."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l11-e3",
+        "tema": "ahogado",
+        "posicion": "mate-no-ahogado-b6",
+        "enunciado": "Da jaque mate. Cuidado con el ahogado.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qd8#"
+          ]
+        },
+        "pistas": [
+          "Tu jugada debe atacar al rey.",
+          "Usa la fila 8."
+        ],
+        "exito": "Atacaste al rey en la última fila y no tiene salida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l11-e4",
+        "tema": "ahogado",
+        "posicion": "mate-no-ahogado-c1",
+        "enunciado": "Da jaque mate. Muchas jugadas ahogan.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qa7#"
+          ]
+        },
+        "pistas": [
+          "Busca un jaque en la columna a.",
+          "La dama llega a a7 por la fila 7."
+        ],
+        "exito": "Con jaque no hay ahogado: es mate."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Sin jaque y sin jugadas, son tablas. Cuando ganes, deja aire o da jaque."
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "0-03-alfil",
+  "concepto": "alfil",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 3,
+  "titulo": "El alfil va en diagonal",
+  "corto": "Alfil",
+  "pieza": "wB",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Siempre en diagonal",
+      "texto": "El alfil avanza cuantas casillas quiera en diagonal. Tampoco puede saltar piezas.",
+      "ejercicio": {
+        "id": "l03-p1",
+        "tema": "alfil",
+        "posicion": "alfil-c1",
+        "enunciado": "Visita h6 y f8 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "c1",
+          "metas": [
+            "h6",
+            "f8"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "La primera estrella está en la diagonal larga hacia la derecha.",
+          "De c1 a h6, y de h6 a f8."
+        ],
+        "exito": "Dos diagonales y cruzaste el tablero."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cada alfil tiene su color",
+      "texto": "Cada bando tiene dos alfiles: uno recorre las casillas claras y el otro las oscuras. Un alfil nunca cambia de color, así que hay 32 casillas que jamás podrá pisar.",
+      "posicion": "alfiles-pareja",
+      "flechas": [
+        "c1h6",
+        "f1a6"
+      ],
+      "marcas": [
+        "c1",
+        "f1"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l03-e1",
+        "tema": "alfil",
+        "posicion": "alfil-c1",
+        "enunciado": "¿Puede este alfil llegar alguna vez a e4?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí, en varias jugadas",
+            "No, nunca"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "alcanza",
+            "desde": "c1",
+            "hasta": "e4",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "Compara el color de las dos casillas.",
+          "c1 es oscura. ¿Y e4?"
+        ],
+        "exito": "c1 es oscura y e4 es clara: no hay camino."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l03-e2",
+        "tema": "alfil",
+        "posicion": "alfil-entre-peones",
+        "enunciado": "Toca todas las casillas a las que puede ir el alfil.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "b5",
+            "c4",
+            "e2",
+            "f1"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "d3"
+          }
+        },
+        "pistas": [
+          "Puede capturar al peón negro, pero no pasar sobre los tuyos.",
+          "Son cuatro casillas: dos hacia b5 y dos hacia f1."
+        ],
+        "exito": "Bien. La captura en b5 también cuenta."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l03-e3",
+        "tema": "alfil",
+        "posicion": "alfil-f1",
+        "enunciado": "Llega a c6 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "f1",
+          "metas": [
+            "c6"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "Busca una casilla que comparta diagonal con f1 y con c6.",
+          "Prueba pasar por b5 o por g2."
+        ],
+        "exito": "Con una parada intermedia, el alfil cambia de diagonal."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l03-e4",
+        "tema": "alfil",
+        "posicion": "alfil-dos-peones",
+        "enunciado": "Captura los dos peones en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "a2",
+          "metas": [
+            "d5",
+            "g2"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "Desde a2 solo hay un peón a la vista.",
+          "Primero d5; después baja por la diagonal hasta g2."
+        ],
+        "exito": "Los dos peones estaban en casillas de su color."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "El alfil corre en diagonal y nunca cambia de color."
+    }
+  ]
+}

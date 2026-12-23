@@ -1,0 +1,160 @@
+{
+  "id": "0-05-caballo",
+  "concepto": "caballo",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 5,
+  "titulo": "El caballo salta en L",
+  "corto": "Caballo",
+  "pieza": "wN",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "El único que salta",
+      "texto": "El caballo avanza dos casillas en línea recta y una hacia el costado, como una L. Es la única pieza que salta sobre las demás.",
+      "ejercicio": {
+        "id": "l05-p1",
+        "tema": "caballo",
+        "posicion": "caballo-g1",
+        "enunciado": "Salta sobre tus peones hasta f3.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "g1",
+          "metas": [
+            "f3"
+          ],
+          "maxJugadas": 1
+        },
+        "pistas": [
+          "Dos casillas hacia arriba y una a la izquierda.",
+          "Toca el caballo en g1 y después f3."
+        ],
+        "exito": "Pasó por encima de los peones sin moverlos."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Ocho saltos",
+      "texto": "En el centro, el caballo tiene hasta ocho destinos. En cada salto cambia de color: si está en una casilla oscura, cae en una clara. Cerca del borde tiene menos opciones.",
+      "posicion": "caballo-e5",
+      "marcas": [
+        "d7",
+        "f7",
+        "c6",
+        "g6",
+        "c4",
+        "g4",
+        "d3",
+        "f3"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l05-e1",
+        "tema": "caballo",
+        "posicion": "caballo-esquina",
+        "enunciado": "Toca todas las casillas a las que puede saltar.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "b3",
+            "c2"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "a1"
+          }
+        },
+        "pistas": [
+          "En la esquina tiene muy pocas opciones.",
+          "Dos arriba y una al lado; o dos al lado y una arriba."
+        ],
+        "exito": "Solo dos. Un caballo en la esquina rinde poco."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l05-e2",
+        "tema": "caballo",
+        "posicion": "caballo-b1",
+        "enunciado": "Toca todas las casillas a las que puede saltar.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "a3",
+            "c3"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "b1"
+          }
+        },
+        "pistas": [
+          "No puede caer donde hay una pieza tuya.",
+          "El peón ocupa d2. Quedan dos saltos hacia la fila 3."
+        ],
+        "exito": "Correcto: d2 está ocupada por tu propio peón."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l05-e3",
+        "tema": "caballo",
+        "posicion": "caballo-d4",
+        "enunciado": "Llega a d5, la casilla de al lado, en tres jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "d4",
+          "metas": [
+            "d5"
+          ],
+          "maxJugadas": 3
+        },
+        "pistas": [
+          "Cambia de color en cada salto: por eso necesita un número impar.",
+          "Busca una casilla que esté a un salto de d5, por ejemplo b4 o f4."
+        ],
+        "exito": "Lo que está cerca puede quedar lejos para un caballo."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l05-e4",
+        "tema": "caballo",
+        "posicion": "caballo-tres-peones",
+        "enunciado": "Captura los tres peones en tres saltos.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "g1",
+          "metas": [
+            "f3",
+            "e5",
+            "g6"
+          ],
+          "maxJugadas": 3
+        },
+        "pistas": [
+          "Solo un peón está a un salto de g1.",
+          "Primero f3, después e5 y al final g6."
+        ],
+        "exito": "Cada captura abrió la siguiente."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Dos y uno: el caballo salta en L y siempre cambia de color."
+    }
+  ]
+}

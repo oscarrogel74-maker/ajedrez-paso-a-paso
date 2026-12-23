@@ -1,0 +1,144 @@
+{
+  "id": "0-02-torre",
+  "concepto": "torre",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 2,
+  "titulo": "La torre va en línea recta",
+  "corto": "Torre",
+  "pieza": "wR",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Toda la línea",
+      "texto": "La torre avanza cuantas casillas quiera por su columna o por su fila. No se mueve en {t:diagonal}.",
+      "ejercicio": {
+        "id": "l02-p1",
+        "tema": "torre",
+        "posicion": "torre-d4",
+        "enunciado": "Visita d8 y h8 en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "d4",
+          "metas": [
+            "d8",
+            "h8"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "Primero sube por la columna d.",
+          "De d4 a d8, y de d8 a h8."
+        ],
+        "exito": "Una torre en el tablero vacío cruza de lado a lado en una jugada."
+      }
+    },
+    {
+      "tipo": "practica",
+      "id": "p2",
+      "titulo": "Capturar",
+      "texto": "Una {t:captura} ocurre cuando tu pieza ocupa la casilla de una pieza rival, que sale del tablero. La torre captura igual que se mueve.",
+      "ejercicio": {
+        "id": "l02-p2",
+        "tema": "torre",
+        "posicion": "torre-captura",
+        "enunciado": "Captura el peón negro.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "a1",
+          "metas": [
+            "a6"
+          ],
+          "maxJugadas": 1
+        },
+        "pistas": [
+          "El peón está en la misma columna que la torre.",
+          "Lleva la torre de a1 a a6."
+        ],
+        "exito": "La torre ocupa a6 y el peón sale del tablero."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l02-e1",
+        "tema": "torre",
+        "posicion": "torre-entre-peones",
+        "enunciado": "Toca todas las casillas a las que puede ir la torre.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "a2",
+            "b1",
+            "b3",
+            "c2"
+          ],
+          "regla": {
+            "tipo": "movimientos",
+            "desde": "b2"
+          }
+        },
+        "pistas": [
+          "La torre no puede saltar a tus propios peones.",
+          "Son cuatro casillas, una en cada dirección."
+        ],
+        "exito": "Exacto. Tus propias piezas le cierran el camino."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l02-e2",
+        "tema": "torre",
+        "posicion": "torre-dos-peones",
+        "enunciado": "Captura los dos peones en dos jugadas.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "d1",
+          "metas": [
+            "d5",
+            "g5"
+          ],
+          "maxJugadas": 2
+        },
+        "pistas": [
+          "Uno de los peones está en la columna de la torre.",
+          "Primero d5; desde ahí, la fila 5 está libre."
+        ],
+        "exito": "Dos capturas seguidas por líneas abiertas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l02-e3",
+        "tema": "torre",
+        "posicion": "torre-laberinto",
+        "enunciado": "Llega a h5 en tres jugadas, rodeando tus peones.",
+        "objetivo": {
+          "tipo": "recorrido",
+          "desde": "a1",
+          "metas": [
+            "h5"
+          ],
+          "maxJugadas": 3
+        },
+        "pistas": [
+          "Las columnas a y h están tapadas. Busca una libre.",
+          "Ve hacia un lado, sube a la fila 5 y cruza."
+        ],
+        "exito": "Cuando una línea está cerrada, la torre busca otra."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "La torre domina filas y columnas, pero no salta."
+    }
+  ]
+}

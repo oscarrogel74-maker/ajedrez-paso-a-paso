@@ -1,0 +1,17 @@
+[
+  {"id":"tablero","nivel":0,"nombre":"Coordenadas","posiciones":["torre-a1","vacio","torre-f3","torre-h1"]},
+  {"id":"torre","nivel":0,"nombre":"Movimiento de la torre","posiciones":["torre-d4","torre-captura","torre-entre-peones","torre-dos-peones","torre-laberinto"]},
+  {"id":"alfil","nivel":0,"nombre":"Movimiento del alfil","posiciones":["alfil-c1","alfiles-pareja","alfil-entre-peones","alfil-f1","alfil-dos-peones"]},
+  {"id":"dama","nivel":0,"nombre":"Movimiento de la dama","posiciones":["dama-d1","dama-d4","dama-entre-piezas","dama-b1","dama-tres-peones"]},
+  {"id":"caballo","nivel":0,"nombre":"Movimiento del caballo","posiciones":["caballo-g1","caballo-e5","caballo-esquina","caballo-b1","caballo-d4","caballo-tres-peones"]},
+  {"id":"peon","nivel":0,"nombre":"Movimiento del peón","posiciones":["peon-e2","peon-captura","peon-b2","peon-bloqueado","peon-escalera","peon-e5"]},
+  {"id":"inicio","nivel":0,"nombre":"Posición inicial","posiciones":["inicial","inicial-sin-damas","inicial-sin-caballos"]},
+  {"id":"jaque","nivel":0,"nombre":"Rey y jaque","posiciones":["rey-columna-vigilada","jaque-torre","rey-tres-casillas","jaque-alfil","jaque-caballo","rey-protegido"]},
+  {"id":"escapar","nivel":0,"nombre":"Salir del jaque","posiciones":["escapa-rey","escapa-tres-formas","escapa-captura","escapa-bloqueo","escapa-caballo","escapa-dama"]},
+  {"id":"mate","nivel":0,"nombre":"Jaque mate","posiciones":["mate-1jlwh","mate-esquina","mate-2yw7m","mate-387nm","mate-2ma4u","mate-2fpas"]},
+  {"id":"ahogado","nivel":0,"nombre":"Ahogado","posiciones":["ahogado-dama","ahogado-torre","mate-torre-a8","queda-un-peon","mate-no-ahogado-b6","mate-no-ahogado-c1"]},
+  {"id":"coronar","nivel":0,"nombre":"Coronación","posiciones":["corona-e8","corona-capturando","corona-negras","corona-mate-3kxgz","corona-torre-b8"]},
+  {"id":"enroque","nivel":0,"nombre":"Enroque","posiciones":["italiana","enroque-largo","enroque-paso-atacado","gambito-dama-rehusado","enroque-en-jaque"]},
+  {"id":"al-paso","nivel":0,"nombre":"Captura al paso","posiciones":["al-paso-e5","al-paso-1r6bb","al-paso-4llcj","al-paso-no","al-paso-1wy4a"]},
+  {"id":"notacion","nivel":0,"nombre":"Notación","posiciones":["inicial","italiana","espanola-a6","peon-rey","mate-1usck","espanola-berlin"]}
+]

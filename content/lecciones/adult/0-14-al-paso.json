@@ -1,0 +1,147 @@
+{
+  "id": "0-14-al-paso",
+  "concepto": "al-paso",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 14,
+  "titulo": "La captura al paso",
+  "corto": "Al paso",
+  "pieza": "bP",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una captura especial",
+      "texto": "Un peón negro acaba de avanzar dos casillas y quedó al lado del tuyo. Puedes capturarlo como si hubiera avanzado solo una: es la captura {t:al-paso|al paso}.",
+      "ejercicio": {
+        "id": "l14-p1",
+        "tema": "al-paso",
+        "posicion": "al-paso-e5",
+        "enunciado": "Captura al paso: lleva tu peón a d6.",
+        "objetivo": {
+          "tipo": "al-paso",
+          "soluciones": [
+            "exd6"
+          ]
+        },
+        "pistas": [
+          "Tu peón se mueve en diagonal, detrás del peón negro.",
+          "Lleva el peón de e5 a d6."
+        ],
+        "exito": "El peón negro sale del tablero aunque no estaba en d6."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Solo en ese momento",
+      "texto": "Esta captura solo vale en la jugada inmediata. Si juegas otra cosa, pierdes el derecho. La regla evita que un peón use el paso doble para escapar del tuyo.",
+      "posicion": "al-paso-e5",
+      "flechas": [
+        "e5d6"
+      ],
+      "marcas": [
+        "d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l14-e1",
+        "tema": "al-paso",
+        "posicion": "al-paso-1r6bb",
+        "enunciado": "Las negras avanzaron dos casillas. Captura al paso.",
+        "objetivo": {
+          "tipo": "al-paso",
+          "soluciones": [
+            "hxg6"
+          ]
+        },
+        "pistas": [
+          "Mira qué peón blanco quedó al lado.",
+          "El peón de h5 captura hacia g6."
+        ],
+        "exito": "Correcto: el peón de g5 desaparece."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l14-e2",
+        "tema": "al-paso",
+        "posicion": "al-paso-4llcj",
+        "enunciado": "Juegas con las negras. Captura al paso.",
+        "objetivo": {
+          "tipo": "al-paso",
+          "soluciones": [
+            "gxh3"
+          ]
+        },
+        "pistas": [
+          "Las blancas avanzaron el peón de h2 a h4.",
+          "Tu peón de g4 captura hacia h3."
+        ],
+        "exito": "Con negras es igual, en dirección contraria."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l14-e3",
+        "tema": "al-paso",
+        "posicion": "al-paso-no",
+        "enunciado": "El peón negro avanzó de d6 a d5. ¿Puedes capturar al paso?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "puede-al-paso",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "¿Cuántas casillas avanzó?",
+          "Solo avanzó una."
+        ],
+        "exito": "Debe avanzar dos casillas en la última jugada."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l14-e4",
+        "tema": "al-paso",
+        "posicion": "al-paso-1wy4a",
+        "enunciado": "Juegas con las negras. Captura al paso.",
+        "objetivo": {
+          "tipo": "al-paso",
+          "soluciones": [
+            "dxc3"
+          ]
+        },
+        "pistas": [
+          "Las blancas avanzaron el peón de c2 a c4.",
+          "Tu peón de d4 captura hacia c3."
+        ],
+        "exito": "Lo viste a tiempo: en la siguiente jugada ya no se podía."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Solo tras un avance doble, y solo en la jugada siguiente."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "0-13-enroque",
+  "concepto": "enroque",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 13,
+  "titulo": "El enroque protege a tu rey",
+  "corto": "Enroque",
+  "pieza": "wK",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dos piezas en una jugada",
+      "texto": "En el {t:enroque}, el rey avanza dos casillas hacia una torre y la torre pasa a su otro lado. Es la única jugada que mueve dos piezas.",
+      "ejercicio": {
+        "id": "l13-p1",
+        "tema": "enroque",
+        "posicion": "italiana",
+        "enunciado": "Enroca: mueve el rey de e1 a g1.",
+        "objetivo": {
+          "tipo": "enroque",
+          "lado": "corto",
+          "soluciones": [
+            "O-O"
+          ]
+        },
+        "pistas": [
+          "Mueve el rey, no la torre.",
+          "Toca el rey y después g1."
+        ],
+        "exito": "El rey quedó resguardado y la torre entró en juego."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Las condiciones",
+      "texto": "Puedes enrocar si el rey y esa torre no se han movido, no hay piezas en medio, el rey no está en jaque y no pasa ni termina en una casilla atacada. Hacia la torre cercana es corto; hacia la lejana, largo.",
+      "posicion": "enroque-largo",
+      "flechas": [
+        "e1g1",
+        "e1c1"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l13-e1",
+        "tema": "enroque",
+        "posicion": "enroque-largo",
+        "enunciado": "Haz el enroque largo.",
+        "objetivo": {
+          "tipo": "enroque",
+          "lado": "largo",
+          "soluciones": [
+            "O-O-O"
+          ]
+        },
+        "pistas": [
+          "El largo va hacia la torre más lejana.",
+          "Mueve el rey de e1 a c1."
+        ],
+        "exito": "El rey en c1 y la torre en d1."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l13-e2",
+        "tema": "enroque",
+        "posicion": "enroque-paso-atacado",
+        "enunciado": "¿Pueden enrocar las blancas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "puede-enrocar",
+            "lado": "corto",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "Revisa la diagonal del alfil negro.",
+          "El rey tendría que pasar por f1."
+        ],
+        "exito": "El alfil ataca f1, y el rey no puede pasar por ahí."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l13-e3",
+        "tema": "enroque",
+        "posicion": "gambito-dama-rehusado",
+        "enunciado": "Juegas con las negras. Enroca.",
+        "objetivo": {
+          "tipo": "enroque",
+          "lado": "corto",
+          "soluciones": [
+            "O-O"
+          ]
+        },
+        "pistas": [
+          "Entre el rey y la torre cercana ya no hay piezas.",
+          "Mueve el rey de e8 a g8."
+        ],
+        "exito": "Las negras enrocan igual, en la fila 8."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l13-e4",
+        "tema": "enroque",
+        "posicion": "enroque-en-jaque",
+        "enunciado": "¿Pueden enrocar las blancas ahora?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "puede-enrocar",
+            "lado": "corto",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "¿Hay alguna pieza atacando al rey?",
+          "El alfil de b4 da jaque."
+        ],
+        "exito": "En jaque no se enroca: primero hay que resolverlo."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Enroca pronto: el rey se resguarda y la torre entra en juego."
+    }
+  ]
+}

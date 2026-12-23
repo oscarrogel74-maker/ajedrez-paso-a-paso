@@ -1,0 +1,154 @@
+{
+  "id": "0-12-coronar",
+  "concepto": "coronar",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 12,
+  "titulo": "El peón que llega al final",
+  "corto": "Coronar",
+  "pieza": "wQ",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Una pieza nueva",
+      "texto": "Cuando un peón llega a la última fila, se convierte en dama, torre, alfil o caballo. Eso es {t:coronar}.",
+      "ejercicio": {
+        "id": "l12-p1",
+        "tema": "coronar",
+        "posicion": "corona-e8",
+        "enunciado": "Corona el peón y elige la pieza que quieras.",
+        "objetivo": {
+          "tipo": "coronar",
+          "soluciones": [
+            "e8=Q",
+            "e8=R",
+            "e8=B",
+            "e8=N+"
+          ]
+        },
+        "pistas": [
+          "Al peón le falta una sola casilla.",
+          "Avanza de e7 a e8 y elige."
+        ],
+        "exito": "El peón se convirtió en una pieza nueva."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Casi siempre, dama",
+      "texto": "La dama es la pieza más fuerte, así que casi siempre conviene. Puedes tener dos o más damas. Por eso un peón cerca del final es valioso: obliga al rival a detenerlo.",
+      "posicion": "corona-e8",
+      "flechas": [
+        "e7e8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l12-e1",
+        "tema": "coronar",
+        "posicion": "corona-capturando",
+        "enunciado": "El camino está tapado. Corona una dama capturando.",
+        "objetivo": {
+          "tipo": "coronar",
+          "pieza": "q",
+          "soluciones": [
+            "dxe8=Q"
+          ]
+        },
+        "pistas": [
+          "El peón captura en diagonal, también al coronar.",
+          "Captura la torre de e8."
+        ],
+        "exito": "Ganaste una torre y además tienes una dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l12-e2",
+        "tema": "coronar",
+        "posicion": "corona-negras",
+        "enunciado": "Juegas con las negras. Corona una dama.",
+        "objetivo": {
+          "tipo": "coronar",
+          "pieza": "q",
+          "soluciones": [
+            "c1=Q+",
+            "cxb1=Q+"
+          ]
+        },
+        "pistas": [
+          "Los peones negros avanzan hacia la fila 1.",
+          "Puedes avanzar a c1 o capturar en b1."
+        ],
+        "exito": "Nueva dama, y con jaque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l12-e3",
+        "tema": "coronar",
+        "posicion": "corona-mate-3kxgz",
+        "enunciado": "Corona y da jaque mate en la misma jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "d8=Q#"
+          ]
+        },
+        "pistas": [
+          "El peón blanco está a un paso.",
+          "Avanza a d8 y elige dama."
+        ],
+        "exito": "El peón terminó la partida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l12-e4",
+        "tema": "coronar",
+        "posicion": "corona-torre-b8",
+        "enunciado": "Con dama sería ahogado. Elige la coronación que gana.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "b8=R"
+          ]
+        },
+        "pistas": [
+          "Necesitas una pieza fuerte que deje una casilla libre al rey.",
+          "Prueba la torre: el rey podrá salir por a7."
+        ],
+        "exito": "La torre gana porque el rey aún tiene una jugada.",
+        "refutaciones": [
+          {
+            "jugada": "b8=B",
+            "respuesta": "Kb7",
+            "texto": "Con rey y alfil solos no se puede dar jaque mate: son tablas."
+          },
+          {
+            "jugada": "b8=N+",
+            "respuesta": "Kb7",
+            "texto": "Con rey y caballo solos no se puede dar jaque mate: son tablas."
+          }
+        ]
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Un peón que llega al final se convierte, casi siempre, en dama."
+    }
+  ]
+}

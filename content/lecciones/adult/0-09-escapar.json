@@ -1,0 +1,145 @@
+{
+  "id": "0-09-escapar",
+  "concepto": "escapar",
+  "audience": "adult",
+  "nivel": 0,
+  "orden": 9,
+  "titulo": "Tres formas de salir del jaque",
+  "corto": "Escapar",
+  "pieza": "wK",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Mover el rey",
+      "texto": "Tu rey está en jaque. La primera salida es moverlo a una casilla segura.",
+      "ejercicio": {
+        "id": "l09-p1",
+        "tema": "escapar",
+        "posicion": "escapa-rey",
+        "enunciado": "Mueve el rey a una casilla que no esté atacada.",
+        "objetivo": {
+          "tipo": "salir-de-jaque",
+          "soluciones": [
+            "Kd1",
+            "Kd2",
+            "Kf1",
+            "Kf2"
+          ]
+        },
+        "pistas": [
+          "La torre vigila toda la columna e.",
+          "Sal de la columna e, hacia la d o la f."
+        ],
+        "exito": "El rey ya no está en la línea de la torre."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Mover, capturar, bloquear",
+      "texto": "Hay tres salidas: mover el rey, capturar la pieza que ataca o poner una pieza en medio. Las flechas muestran las tres. Si es posible, revisa primero la captura: puede ganar una pieza.",
+      "posicion": "escapa-tres-formas",
+      "flechas": [
+        "a5e1",
+        "f7f1",
+        "g1g2"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "l09-e1",
+        "tema": "escapar",
+        "posicion": "escapa-captura",
+        "enunciado": "Sal del jaque capturando la pieza que ataca.",
+        "objetivo": {
+          "tipo": "salir-de-jaque",
+          "metodo": "capturar",
+          "soluciones": [
+            "Bxh8"
+          ]
+        },
+        "pistas": [
+          "¿Qué pieza tuya llega hasta la torre?",
+          "El alfil de b2 mira toda la diagonal hasta h8."
+        ],
+        "exito": "Saliste del jaque y además ganaste una torre."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "l09-e2",
+        "tema": "escapar",
+        "posicion": "escapa-bloqueo",
+        "enunciado": "Tus peones encierran al rey. Bloquea el jaque.",
+        "objetivo": {
+          "tipo": "salir-de-jaque",
+          "metodo": "bloquear",
+          "soluciones": [
+            "Rd1"
+          ]
+        },
+        "pistas": [
+          "Pon una pieza entre la torre negra y tu rey.",
+          "Tu torre puede bajar por la columna d."
+        ],
+        "exito": "La torre se interpone y corta el ataque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "l09-e3",
+        "tema": "escapar",
+        "posicion": "escapa-caballo",
+        "enunciado": "Captura el caballo que da jaque.",
+        "objetivo": {
+          "tipo": "salir-de-jaque",
+          "metodo": "capturar",
+          "soluciones": [
+            "exf3",
+            "gxf3"
+          ]
+        },
+        "pistas": [
+          "A un caballo no se le puede bloquear, porque salta.",
+          "Dos de tus peones pueden capturar en f3."
+        ],
+        "exito": "Los peones capturan en diagonal y resuelven el jaque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "l09-e4",
+        "tema": "escapar",
+        "posicion": "escapa-dama",
+        "enunciado": "Juegas con las negras. Sal del jaque.",
+        "objetivo": {
+          "tipo": "salir-de-jaque",
+          "metodo": "capturar",
+          "soluciones": [
+            "Kxg7"
+          ]
+        },
+        "pistas": [
+          "¿Está protegida la dama blanca?",
+          "Nadie la defiende: el rey puede capturarla."
+        ],
+        "exito": "El rey también captura, si la casilla no está defendida."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Ante un jaque: mover, capturar o bloquear."
+    }
+  ]
+}
