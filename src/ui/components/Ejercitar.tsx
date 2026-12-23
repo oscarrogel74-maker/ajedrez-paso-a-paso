@@ -4,6 +4,7 @@ import { seMueve, siguienteJugada, trasJugadas } from '../../domain/judge.ts';
 import type { Ejercicio, Posicion } from '../../domain/schema.ts';
 import { pistasDe, type AccionPaso, type PasoRun } from '../../domain/step.ts';
 import { Sello, Tablero } from '../board/Tablero.tsx';
+import { prepararTablas } from '../tablas.ts';
 import { Texto } from './Texto.tsx';
 
 const PAUSA = 750;
@@ -61,6 +62,7 @@ export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues
   bando?: 'w' | 'b' | undefined;
 }) {
   const visible = useFenVisible(pos, run);
+  useEffect(() => prepararTablas(inicioDe(pos).fen), [pos]);
   const { enPausa } = visible;
   const o = ej.objetivo;
   const linea = useMemo(() => {

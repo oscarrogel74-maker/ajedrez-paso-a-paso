@@ -87,7 +87,8 @@ button { cursor: pointer; touch-action: manipulation; }
 .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0.75rem; max-width: 72rem; margin: 0 auto; }
 .marca { font-family: var(--titulos); font-weight: 700; padding-left: 0.4rem; }
 .cabecera-perfil { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--tinta); text-decoration: none; font-weight: 500; }
-.cabecera-leccion { display: grid; grid-template-columns: auto 1fr auto; }
+.cabecera-leccion { display: grid; grid-template-columns: auto minmax(3rem, 1fr) auto; }
+@media (max-width: 23rem) { .cabecera-leccion { padding-inline: 0; gap: 0.2rem; } }
 .cabecera-leccion progress { width: 100%; height: 0.5rem; accent-color: var(--accion); }
 .avance { display: flex; gap: 3px; justify-content: center; }
 .avance li { flex: 1 1 0; max-width: 1.5rem; height: 0.5rem; background: var(--linea); }
@@ -213,6 +214,8 @@ button { cursor: pointer; touch-action: manipulation; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend { font-weight: 700; padding: 0; margin-bottom: 0.4rem; }
 .elegir { display: grid; grid-template-columns: repeat(6, max-content); justify-content: start; gap: 0.2rem; }
+/* Seis en una fila no caben en pantallas muy estrechas o con letra grande: dos filas de tres. */
+@media (max-width: 23rem) { .elegir { grid-template-columns: repeat(3, max-content); } }
 .elegir legend { grid-column: 1 / -1; }
 .elegir label { position: relative; display: inline-grid; padding: 4px; border: 3px solid transparent; border-radius: 50%; cursor: pointer; }
 .elegir input, .segmentos input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -253,3 +256,8 @@ legend { font-weight: 700; padding: 0; margin-bottom: 0.4rem; }
   .mapa { margin: 0; border-radius: 6px; overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* Alto contraste del sistema: los textos y botones toman sus colores, pero el tablero y lo que se explica con color conservan los propios. */
+@media (forced-colors: active) {
+  .tablero-caja, .mapa, .avance, .avatar, .muestra, .sello, .coronacion-opciones { forced-color-adjust: none; }
+  .segmentos label:has(input:checked), .elegir label:has(input:checked) { outline: 4px solid Highlight; outline-offset: 0; }
+}

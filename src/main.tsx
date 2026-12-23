@@ -1,11 +1,8 @@
-import '@fontsource/alegreya/latin-700.css';
-import '@fontsource/alegreya-sans/latin-400.css';
-import '@fontsource/alegreya-sans/latin-500.css';
-import '@fontsource/alegreya-sans/latin-700.css';
+import './ui/fuentes.css';
 import './ui/estilos.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './ui/App.tsx';
+import { App, cargarPantallas } from './ui/App.tsx';
 import { ProveedorEstado } from './ui/estado.tsx';
 
 createRoot(document.getElementById('raiz')!).render(
@@ -15,3 +12,6 @@ createRoot(document.getElementById('raiz')!).render(
     </ProveedorEstado>
   </StrictMode>,
 );
+
+// El resto del curso se descarga mientras se ve la primera pantalla. Si falla, se reintenta al abrirlo.
+void cargarPantallas().catch(() => {});

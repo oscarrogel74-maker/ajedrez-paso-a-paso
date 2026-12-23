@@ -4,10 +4,10 @@ Qué comprobó una máquina, qué no, y qué debería leer una persona que sepa 
 
 ## Comprobado de forma automática en cada compilación
 
-- Legalidad de las 523 posiciones y de toda jugada previa.
-- Las respuestas de los 566 ejercicios (501 de lecciones y exámenes, 65 de partidas modelo), por vías distintas según su tipo:
-  - 316 se recalculan con las reglas del juego o con tablas exactas.
-  - 94 son problemas de varias jugadas de Lichess, sin contar los mates en 1 y en 2. Se comprueba que la línea sea legal y esté completa; que sea la mejor lo respalda Lichess, no este validador.
+- Legalidad de las 610 posiciones y de toda jugada previa.
+- Las respuestas de los 646 ejercicios (581 de lecciones y exámenes, 65 de partidas modelo), por vías distintas según su tipo:
+  - 327 se recalculan con las reglas del juego o con tablas exactas.
+  - 151 son problemas de varias jugadas de Lichess, sin contar los que piden dar mate. Se comprueba que la línea sea legal y esté completa; que sea la mejor lo respalda Lichess, no este validador.
   - 21 piden la mejor jugada. Stockfish debe preferir la solución a la segunda opción por al menos 150 centipeones.
   - 30 piden una línea de apertura. Debe llegar a la posición exacta del catálogo de Lichess, y ninguna jugada puede valer 100 centipeones menos que la mejor.
   - 45 piden un plan (ocupar una columna, crear un peón pasado…). La meta se calcula con las reglas; Stockfish confirma que ninguna jugada aceptada vale 100 centipeones menos que la mejor.
@@ -15,9 +15,11 @@ Qué comprobó una máquina, qué no, y qué debería leer una persona que sepa 
 - **Excepción a la regla de «una sola respuesta clara»**: en una apertura o en una partida modelo suele haber varias jugadas buenas. Si la alumna juega otra igual de buena según Stockfish, la app se lo dice, no lo cuenta como error y le pide la de la línea.
 - Las 10 partidas modelo: 548 medias jugadas legales, y cada nota puesta en la jugada que describe.
 - Los finales de rey y peón contra rey se resuelven con una tabla exacta calculada en la app.
-- Que cada «mate en 1» y cada «mate en 2» lo sea, con una sola primera jugada correcta en los de dos.
+- Que cada «mate en 1», «mate en 2» y «mate en 3» lo sea, con una sola primera jugada correcta en los de dos y tres. En los de tres, además, la segunda jugada es única y no hay un mate más corto.
+- Las preguntas de cálculo del nivel 6: la línea imaginada es legal, el enunciado la dice completa y en orden, y la respuesta sale de reproducirla. La amenaza del rival se calcula dándole el turno.
+- Las jugadas candidatas señaladas con flechas: son legales, el texto las nombra y una es la solución.
 - Los 1.484 problemas del entrenador: legales, con respuesta completa, dentro del rango de dificultad y sin repetir los de lecciones y exámenes.
-- Las 2.210 respuestas guardadas a jugadas equivocadas: son legales y coinciden con el análisis guardado de Stockfish.
+- Las 2.566 respuestas guardadas a jugadas equivocadas: son legales y coinciden con el análisis guardado de Stockfish.
 - Las frases que dicen qué pieza ataca, defiende o clava a otra, cuando siguen un patrón que el validador reconoce. Una frase con otra redacción no se comprueba sola.
 - Máximo de 60 palabras por pantalla, de 3 a 5 ejercicios por lección, dos pistas por ejercicio y definición de cada término en su primer uso.
 
@@ -25,13 +27,13 @@ Qué comprobó una máquina, qué no, y qué debería leer una persona que sepa 
 
 | Origen | Cantidad | Comprobación |
 | --- | --- | --- |
-| Lichess, problemas (CC0) | 203 | Copiadas de la base descargada |
+| Lichess, problemas (CC0) | 279 | Copiadas de la base descargada |
 | Lichess, aperturas (CC0) | 65 | Copiadas del catálogo descargado |
 | Partidas modelo | 20 | Reproducidas desde la partida que citan |
 | Posición inicial | 3 | Reglas |
-| Construidas para enseñar una idea | 232 | Reglas del juego y Stockfish; no provienen de partidas |
+| Construidas para enseñar una idea | 243 | Reglas del juego y Stockfish; no provienen de partidas |
 
-La especificación pide no escribir posiciones de memoria. Las 232 construidas son diagramas mínimos (una torre contra un caballo sin defensa, por ejemplo), secuencias elementales, como el mate del pastor, o posiciones preparadas para mostrar un plan de los niveles 3 y 4. Ninguna se presenta como partida o problema real, y todas las respuestas están calculadas.
+La especificación pide no escribir posiciones de memoria. Las 243 construidas son diagramas mínimos (una torre contra un caballo sin defensa, por ejemplo), secuencias elementales, como el mate del pastor, posiciones preparadas para mostrar un plan de los niveles 3 y 4, o el tablero al que llega una línea del nivel 6. Ninguna se presenta como partida o problema real, y todas las respuestas están calculadas.
 
 ## Partidas modelo
 
@@ -49,6 +51,15 @@ La especificación pide no escribir posiciones de memoria. Las 232 construidas s
 
 - **Rey y peón contra rey**: la tabla de la app se comparó una vez con las tablas Syzygy en 331.352 posiciones, sin diferencias.
 - **Torre y peón contra torre (Lucena y Philidor)**: solo los respalda Stockfish. No se pudieron contrastar con tablas exactas porque el archivo no estaba disponible desde el entorno de trabajo.
+
+- **Finales «ganados» del nivel 6, lección 9**: los ocho finales a los que se simplifica se evaluaron con Stockfish. La ventaja mínima es de 589 centipeones. No se contrastaron con tablas exactas.
+
+## Prueba de ubicación
+
+- Usa las preguntas de los exámenes, ya comprobadas: hasta seis por nivel, de temas distintos. Un nivel se supera con cinco aciertos; el segundo error termina la prueba.
+- **El corte es una elección, no una medida.** Con seis preguntas, quien acierta el 90 % de un nivel lo supera el 89 % de las veces; quien acierta el 80 %, el 66 %; quien responde al azar entre dos opciones, el 11 %. Se prefirió que ubique un poco bajo: repasar cuesta menos que empezar perdida.
+- Si ubica mal no encierra a nadie: los niveles superados quedan abiertos, y el examen de cada nivel se puede hacer sin terminar las lecciones.
+- No lleva al nivel 6 a quien no supere el 5; el nivel 6 no se puede saltar.
 
 ## Error corregido en la lectura de Stockfish
 
@@ -134,11 +145,21 @@ Nivel 5:
 
 - Lección 4: «este es el final más importante», «con tu rey delante del peón, casi siempre se gana» y «si el peón llega a la séptima fila sin dar jaque, normalmente se gana».
 
+Nivel 6:
+
+- Lección 1: el orden «jaques, capturas y amenazas». Es el consejo habitual, no una regla que garantice encontrar la mejor jugada.
+- Lección 3: «búscala cuando ningún jaque ni captura gane».
+- Lección 4: comparar «dos o tres» candidatas.
+- Lección 5: «entrega material contra el enroque solo si calculaste hasta el mate». Simplifica a propósito: jugadores fuertes sacrifican también por iniciativa.
+- Lección 6: «más atacantes que defensores» y «una pieza sola casi nunca da mate».
+- Lección 7: preferir la defensa que además captura, da jaque o amenaza.
+- Lección 10: «casi siempre eso significa coronar un peón».
+
 La duración de cada lección (5 a 8 minutos) es una estimación. No se midió con una alumna.
 
 ## Pendiente de revisión humana
 
-- Lectura completa de las 65 lecciones y de las notas de las 10 partidas por alguien que juegue ajedrez. Lo más urgente son los niveles 3 y 4: ahí hay más criterio que cálculo.
+- Lectura completa de las 75 lecciones y de las notas de las 10 partidas por alguien que juegue ajedrez. Lo más urgente son los niveles 3, 4 y 6: ahí hay más criterio que cálculo.
 - Prueba con una persona principiante: qué pantallas no se entienden a la primera.
 - El salto entre el nivel 1 y el nivel 2, donde aparecen posiciones de partidas reales con muchas piezas.
 - La fuerza de los seis niveles contra una persona, sobre todo si el 1 se puede vencer al terminar el nivel 0.

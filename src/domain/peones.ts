@@ -1,4 +1,4 @@
-import { ataca, idx, juntos, REY, type Fuerte } from './finales.ts';
+import { ataca, idx, juntos, REY, type Fuerte, type TablaFinal } from './finales.ts';
 
 /**
  * Rey y peón contra rey, resuelto por completo. La tabla guarda, para cada posición, cuántas medias jugadas
@@ -7,7 +7,9 @@ import { ataca, idx, juntos, REY, type Fuerte } from './finales.ts';
 const casillaTxt = (s: number) => 'abcdefgh'[s & 7]! + ((s >> 3) + 1);
 const num = (s: string) => 'abcdefgh'.indexOf(s[0]!) + (Number(s[1]) - 1) * 8;
 
-let tabla: { fuerte: Uint8Array; solo: Uint8Array } | null = null;
+let tabla: TablaFinal | null = null;
+/** Recibe la tabla calculada en otro hilo. */
+export const ponerTablaPeon = (t: TablaFinal) => { tabla = t; };
 
 const atacaPeon = (p: number, s: number) => s >> 3 === (p >> 3) + 1 && Math.abs((s & 7) - (p & 7)) === 1;
 
@@ -19,7 +21,7 @@ function coronaEn(k: number, p8: number, b: number): Fuerte | null {
 }
 const coronaGana = (k: number, p8: number, b: number) => coronaEn(k, p8, b) !== null;
 
-function calcular(): { fuerte: Uint8Array; solo: Uint8Array } {
+export function tablaPeon(): TablaFinal {
   if (tabla) return tabla;
   const F = new Uint8Array(1 << 18);
   const S = new Uint8Array(1 << 18);
@@ -112,7 +114,7 @@ export function leerPeon(fen: string): FinalPeon | null {
 export function faltanParaCoronar(fen: string): number | null {
   const f = leerPeon(fen);
   if (!f) return null;
-  const t = calcular();
+  const t = tablaPeon();
   return (f.toca ? t.fuerte : t.solo)[idx(f.rey, f.peon, f.solo)]!;
 }
 
@@ -126,7 +128,7 @@ const paso = (f: FinalPeon, a: number, b: number): Paso => ({
 export function defensaPeon(fen: string): Paso | null {
   const f = leerPeon(fen);
   if (!f || f.toca) return null;
-  const t = calcular();
+  const t = tablaPeon();
   let mejor = -1;
   let puntos = -Infinity;
   for (const s of REY[f.solo]!) {
@@ -143,7 +145,7 @@ export function defensaPeon(fen: string): Paso | null {
 
 /** Jugadas del bando fuerte, con el valor que dejan (0: tablas). `corona`: la jugada corona y gana. */
 function jugadasFuertes(f: FinalPeon): { de: number; a: number; valor: number; corona: boolean }[] {
-  const t = calcular();
+  const t = tablaPeon();
   const r: { de: number; a: number; valor: number; corona: boolean }[] = [];
   const uno = f.peon + 8;
   if (uno !== f.rey && uno !== f.solo) {
@@ -170,7 +172,7 @@ export function mejorPeon(fen: string): Paso | null {
 export function intentoPeon(fen: string): Paso | null {
   const f = leerPeon(fen);
   if (!f?.toca) return null;
-  const t = calcular();
+  const t = tablaPeon();
   let mejor: Paso | null = null;
   let puntos = -Infinity;
   for (const j of jugadasFuertes(f)) {
@@ -194,7 +196,7 @@ export function intentoPeon(fen: string): Paso | null {
  * (salvo que el otro pueda capturar el peón de inmediato).
  */
 export function casillasClave(peon: string): string[] {
-  const t = calcular();
+  const t = tablaPeon();
   const p = num(peon);
   const r: string[] = [];
   for (let k = 0; k < 64; k++) {

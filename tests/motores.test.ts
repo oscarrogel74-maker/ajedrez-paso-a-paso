@@ -29,8 +29,8 @@ function completar<R extends { paso: PasoRun }>(ej: Ejercicio, run: R, avanzar: 
 }
 
 describe('motor de lecciones', () => {
-  it('las 65 lecciones se completan resolviendo cada pantalla', () => {
-    expect(c.lecciones).toHaveLength(65);
+  it('las 75 lecciones se completan resolviendo cada pantalla', () => {
+    expect(c.lecciones).toHaveLength(75);
     for (const l of c.lecciones) {
       const x = ctx(l.id);
       let run = iniciarLeccion(x);

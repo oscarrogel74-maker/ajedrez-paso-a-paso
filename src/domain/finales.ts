@@ -54,6 +54,8 @@ function* destinosPieza(fuerte: Fuerte, desde: number, rey: number, solo: number
 }
 
 const calculadas = new Map<Fuerte, TablaFinal>();
+/** Recibe una tabla calculada en otro hilo. */
+export const ponerTablaFinal = (fuerte: Fuerte, t: TablaFinal) => void calculadas.set(fuerte, t);
 
 export function tablaFinal(fuerte: Fuerte): TablaFinal {
   const previa = calculadas.get(fuerte);

@@ -9,6 +9,7 @@ import { BotonesEjercicio } from '../components/Botones.tsx';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Atras } from '../components/Marco.tsx';
 import { AvisoPlan, usePlan } from '../components/Plan.tsx';
+import { useEnfoque } from '../enfoque.ts';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
 
@@ -51,6 +52,7 @@ function Entrenador({ problemas, vistos: iniciales }: { problemas: Problema[]; v
       return true;
     },
   });
+  useEnfoque(run ? run.problema ?? 'sin-problema' : undefined);
   if (!run) return <main className="contenido" aria-busy="true" />;
   const elegir = (f: Filtro) => elegirProblema(problemas, f, vistos.current, Math.random);
   const filtrarPor = (cambio: Partial<Filtro>) => { const f = { ...run.filtro, ...cambio }; despachar({ tipo: 'filtrar', filtro: f, siguiente: elegir(f) }); };

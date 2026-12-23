@@ -7,6 +7,7 @@ import type { AccionPaso } from '../../domain/step.ts';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Cerrar } from '../components/Marco.tsx';
 import { AvisoPlan, SeguirPlan, usePlan } from '../components/Plan.tsx';
+import { useEnfoque } from '../enfoque.ts';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
 import { SiAbierto } from './Nivel.tsx';
@@ -40,6 +41,7 @@ function Reproductor({ examen }: { examen: TExamen }) {
   });
   // El examen ocupa el lugar de la lección cuando ya no quedan lecciones en el nivel.
   const plan = usePlan(run && !run.terminado ? 'leccion' : null);
+  useEnfoque(run && !run.terminado ? String(run.indice) : run ? 'fin' : undefined);
   if (!run) return <main className="contenido" aria-busy="true" />;
   const salir = () => void recargar().then(() => ir(''));
 
@@ -52,7 +54,8 @@ function Reproductor({ examen }: { examen: TExamen }) {
         <p className="nota"><strong>{c.aciertos}</strong> de {c.total}</p>
         <h1>{c.aprobado ? `Aprobaste ${NIVELES[examen.nivel]!.nombre}` : `Te faltaron ${c.minimo - c.aciertos} para aprobar`}</h1>
         <p>{c.aprobado
-          ? `Abriste el nivel ${siguiente?.n}: ${siguiente?.nombre}.${listo ? '' : ' Sus lecciones todavía están en preparación.'}`
+          ? siguiente ? `Abriste el nivel ${siguiente.n}: ${siguiente.nombre}.${listo ? '' : ' Sus lecciones todavía están en preparación.'}`
+            : 'Terminaste el último nivel. Ahora mejoras jugando: revisa tus partidas y sigue con el repaso y la táctica.'
           : `Se aprueba con ${c.minimo}. Repasa estos temas y vuelve cuando quieras: las preguntas cambian.`}</p>
         {c.repasar.length > 0 && (
           <>

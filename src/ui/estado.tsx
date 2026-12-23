@@ -1,8 +1,7 @@
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import * as d from '../data/db.ts';
-import { lecciones } from '../content/index.ts';
 import type { Avance, Perfil, Sesion } from '../data/types.ts';
-import { finDelDia, tarjetasDeLecciones, type Tarjeta } from '../domain/repaso.ts';
+import type { Tarjeta } from '../domain/repaso.ts';
 
 interface Estado {
   cargando: boolean;
@@ -32,16 +31,6 @@ export function usePerfil(): Perfil {
   return perfil;
 }
 
-/** Tarjetas de repaso del perfil, con las que falten de lecciones ya terminadas. */
-async function cargarRepasos(perfilId: string, avances: Avance[]): Promise<{ tarjetas: Tarjeta[]; repasosHoy: number }> {
-  const [previas, intentos] = await Promise.all([d.listarRepasos(perfilId), d.listarIntentos(perfilId)]);
-  const terminadas = new Map(avances.filter((a) => a.clave.startsWith('leccion:')).map((a) => [a.clave.slice(8), a.fecha]));
-  const nuevas = tarjetasDeLecciones(perfilId, lecciones, terminadas, intentos, previas);
-  await d.agregarRepasos(nuevas);
-  const hoy = finDelDia(Date.now()) - 86_400_000;
-  return { tarjetas: [...previas, ...nuevas], repasosHoy: intentos.filter((i) => i.origen === 'repaso' && i.fecha > hoy).length };
-}
-
 export function ProveedorEstado({ children }: { children: ReactNode }) {
   const [cargando, setCargando] = useState(true);
   const [perfiles, setPerfiles] = useState<Perfil[]>([]);
@@ -55,7 +44,7 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
     const elegido = id === undefined ? ((await d.leerActivo()) ?? null) : id;
     const valido = lista.some((p) => p.id === elegido) ? elegido : null;
     const [a, s] = valido ? await Promise.all([d.listarAvances(valido), d.listarSesiones(valido)]) : [[], []];
-    const r = valido ? await cargarRepasos(valido, a) : { tarjetas: [], repasosHoy: 0 };
+    const r = valido ? await (await import('./tarjetas.ts')).cargarRepasos(valido, a) : { tarjetas: [], repasosHoy: 0 };
     setPerfiles(lista);
     setRepasos(r);
     setActivo(valido);

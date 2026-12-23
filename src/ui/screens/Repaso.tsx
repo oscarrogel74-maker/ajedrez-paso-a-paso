@@ -7,6 +7,7 @@ import { BotonesEjercicio } from '../components/Botones.tsx';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Cerrar, Marco } from '../components/Marco.tsx';
 import { AvisoPlan, SeguirPlan, usePlan } from '../components/Plan.tsx';
+import { useEnfoque } from '../enfoque.ts';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
 
@@ -73,6 +74,7 @@ function Reproductor({ buscar }: { buscar: Buscar }) {
       return !termino;
     },
   });
+  useEnfoque(run ? (run.indice < run.cola.length ? String(run.indice) : 'fin') : undefined);
   if (!run) return <main className="contenido" aria-busy="true" />;
   const salir = () => void recargar().then(() => ir(''));
   const clave = run.cola[run.indice];

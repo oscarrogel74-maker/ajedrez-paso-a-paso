@@ -56,6 +56,28 @@ export function Tablero(p: PropsTablero) {
     return () => o.disconnect();
   }, []);
 
+  // En un equipo lento, la biblioteca entrega la última casilla que alcanzó a dibujar y no donde se soltó la pieza.
+  // Por eso la casilla de destino sale del punto exacto en que se levantó el dedo o el ratón.
+  const suelta = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    // `pointerup` llega antes que los demás; los otros cubren los sensores de ratón y de dedo de la biblioteca.
+    const punto = (e: MouseEvent | TouchEvent) => {
+      const t = 'changedTouches' in e ? e.changedTouches[0] : e;
+      if (t) suelta.current = { x: t.clientX, y: t.clientY };
+    };
+    const eventos = ['pointerup', 'mouseup', 'touchend'] as const;
+    for (const n of eventos) addEventListener(n, punto, true);
+    return () => { for (const n of eventos) removeEventListener(n, punto, true); };
+  }, []);
+  function dondeCayo(dibujada: string | null): string | null {
+    const r = caja.current?.querySelector(`#${id}-board`)?.getBoundingClientRect();
+    if (!r?.width || !suelta.current) return dibujada;
+    const x = Math.floor(((suelta.current.x - r.left) / r.width) * 8);
+    const y = Math.floor(((suelta.current.y - r.top) / r.height) * 8);
+    if (x < 0 || x > 7 || y < 0 || y > 7) return null;
+    return orientacion === 'white' ? COLUMNAS[x]! + (8 - y) : COLUMNAS[7 - x]! + (y + 1);
+  }
+
   const tablero = useMemo(() => abrir(fen), [fen]);
   const turno = turnoDe(fen);
   const pieza = (s: string) => tablero.get(s as Square);
@@ -160,7 +182,11 @@ export function Tablero(p: PropsTablero) {
             canDragPiece: ({ square }) => modo === 'mover' && square !== null && pieza(square)?.color === turno,
             onPieceDrag: ({ square }) => setSeleccion(square),
             onPieceDragCancel: () => setSeleccion(null),
-            onPieceDrop: ({ sourceSquare, targetSquare }) => (targetSquare ? mover(sourceSquare, targetSquare) : false),
+            onPieceDrop: ({ sourceSquare, targetSquare }) => {
+              const destino = dondeCayo(targetSquare);
+              if (!destino) { setSeleccion(null); return false; }
+              return mover(sourceSquare, destino) && destino === targetSquare;
+            },
             onSquareClick: ({ square }) => { setCursor(null); activar(square); },
             arrows: (p.flechas ?? []).map((f) => ({
               startSquare: f.slice(0, 2), endSquare: f.slice(2, 4),

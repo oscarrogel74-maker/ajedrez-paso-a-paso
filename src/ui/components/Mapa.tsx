@@ -17,10 +17,11 @@ export function Mapa({ nivel, actual, titulo = true }: { nivel: number; actual?:
       <ol className="mapa">
         {suyas.map((l, i) => {
           const lista = hecha(l.id);
+          // El nombre hablado empieza por el visible: así también se abre con control por voz.
           const abierta = sesiones.has(`leccion:${l.id}`);
           return (
             <li key={l.id} data-tono={tono(i)} data-actual={(!lista && actual === `leccion/${l.id}`) || undefined}>
-              <a href={`#/leccion/${l.id}`} aria-label={`Lección ${l.orden}: ${l.titulo}${lista ? ', terminada' : abierta ? ', empezada' : ''}`}>
+              <a href={`#/leccion/${l.id}`} aria-label={`${l.corto}. Lección ${l.orden}: ${l.titulo}${lista ? ', terminada' : abierta ? ', empezada' : ''}`}>
                 <span className="mapa-pieza">{lista && <Pieza codigo={l.pieza} />}</span>
                 <span className="mapa-nombre">{l.corto}</span>
               </a>

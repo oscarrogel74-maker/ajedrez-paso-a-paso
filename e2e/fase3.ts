@@ -61,7 +61,7 @@ async function examen(c: Caso, nivel: number) {
   await p.locator('.cierre').waitFor();
   const texto = await p.locator('.cierre').innerText();
   afirmar(texto.includes('20 de 20') && texto.includes(`Abriste el nivel ${nivel + 1}`), v('20 de 20 y abre el siguiente'));
-  afirmar(texto.includes('en preparación') === (nivel === 5), v('solo avisa "en preparación" si el nivel siguiente no existe'));
+  afirmar(!texto.includes('en preparación'), v('el nivel siguiente ya existe'));
   await cerrar();
 }
 

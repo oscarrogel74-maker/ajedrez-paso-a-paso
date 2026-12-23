@@ -1,6 +1,6 @@
 import { NIVELES, nivelesListos } from '../../content/index.ts';
 import type { JugarRun } from '../../domain/juego.ts';
-import { nivelAbierto } from '../../domain/niveles.ts';
+import { nivelAbierto, ubicado } from '../../domain/niveles.ts';
 import { pendientes } from '../../domain/repaso.ts';
 import { Mapa } from '../components/Mapa.tsx';
 import { Marco } from '../components/Marco.tsx';
@@ -27,6 +27,10 @@ export function Inicio() {
           <p>{destino.detalle}</p>
           <a className="boton" href={`#/${destino.ruta}`}>{destino.boton}</a>
         </section>
+
+        {avances.size === 0 && destino.ruta !== 'ubicacion' && (
+          <p className="ayuda">¿Ya sabes jugar? <a href="#/ubicacion">Haz la prueba de ubicación</a> y empieza en tu nivel. Es opcional.</p>
+        )}
 
         <PlanHoy />
 
@@ -56,6 +60,7 @@ export function Inicio() {
                 <li key={n.n}>
                   {abierto ? <a href={`#/nivel/${n.n}`}><strong>{n.nombre}</strong></a> : <strong>{n.nombre}</strong>}
                   <span>{avances.get(`examen:${n.n}`)?.aprobado ? 'Aprobado. Puedes volver a sus lecciones cuando quieras.'
+                    : ubicado(n.n, avances) ? 'Lo superaste en la prueba de ubicación. Sus lecciones siguen aquí.'
                     : abierto ? n.resumen : listo ? `Se abre al aprobar el examen de ${NIVELES[n.n - 1]!.nombre}.` : `${n.resumen} En preparación.`}</span>
                 </li>
               );

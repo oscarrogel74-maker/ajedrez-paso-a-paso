@@ -107,14 +107,14 @@ export async function abrirCaso(navegador: any, salida: string, c: Caso, nombre:
   await crearPerfil(p, nombre);
   const v = (t: string) => `${c.nombre} ${nombre}: ${t}`;
   return {
-    p, contexto, v,
+    p, contexto, v, consola,
     foto: (n: string, completa = false) => p.screenshot({ path: join(salida, `${c.nombre}-${n}.png`), fullPage: completa }),
     cerrar: async () => { afirmar(consola.length === 0, v(`consola limpia ${consola.slice(0, 3).join(' | ')}`)); await contexto.close(); },
   };
 }
 
-/** Pregunta en la que va el examen guardado. */
-export const preguntaDe = (p: Pagina, nivel: number): Promise<string> => p.evaluate(async (clave: string) => {
+/** Pregunta en la que va el examen, o la prueba de ubicación, que está guardado. */
+export const preguntaDe = (p: Pagina, nivel: number | 'ubicacion'): Promise<string> => p.evaluate(async (clave: string) => {
   const pedido = indexedDB.open('ajedrez-paso-a-paso');
   const d: IDBDatabase = await new Promise((r) => { pedido.onsuccess = () => r(pedido.result); });
   const q = d.transaction('sesiones').objectStore('sesiones').getAll();
@@ -122,7 +122,7 @@ export const preguntaDe = (p: Pagina, nivel: number): Promise<string> => p.evalu
   d.close();
   const e = s.find((x) => x.clave === clave);
   return e ? e.datos.orden[e.datos.indice] : '';
-}, `examen:${nivel}`);
+}, nivel === 'ubicacion' ? nivel : `examen:${nivel}`);
 
 /** Termina con el resumen y el código de salida. */
 export function informe(): never {

@@ -2,7 +2,7 @@
 
 App web para aprender ajedrez en español, desde cero. Funciona sin conexión, sin cuentas y sin servidor: el progreso se guarda solo en el dispositivo.
 
-Estado: fase 4 de 5. Incluye los niveles 0 a 5 (65 lecciones y 6 exámenes), partidas contra la máquina con revisión, diario de errores, plan diario de 15 minutos, 10 partidas modelo con «adivina la jugada», entrenador de táctica, repaso espaciado, perfiles, glosario, entrenador de coordenadas y copia de seguridad.
+Estado: fase 5 de 5. Incluye los niveles 0 a 6 (75 lecciones y 7 exámenes), prueba de ubicación opcional, partidas contra la máquina con revisión, diario de errores, plan diario de 15 minutos, 10 partidas modelo con «adivina la jugada», entrenador de táctica, repaso espaciado, perfiles, glosario, entrenador de coordenadas y copia de seguridad.
 
 ## Desarrollo
 
@@ -26,6 +26,7 @@ node e2e/recorrido.ts carpeta-de-capturas   # nivel 0 y su examen, a 390 y 1280 
 node e2e/fase2.ts carpeta-de-capturas       # niveles 1 y 2, exámenes, táctica y repaso; admite practica|nivel1|nivel2|examen
 node e2e/fase3.ts carpeta-de-capturas       # niveles 3 a 5, exámenes y partidas; admite nivel3|nivel4|nivel5|examen|partidas
 node e2e/fase4.ts carpeta-de-capturas       # máquina, revisión, diario y plan; admite partida|especiales|revision|plan|motor
+node e2e/fase5.ts carpeta-de-capturas       # nivel 6, ubicación, teclado, sin conexión y arrastre en equipo lento; admite leccion|examen|ubicacion|teclado|sinred|finales|arrastre
 node e2e/recarga-inmediata.ts               # ninguna jugada se pierde al cerrar
 node e2e/extras.ts                          # dedo, pausa, coordenadas, perfiles, voz
 ```
@@ -63,6 +64,16 @@ El importador lee solo hasta llenar cada grupo; no guarda la base completa. En e
 ### Revisión de partida
 
 `src/domain/revision.ts` analiza cada posición y muestra hasta tres momentos. Solo explica un error si la causa se comprueba en el tablero y coincide con la línea de Stockfish; si no, muestra la mejor línea sin dar un motivo.
+
+### Prueba de ubicación
+
+`src/domain/ubicacion.ts` toma preguntas de los exámenes desde el nivel que toca. Al superar un nivel guarda el avance `ubicacion:<nivel>`, que abre el siguiente sin contar como examen aprobado.
+
+### Arranque y fluidez
+
+- La primera pantalla se descarga sola; el curso (`src/ui/Pantallas.tsx`) llega mientras se escribe el nombre. Lo que se importe desde `App.tsx`, `estado.tsx` o `Perfiles.tsx` retrasa el arranque.
+- Las tablas de finales se calculan en `src/ui/tablas.worker.ts` mientras se lee la consigna. Sin Worker, se calculan al mover.
+- La casilla de destino de un arrastre sale del punto donde se soltó la pieza (`Tablero.tsx`), no de la que alcanzó a dibujar la biblioteca: en un teléfono lento no coinciden.
 
 ### Repaso espaciado
 

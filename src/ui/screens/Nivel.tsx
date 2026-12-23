@@ -16,9 +16,10 @@ export function SiAbierto({ nivel, children }: { nivel: number; children: ReactN
   const previo = NIVELES[nivel - 1]!;
   return (
     <Marco titulo={`Nivel ${n.n}: ${n.nombre}`}>
-      <p>Se abre al aprobar el examen de {previo.nombre}.</p>
+      <p>Se abre al aprobar el examen de {previo.nombre}, o si superas ese nivel en la prueba de ubicación.</p>
       <div className="acciones">
         <a className="boton" href={nivelAbierto(nivel - 1, avances) ? `#/examen/${previo.n}` : '#/'}>{nivelAbierto(nivel - 1, avances) ? `Ir al examen de ${previo.nombre}` : 'Volver al inicio'}</a>
+        <a className="boton boton-suave" href="#/ubicacion">Hacer la prueba de ubicación</a>
       </div>
     </Marco>
   );

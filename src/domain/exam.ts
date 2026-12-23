@@ -21,7 +21,7 @@ export interface CtxExamen {
 
 export type AccionExamen = Exclude<AccionPaso, { tipo: 'pista' } | { tipo: 'revelar' } | { tipo: 'reintentar' }> | { tipo: 'siguiente' };
 
-function azar(semilla: number): () => number {
+export function azar(semilla: number): () => number {
   let a = semilla >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -31,17 +31,19 @@ function azar(semilla: number): () => number {
   };
 }
 
+export function barajar<T>(xs: T[], r: () => number): T[] {
+  const ys = [...xs];
+  for (let i = ys.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [ys[i], ys[j]] = [ys[j]!, ys[i]!];
+  }
+  return ys;
+}
+
 /** Toma las preguntas previstas de cada tema, así ningún intento se queda sin un tema. */
 export function sortear(examen: Examen, semilla: number): string[] {
   const r = azar(semilla);
-  return examen.secciones.flatMap((s) => {
-    const ids = s.ejercicios.map((e) => e.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(r() * (i + 1));
-      [ids[i], ids[j]] = [ids[j]!, ids[i]!];
-    }
-    return ids.slice(0, s.tomar);
-  });
+  return examen.secciones.flatMap((s) => barajar(s.ejercicios.map((e) => e.id), r).slice(0, s.tomar));
 }
 
 export function ejerciciosDe(examen: Examen): Map<string, Ejercicio> {
@@ -75,16 +77,32 @@ export function avanzarExamen(ctx: CtxExamen, run: ExamenRun, a: AccionExamen): 
     return { ...run, indice, paso: iniciarPaso(actual(ctx, { ...run, indice }).pos) };
   }
   const { ej, pos } = actual(ctx, run);
-  const paso = avanzarPaso(ej, pos, run.paso, a);
+  const { paso, bien } = responder(ej, pos, run.paso, a);
   if (paso === run.paso) return run;
-  if (paso.errores > run.paso.errores) {
-    // Hay un solo intento: la explicación ya puede decir cuál era la respuesta.
-    const retro = ej.objetivo.tipo === 'opcion' ? explicarOpcion(ej.objetivo.regla, run.paso.fen) : conRespuesta(ej, pos, run.paso, paso.retro);
-    const fen = ej.objetivo.tipo === 'opcion' ? solucionDe(ej, pos).fen : paso.fen;
-    return { ...run, paso: { ...paso, fen, retro, estado: 'resuelto' }, respuestas: { ...run.respuestas, [ej.id]: false } };
+  return { ...run, paso, ...(bien === null ? {} : { respuestas: { ...run.respuestas, [ej.id]: bien } }) };
+}
+
+/** Un solo intento: al fallar, la explicación ya puede decir cuál era la respuesta. `bien` es null mientras la pregunta sigue. */
+export function responder(ej: Ejercicio, pos: Posicion, antes: PasoRun, a: AccionPaso): { paso: PasoRun; bien: boolean | null } {
+  const paso = avanzarPaso(ej, pos, antes, a);
+  if (paso.errores > antes.errores) {
+    const opcion = ej.objetivo.tipo === 'opcion';
+    const retro = ej.objetivo.tipo === 'opcion' ? explicarOpcion(ej.objetivo.regla, antes.fen) : conRespuesta(ej, pos, antes, paso.retro);
+    return { paso: { ...paso, fen: opcion ? solucionDe(ej, pos).fen : paso.fen, retro, estado: 'resuelto' }, bien: false };
   }
-  if (paso.estado === 'resuelto') return { ...run, paso, respuestas: { ...run.respuestas, [ej.id]: true } };
-  return { ...run, paso };
+  return { paso, bien: paso !== antes && paso.estado === 'resuelto' ? true : null };
+}
+
+/** Quien no sabe la respuesta la ve, y la pregunta cuenta como error. */
+export function respuestaVista(ej: Ejercicio, pos: Posicion, antes: PasoRun): PasoRun {
+  const o = ej.objetivo;
+  const base = { ...antes, errores: antes.errores + 1, estado: 'resuelto' as const };
+  if (o.tipo === 'opcion') return { ...base, opcion: o.correcta, fen: solucionDe(ej, pos).fen, retro: explicarOpcion(o.regla, antes.fen) };
+  if (o.tipo === 'casillas') return { ...base, marcadas: o.correctas, retro: { texto: ej.exito, flechas: [] } };
+  if (o.tipo === 'recorrido') return { ...base, retro: { texto: ej.exito, flechas: solucionDe(ej, pos).jugadas.map((j) => j.from + j.to) } };
+  const j = siguienteJugada(ej, pos, antes);
+  const m = j && intentar(abrir(antes.fen), j);
+  return { ...base, retro: { texto: m ? `La respuesta era {m:${m.san}}.` : ej.exito, flechas: m ? [m.from + m.to] : [] } };
 }
 
 /** Agrega la jugada correcta a la explicación del error, para que fallar en el examen también enseñe. */
