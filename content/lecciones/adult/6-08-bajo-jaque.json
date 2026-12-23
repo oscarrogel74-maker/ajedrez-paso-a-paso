@@ -1,0 +1,147 @@
+{
+  "id": "6-08-bajo-jaque",
+  "concepto": "bajo-jaque",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 8,
+  "titulo": "Elegir bien bajo jaque",
+  "corto": "Bajo jaque",
+  "pieza": "wK",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Salir no basta",
+      "texto": "Ya sabes salir de un jaque. Ahora elige la salida que además te deja mejor.",
+      "ejercicio": {
+        "id": "n6l08-p1",
+        "tema": "bajo-jaque",
+        "posicion": "li-0c3q4",
+        "enunciado": "Las blancas están en jaque. Elige la salida que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b3e3",
+            "e8e3",
+            "c1c8"
+          ]
+        },
+        "pistas": [
+          "Capturar es una de las salidas. Mira qué deja sin defensa.",
+          "La primera jugada es de la dama de b3."
+        ],
+        "exito": "Capturas la dama y la torre de e8 recaptura. Así deja sola a la torre de c8."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Capturar, tapar o mover",
+      "texto": "De un jaque se sale capturando, tapando o moviendo el rey. No juegues la primera que veas: compara las salidas posibles y pregúntate qué haría el rival después de cada una.",
+      "posicion": "tras-0c3q4",
+      "flechas": [
+        "b3e3"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l08-e1",
+        "tema": "bajo-jaque",
+        "posicion": "li-0amjq",
+        "enunciado": "Las blancas están en jaque. Elige la salida que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d2e3",
+            "d4d3",
+            "g6d3"
+          ]
+        },
+        "pistas": [
+          "Tapa con una pieza que además ataque algo.",
+          "La primera jugada es del alfil de d2."
+        ],
+        "exito": "El alfil tapa y ataca a la dama. Si ella captura en d3, tu dama la captura desde g6."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l08-e2",
+        "tema": "bajo-jaque",
+        "posicion": "li-06awf",
+        "enunciado": "Las blancas están en jaque. Elige la mejor casilla para el rey.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f2g3",
+            "c1g1",
+            "f7g7"
+          ]
+        },
+        "pistas": [
+          "Busca la casilla desde donde el rey defiende g2.",
+          "La primera jugada es del rey de f2."
+        ],
+        "exito": "Desde g3, el rey defiende g2 y tus torres siguen en la séptima fila: {m:Rxg7+} llega con jaque."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l08-e3",
+        "tema": "bajo-jaque",
+        "posicion": "li-0xmz9",
+        "enunciado": "Las blancas están en jaque. Elige la salida que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f5f3",
+            "e8e7",
+            "e4e7"
+          ]
+        },
+        "pistas": [
+          "Tapa con una pieza que la dama defienda.",
+          "La primera jugada es de la torre de f5."
+        ],
+        "exito": "La torre tapa y tu dama la defiende. Si la torre negra captura en e7, tu dama la captura."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l08-e4",
+        "tema": "bajo-jaque",
+        "posicion": "li-00sto",
+        "enunciado": "Las blancas están en jaque. Elige la salida y calcula hasta ganar la dama.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h1g2",
+            "d1g4",
+            "g7g4",
+            "h4g4",
+            "g3g4"
+          ]
+        },
+        "pistas": [
+          "El rey tiene una casilla segura. ¿Qué amenazas tú después?",
+          "La primera jugada es del rey de h1."
+        ],
+        "exito": "Con el rey a salvo, amenazas {m:Rg8#}. Las negras solo lo retrasan entregando la dama."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Bajo jaque, compara todas las salidas antes de elegir."
+    }
+  ]
+}

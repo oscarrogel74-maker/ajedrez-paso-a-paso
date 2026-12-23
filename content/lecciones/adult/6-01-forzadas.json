@@ -1,0 +1,162 @@
+{
+  "id": "6-01-forzadas",
+  "concepto": "forzadas",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 1,
+  "titulo": "Jaques, capturas y amenazas",
+  "corto": "Forzadas",
+  "pieza": "wQ",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Empieza por los jaques",
+      "texto": "Ya conoces las tácticas. Ahora vas a buscarlas con orden, para no depender de la inspiración.",
+      "ejercicio": {
+        "id": "n6l01-p1",
+        "tema": "forzadas",
+        "posicion": "li-08smn",
+        "enunciado": "Juegan las blancas. ¿Cuántas jugadas dan jaque?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Una",
+            "Tres",
+            "Cinco"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "cuantos-jaques",
+            "valores": [
+              "1",
+              "3",
+              "5"
+            ]
+          }
+        },
+        "pistas": [
+          "Prueba la dama en cada diagonal.",
+          "Todos los jaques llegan por la misma diagonal."
+        ],
+        "exito": "Son {m:Qc4+}, {m:Qd5+} y {m:Qe6+}. Uno de los tres gana material: lo buscarás enseguida."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Primero lo forzado",
+      "texto": "Una {t:jugada-forzada|jugada forzada} deja al rival pocas respuestas. Por eso se calcula primero. En cada turno revisa, en este orden: jaques, capturas y amenazas. No siempre ganan, pero son las que cambian una partida de golpe.",
+      "posicion": "tras-08smn",
+      "flechas": [
+        "e4c4",
+        "e4d5",
+        "e4e6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l01-e1",
+        "tema": "forzadas",
+        "posicion": "li-08smn",
+        "enunciado": "Juegan las blancas. Elige el jaque que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4e6",
+            "g8h8",
+            "e6d7"
+          ]
+        },
+        "pistas": [
+          "Uno de los jaques ataca también una torre sin defensa.",
+          "La primera jugada es de la dama de e4."
+        ],
+        "exito": "{m:Qe6+} da jaque y ataca la torre de d7. El rival solo puede atender una de las dos cosas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l01-e2",
+        "tema": "forzadas",
+        "posicion": "li-01iki",
+        "enunciado": "Juegan las negras. Encadena jaques hasta ganar la dama.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4e2",
+            "d2c1",
+            "f4d3",
+            "e5d3",
+            "e2e7"
+          ]
+        },
+        "pistas": [
+          "Un caballo blanco tapa el camino hacia su dama. Haz que se mueva.",
+          "La primera jugada es de la dama de e4."
+        ],
+        "exito": "El caballo de e5 captura en d3 y deja de tapar la columna e. Tu dama captura la dama blanca."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l01-e3",
+        "tema": "forzadas",
+        "posicion": "li-0570z",
+        "enunciado": "Juegan las blancas. Empieza con una captura y gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b7f7",
+            "f8f7",
+            "e1e8",
+            "h8h7",
+            "e8d8"
+          ]
+        },
+        "pistas": [
+          "Cambia las damas. Al recapturar, la torre deja sola la última fila.",
+          "La primera jugada es de la dama de b7."
+        ],
+        "exito": "La torre recaptura en f7 y se aleja. {m:Re8+} da jaque y ataca el alfil de d8."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l01-e4",
+        "tema": "forzadas",
+        "posicion": "li-06avi",
+        "enunciado": "Juegan las blancas. Captura, da jaque y termina con un alfil de ventaja.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d4e5",
+            "d6e5",
+            "d5f6",
+            "g8g7",
+            "f6d7"
+          ]
+        },
+        "pistas": [
+          "Puedes entregar la dama si después la recuperas.",
+          "La primera jugada es de la dama de d4."
+        ],
+        "exito": "Entregas la dama por un alfil, pero {m:Nf6+} ataca al rey y a la dama negra. Ganas un alfil."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "En cada turno: primero jaques, luego capturas y después amenazas."
+    }
+  ]
+}

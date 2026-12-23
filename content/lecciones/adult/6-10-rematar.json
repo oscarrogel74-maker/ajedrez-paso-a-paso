@@ -1,0 +1,165 @@
+{
+  "id": "6-10-rematar",
+  "concepto": "rematar",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 10,
+  "titulo": "Cerrar la partida",
+  "corto": "Rematar",
+  "pieza": "wP",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "El último paso",
+      "texto": "Tener ventaja no es ganar. Falta convertirla, y casi siempre eso significa coronar un peón.",
+      "ejercicio": {
+        "id": "n6l10-p1",
+        "tema": "rematar",
+        "posicion": "li-0c7cw",
+        "enunciado": "Juegan las blancas. Haz que tu peón corone.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c3c6",
+            "d6c6",
+            "b7b8q"
+          ]
+        },
+        "pistas": [
+          "¿Qué pieza negra vigila b8? Quítala.",
+          "La primera jugada es de la torre de c3."
+        ],
+        "exito": "El caballo de c6 vigilaba b8. Entregas la torre por él y el peón corona."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "No te relajes",
+      "texto": "Tres hábitos cierran una partida: quita la pieza que frena tu peón, corona en cuanto puedas y revisa el ahogado antes de cada jugada. El rival solo necesita un descuido tuyo para salvarse.",
+      "posicion": "tras-0c7cw",
+      "flechas": [
+        "c3c6",
+        "b7b8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l10-e1",
+        "tema": "rematar",
+        "posicion": "li-07lmv",
+        "enunciado": "Juegan las negras. Elige qué peón avanzar y corona.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a3a2",
+            "c8c3",
+            "a2a1q"
+          ]
+        },
+        "pistas": [
+          "La torre de c8 puede frenar a uno de los dos.",
+          "La primera jugada es del peón de a3."
+        ],
+        "exito": "La torre captura en c3, pero no llega a frenar el peón de a: corona en a1."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l10-e2",
+        "tema": "rematar",
+        "posicion": "li-0bevn",
+        "enunciado": "Juegan las blancas. Haz que tu peón corone.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g6g7",
+            "d5e7",
+            "b7e7",
+            "e8e7",
+            "g7g8q"
+          ]
+        },
+        "pistas": [
+          "Avanza. Si el caballo vigila g8, ya sabes qué hacer con él.",
+          "La primera jugada es del peón de g6."
+        ],
+        "exito": "El caballo vigila g8, así que la torre lo captura. El rey recaptura y el peón corona."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l10-e3",
+        "tema": "rematar",
+        "posicion": "aho-6",
+        "enunciado": "Imagina: {m:Kg6}, {m:Kh8}, {m:Qf7}. ¿Cómo queda el rey negro?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "En jaque mate",
+            "Puede seguir jugando",
+            "Ahogado: son tablas"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "tras",
+            "jugadas": [
+              "f5g6",
+              "g8h8",
+              "e7f7"
+            ],
+            "sobre": "estado",
+            "valores": [
+              "mate",
+              "normal",
+              "ahogado"
+            ]
+          }
+        },
+        "pistas": [
+          "¿La dama de f7 ataca h8?",
+          "Busca una casilla libre para el rey negro."
+        ],
+        "exito": "No hay jaque y el rey no puede moverse: tablas. En lugar de {m:Qf7}, {m:Qe8#} daba mate."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l10-e4",
+        "tema": "rematar",
+        "posicion": "li-0xm0j",
+        "enunciado": "Juegan las negras. La torre blanca frena tu peón: gánala.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f2f1",
+            "c1d2",
+            "g2g1q",
+            "g8g1",
+            "f1g1"
+          ]
+        },
+        "pistas": [
+          "Lleva tu torre, con jaque, a apoyar la casilla g1.",
+          "La primera jugada es de la torre de f2."
+        ],
+        "exito": "El peón corona, la torre blanca lo captura y la tuya recaptura. Queda una sola torre: la tuya."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Quita al que frena, corona y revisa el ahogado."
+    }
+  ]
+}

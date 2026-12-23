@@ -1,0 +1,153 @@
+{
+  "id": "6-05-romper-enroque",
+  "concepto": "romper-enroque",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 5,
+  "titulo": "Romper el enroque",
+  "corto": "Al enroque",
+  "pieza": "wR",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Abrir el escudo",
+      "texto": "El rey enrocado se esconde detrás de sus peones. A veces se puede entrar a la fuerza.",
+      "ejercicio": {
+        "id": "n6l05-p1",
+        "tema": "romper-enroque",
+        "posicion": "li-0akqe",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h6h7",
+            "h8h7",
+            "e3h6"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Entrega una pieza para sacar al rey a la columna h.",
+          "La primera jugada es de la torre de h6."
+        ],
+        "exito": "La torre quita el peón de h7 y saca al rey. El caballo de f5 cubre g7 y protege a la dama en h6."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El escudo del rey",
+      "texto": "Los peones de f, g y h son el escudo del enroque corto. Entregar una pieza puede romperlo, pero solo sirve si otras llegan enseguida. Calcula hasta el mate antes de entregar nada.",
+      "posicion": "tras-0akqe",
+      "flechas": [
+        "e3h6",
+        "f5g7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l05-e1",
+        "tema": "romper-enroque",
+        "posicion": "li-1tyul",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h4h6",
+            "g7h6",
+            "g6h6"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "¿Qué peón protege al rey en la columna h? Captúralo.",
+          "La primera jugada es de la torre de h4."
+        ],
+        "exito": "El peón de g7 captura y abre el escudo. La dama da mate en h6 y el alfil de d5 cubre g8."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l05-e2",
+        "tema": "romper-enroque",
+        "posicion": "li-2hsa3",
+        "enunciado": "Juegan las negras. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h6h2",
+            "h1h2",
+            "g5h4"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Tu dama puede llegar a la columna h. ¿Quién le abre el camino?",
+          "La primera jugada es de la torre de h6."
+        ],
+        "exito": "El rey captura y queda en la columna h, donde la dama da mate."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l05-e3",
+        "tema": "romper-enroque",
+        "posicion": "li-1r8iz",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f5h7",
+            "h8h7",
+            "e4h4"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "El caballo de e7 le quita dos casillas al rey. ¿Qué pieza puedes entregar?",
+          "La primera jugada es de la dama de f5."
+        ],
+        "exito": "El caballo de e7 cubre g8 y g6. Con la columna h abierta, una torre basta."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l05-e4",
+        "tema": "romper-enroque",
+        "posicion": "li-0twue",
+        "enunciado": "Juegan las blancas. Da jaque mate en tres jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g1g6",
+            "f7g6",
+            "e4g6",
+            "g8h8",
+            "g6h7"
+          ],
+          "mate": 3
+        },
+        "pistas": [
+          "Tres piezas tuyas apuntan a g6. ¿Cuál entra primero?",
+          "La primera jugada es de la torre de g1."
+        ],
+        "exito": "La torre abre el escudo, la dama entra con jaque y el alfil de d3 la protege en h7."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Entrega material contra el enroque solo si calculaste hasta el mate."
+    }
+  ]
+}

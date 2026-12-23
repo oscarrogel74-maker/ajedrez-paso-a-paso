@@ -1,0 +1,200 @@
+{
+  "id": "6-02-calcular",
+  "concepto": "calcular",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 2,
+  "titulo": "Calcular sin mover las piezas",
+  "corto": "Calcular",
+  "pieza": "bN",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Mueve con la imaginación",
+      "texto": "Esta vez no toques las piezas. Sigue las jugadas con la mirada y responde cómo queda el tablero.",
+      "ejercicio": {
+        "id": "n6l02-p1",
+        "tema": "calcular",
+        "posicion": "li-0g2m8",
+        "enunciado": "Imagina: {m:Rxe7}, {m:Qxe7}, {m:Qxc8+}. ¿Qué hay al final en c8?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Una torre negra",
+            "Una dama blanca",
+            "Nada"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "tras",
+            "jugadas": [
+              "d7e7",
+              "c5e7",
+              "e6c8"
+            ],
+            "sobre": "c8",
+            "valores": [
+              "bR",
+              "wQ",
+              "vacia"
+            ]
+          }
+        },
+        "pistas": [
+          "Sigue solo las piezas que llegan a c8 o salen de ahí.",
+          "La última jugada termina en c8."
+        ],
+        "exito": "La dama negra defendía c8 desde c5. Al capturar en e7 la dejó sola, y tu dama ganó la torre."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cómo se calcula",
+      "texto": "Calcular es ver el tablero futuro sin tocarlo. Nombra cada jugada y, después de cada una, pregúntate qué casilla quedó vacía y qué pieza quedó sin defensa. Al final, cuenta el material.",
+      "posicion": "tras-0g2m8",
+      "flechas": [
+        "d7e7",
+        "c5e7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l02-e1",
+        "tema": "calcular",
+        "posicion": "li-0bffq",
+        "enunciado": "Imagina: {m:Rxc5}, {m:bxc5}, {m:Nd6+}, {m:Ke6}, {m:Nxc8}. ¿Quién queda con más material?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Quedan iguales"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "tras",
+            "jugadas": [
+              "c1c5",
+              "b6c5",
+              "f5d6",
+              "f7e6",
+              "d6c8"
+            ],
+            "sobre": "material",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Ahora están iguales. Anota qué captura cada bando.",
+          "Las blancas entregan una torre. ¿Qué capturan a cambio?"
+        ],
+        "exito": "Las blancas entregan una torre y capturan un alfil y una torre. Quedan con un alfil de ventaja."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l02-e2",
+        "tema": "calcular",
+        "posicion": "li-0dmyn",
+        "enunciado": "Empiezan las negras. Imagina: {m:Qb1+}, {m:Kh2}, {m:Qb8+}, {m:Qg3}, {m:Qxa7}. ¿Qué hay al final en f3?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Una dama blanca",
+            "Una dama negra",
+            "Nada"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "tras",
+            "jugadas": [
+              "d3b1",
+              "g1h2",
+              "b1b8",
+              "f3g3",
+              "b8a7"
+            ],
+            "sobre": "f3",
+            "valores": [
+              "wQ",
+              "bQ",
+              "vacia"
+            ]
+          }
+        },
+        "pistas": [
+          "La dama blanca estaba en f3. ¿Sigue ahí?",
+          "Las blancas tapan el segundo jaque con su dama."
+        ],
+        "exito": "La dama blanca salió de f3 para tapar en g3. El jaque desde b8 atacaba también la torre de a7."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l02-e3",
+        "tema": "calcular",
+        "posicion": "li-0eue6",
+        "enunciado": "Juegan las blancas. Calcula tres jugadas tuyas antes de empezar y gana la dama.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e7f8",
+            "h6h5",
+            "e2g3",
+            "h5g4",
+            "g3e4"
+          ]
+        },
+        "pistas": [
+          "Son dos jaques seguidos. El segundo ataca también a la dama.",
+          "La primera jugada es de la dama de e7."
+        ],
+        "exito": "{m:Ng3+} ataca al rey y a la dama a la vez. El rey se aparta y capturas la dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l02-e4",
+        "tema": "calcular",
+        "posicion": "li-0fb2e",
+        "enunciado": "Juegan las blancas. Da jaque mate en tres jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h7g6",
+            "h8g8",
+            "h5h7",
+            "g8f8",
+            "h7h8"
+          ],
+          "mate": 3
+        },
+        "pistas": [
+          "Abre la columna h con jaque. El rey tendrá una sola salida cada vez.",
+          "La primera jugada es del alfil de h7."
+        ],
+        "exito": "Cada jaque deja una sola respuesta. Por eso puedes ver las tres jugadas antes de mover."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Calcula así: mi jugada, su respuesta, mi jugada. Después mueve."
+    }
+  ]
+}

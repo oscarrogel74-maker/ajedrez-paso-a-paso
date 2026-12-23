@@ -1,0 +1,180 @@
+{
+  "id": "6-04-candidatas",
+  "concepto": "candidatas",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 4,
+  "titulo": "Jugadas candidatas",
+  "corto": "Candidatas",
+  "pieza": "bB",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Tres opciones, una buena",
+      "texto": "Las flechas muestran tres jugadas posibles. Calcula las tres antes de elegir.",
+      "ejercicio": {
+        "id": "n6l04-p1",
+        "tema": "candidatas",
+        "posicion": "li-0gqcg",
+        "enunciado": "Juegan las blancas. Compara {m:Nxf7}, {m:Rxc5} y {m:Rxd5}. Solo una gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c1c5",
+            "d6c5",
+            "e5d7",
+            "c5c7",
+            "d7f8"
+          ]
+        },
+        "pistas": [
+          "En cada una, mira quién recaptura y qué puedes atacar después.",
+          "La primera jugada es de la torre de c1."
+        ],
+        "exito": "La dama recaptura en c5 y el caballo salta a d7: ataca la dama y la torre de f8.",
+        "flechas": [
+          "e5f7",
+          "c1c5",
+          "d1d5"
+        ]
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Dos o tres, no una",
+      "texto": "Una {t:jugada-candidata|jugada candidata} es la que merece cálculo. Elige dos o tres, empezando por las forzadas. Calcula cada una hasta que no queden jaques ni capturas, y solo entonces compara. Así no te quedas con la primera que te gusta.",
+      "posicion": "tras-0gqcg",
+      "flechas": [
+        "e5f7",
+        "c1c5",
+        "d1d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l04-e1",
+        "tema": "candidatas",
+        "posicion": "li-0exif",
+        "enunciado": "Juegan las negras. Compara {m:Ne2+}, {m:Rxg5} y {m:Bxc3}. Solo una gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a5c3",
+            "c1c3",
+            "d4e2",
+            "g1f1",
+            "e2c3"
+          ]
+        },
+        "pistas": [
+          "El jaque de caballo es buena idea, pero una pieza blanca vigila e2.",
+          "La primera jugada es del alfil de a5."
+        ],
+        "exito": "Sin el caballo de c3, {m:Ne2+} ataca al rey y a la torre. El orden de las jugadas importa.",
+        "flechas": [
+          "d4e2",
+          "g6g5",
+          "a5c3"
+        ]
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l04-e2",
+        "tema": "candidatas",
+        "posicion": "li-04awv",
+        "enunciado": "Juegan las negras. Compara {m:Rxb4}, {m:Be5+} y {m:Rxg2+}. Solo una gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d4e5",
+            "g3f3",
+            "e5d6"
+          ]
+        },
+        "pistas": [
+          "Dos de ellas capturan un peón. Mira qué pieza recaptura.",
+          "La primera jugada es del alfil de d4."
+        ],
+        "exito": "{m:Be5+} da jaque y ataca la torre de d6. Las otras dos entregaban una torre por un peón.",
+        "flechas": [
+          "b2b4",
+          "d4e5",
+          "b2g2"
+        ]
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l04-e3",
+        "tema": "candidatas",
+        "posicion": "li-0fauh",
+        "enunciado": "Juegan las negras. Compara {m:Nf3+}, {m:Nxd3} y {m:Bxg5}. Solo una gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f6g5",
+            "f4g5",
+            "e5f3",
+            "d2e3",
+            "f3g5"
+          ]
+        },
+        "pistas": [
+          "El caballo quiere llegar a f3, pero la dama de f4 vigila esa casilla.",
+          "La primera jugada es del alfil de f6."
+        ],
+        "exito": "La dama recaptura en g5 y deja f3 sin vigilar. {m:Nf3+} ataca al rey y a la dama.",
+        "flechas": [
+          "e5f3",
+          "e5d3",
+          "f6g5"
+        ]
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l04-e4",
+        "tema": "candidatas",
+        "posicion": "li-03huz",
+        "enunciado": "Juegan las blancas. Compara {m:Qxg6+}, {m:Ne4} y {m:Nxf7}. Solo una gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h6f7",
+            "f8f7",
+            "c2g6",
+            "h7h8",
+            "g6f7"
+          ]
+        },
+        "pistas": [
+          "El peón de f7 defiende el de g6. ¿Qué pasa si desaparece?",
+          "La primera jugada es del caballo de h6."
+        ],
+        "exito": "Sin el peón de f7, la dama captura en g6 con jaque y después captura la torre de f7.",
+        "flechas": [
+          "c2g6",
+          "c3e4",
+          "h6f7"
+        ]
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Antes de mover, compara dos o tres jugadas candidatas."
+    }
+  ]
+}

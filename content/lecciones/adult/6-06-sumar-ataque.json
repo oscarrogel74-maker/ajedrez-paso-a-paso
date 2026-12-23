@@ -1,0 +1,156 @@
+{
+  "id": "6-06-sumar-ataque",
+  "concepto": "sumar-ataque",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 6,
+  "titulo": "Sumar piezas al ataque",
+  "corto": "Sumar",
+  "pieza": "wB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Cuenta antes de atacar",
+      "texto": "Una pieza sola casi nunca da mate. Antes de atacar, mira cuántas apuntan al mismo lugar.",
+      "ejercicio": {
+        "id": "n6l06-p1",
+        "tema": "sumar-ataque",
+        "posicion": "li-0brrl",
+        "enunciado": "Toca las piezas blancas que atacan la casilla f7.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "b3",
+            "e7"
+          ],
+          "regla": {
+            "tipo": "vigilan",
+            "casilla": "f7",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Mira la fila 7 y la diagonal que llega a f7.",
+          "Son dos: una por la fila y otra por la diagonal."
+        ],
+        "exito": "La dama y la torre atacan f7, y solo el rey defiende. Dos contra uno: el ataque funciona."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Más atacantes que defensores",
+      "texto": "Un ataque funciona cuando llegan más piezas tuyas que defensores del rival. Antes de lanzarte, pregúntate: ¿cuántas atacan?, ¿cuántas defienden?, ¿cuál puede sumarse?",
+      "posicion": "tras-0brrl",
+      "flechas": [
+        "b3f7",
+        "e7f7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l06-e1",
+        "tema": "sumar-ataque",
+        "posicion": "li-0brrl",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b3f7",
+            "g8h8",
+            "f7g7"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Captura donde tienes más atacantes que defensores.",
+          "La primera jugada es de la dama de b3."
+        ],
+        "exito": "La torre de e7 protege a la dama en f7 y en g7. El rey no puede capturarla."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l06-e2",
+        "tema": "sumar-ataque",
+        "posicion": "li-03u7i",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f3f6",
+            "h8g8",
+            "g4h6"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Tu dama entra con jaque y tu caballo termina.",
+          "La primera jugada es de la dama de f3."
+        ],
+        "exito": "La dama cubre g7 y el caballo da mate desde h6. Dos piezas que se ayudan."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l06-e3",
+        "tema": "sumar-ataque",
+        "posicion": "li-041ke",
+        "enunciado": "Juegan las negras. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e5h2",
+            "g1h1",
+            "f3g2"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Tu dama apoya al alfil en la diagonal. Empieza con un jaque.",
+          "La primera jugada es del alfil de e5."
+        ],
+        "exito": "El peón da mate en g2 y el caballo de h4 lo protege. Antes, tu dama sostuvo al alfil en h2."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l06-e4",
+        "tema": "sumar-ataque",
+        "posicion": "li-0b9ia",
+        "enunciado": "Juegan las blancas. Da jaque mate en tres jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h5h8",
+            "g8h8",
+            "d1h5",
+            "h8g8",
+            "h5h7"
+          ],
+          "mate": 3
+        },
+        "pistas": [
+          "La torre le abre el camino a la dama.",
+          "La primera jugada es de la torre de h5."
+        ],
+        "exito": "La torre saca al rey y deja libre la columna h. La dama llega y el peón de g6 la protege en h7."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Antes de atacar, cuenta: más atacantes que defensores."
+    }
+  ]
+}

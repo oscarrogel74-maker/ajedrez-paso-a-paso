@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { inicioDe, turnoDe } from '../../domain/board.ts';
-import { seMueve, siguienteJugada } from '../../domain/judge.ts';
+import { seMueve, siguienteJugada, trasJugadas } from '../../domain/judge.ts';
 import type { Ejercicio, Posicion } from '../../domain/schema.ts';
 import { pistasDe, type AccionPaso, type PasoRun } from '../../domain/step.ts';
 import { Sello, Tablero } from '../board/Tablero.tsx';
@@ -8,6 +8,8 @@ import { Texto } from './Texto.tsx';
 
 const PAUSA = 750;
 const PASO = 450;
+/** Una línea que se calculó sin mover se repasa despacio. */
+const RITMO_LINEA = 900;
 /** Un tramo largo de una partida pasa más rápido, para no hacer esperar. */
 const CAMINO_MAXIMO = 8000;
 
@@ -58,8 +60,15 @@ export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues
   /** Lado de quien aprende cuando la pantalla no se responde moviendo. */
   bando?: 'w' | 'b' | undefined;
 }) {
-  const { fen, enPausa } = useFenVisible(pos, run);
+  const visible = useFenVisible(pos, run);
+  const { enPausa } = visible;
   const o = ej.objetivo;
+  const linea = useMemo(() => {
+    if (run.estado !== 'resuelto' || o.tipo !== 'opcion' || o.regla.tipo !== 'tras') return undefined;
+    const { fen } = inicioDe(pos);
+    return [fen, ...trasJugadas(fen, o.regla.jugadas).slice(0, -1).map((m) => m.after)];
+  }, [run.estado, o, pos]);
+  const fen = useCamino(linea, RITMO_LINEA) ?? visible.fen;
   const activo = run.estado === 'activo' && !enPausa;
   // Se mira desde el bando que mueve el alumno; si solo observa, siempre desde las blancas.
   const juega = seMueve(o);
@@ -69,7 +78,7 @@ export function Ejercitar({ ej, pos, run, despachar, titulo, texto, pie, despues
   const metas = o.tipo === 'recorrido' && run.estado !== 'resuelto' ? o.metas.filter((s) => !run.visitadas.includes(s)) : [];
   const fallo = run.retro !== null && !run.retro.sigue && !run.retro.desvio && run.estado !== 'resuelto';
   const bien = run.retro?.sigue === true || run.retro?.desvio === true || (run.estado === 'resuelto' && !(examen && run.errores > 0));
-  const flechas = enPausa ? [] : [...(run.retro?.flechas ?? []), ...(run.retro ? [] : (ej.flechas ?? []))].map((f) => f.slice(0, 4));
+  const flechas = enPausa ? [] : [...(run.retro?.flechas ?? []), ...(run.retro || (juega && run.jugadas.length) ? [] : (ej.flechas ?? []))].map((f) => f.slice(0, 4));
 
   return (
     <div className="pantalla">

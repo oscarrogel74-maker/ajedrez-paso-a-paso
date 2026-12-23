@@ -1,0 +1,154 @@
+{
+  "id": "6-09-simplificar",
+  "concepto": "simplificar",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 9,
+  "titulo": "Cambiar para ganar",
+  "corto": "Simplificar",
+  "pieza": "wR",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Llegar al final ganado",
+      "texto": "Los finales de peones ya los conoces. Ahora úsalos como destino: cambia todo lo demás.",
+      "ejercicio": {
+        "id": "n6l09-p1",
+        "tema": "simplificar",
+        "posicion": "li-0inwq",
+        "enunciado": "Juegan las negras. Cambia los alfiles y gana el final de peones.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g8f7",
+            "g6f7",
+            "d6e7",
+            "f7f8q",
+            "e7f8"
+          ]
+        },
+        "pistas": [
+          "Después del cambio, tu rey tiene que detener el peón de f7.",
+          "La primera jugada es del alfil de g8."
+        ],
+        "exito": "El rey captura la pieza recién coronada. Quedan solo peones y tú tienes uno más."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Menos piezas, menos sorpresas",
+      "texto": "{t:simplificar|Simplificar} es cambiar piezas para que tu ventaja sea más fácil de ganar. Antes de cambiar, imagina el final que queda: cuenta los peones y pregúntate qué rey llega primero.",
+      "posicion": "tras-0inwq",
+      "flechas": [
+        "f5g6",
+        "f8f7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l09-e1",
+        "tema": "simplificar",
+        "posicion": "li-0mvoh",
+        "enunciado": "Juegan las negras. Cambia las torres y gana el final de peones.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a2g2",
+            "g3g2",
+            "g5f4"
+          ]
+        },
+        "pistas": [
+          "Tu rey puede capturar en f4 si antes cae otra torre.",
+          "La primera jugada es de la torre de a2."
+        ],
+        "exito": "Cambias las torres y tu rey entra en f4, mucho mejor colocado que el blanco."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l09-e2",
+        "tema": "simplificar",
+        "posicion": "li-0jsgm",
+        "enunciado": "Juegan las blancas. Gana un peón, cambia las torres y asegura el final.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g8g6",
+            "d6d7",
+            "g6c6",
+            "d7c6",
+            "h4h5"
+          ]
+        },
+        "pistas": [
+          "Primero captura con jaque. Después cambia.",
+          "La primera jugada es de la torre de g8."
+        ],
+        "exito": "El peón de h5 corre solo: el rey negro quedó demasiado lejos para alcanzarlo."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l09-e3",
+        "tema": "simplificar",
+        "posicion": "li-0pim0",
+        "enunciado": "Juegan las blancas. Cambia los alfiles y gana el final de peones.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b5d7",
+            "e7d7",
+            "e3f3",
+            "d7e6",
+            "f3g4"
+          ]
+        },
+        "pistas": [
+          "Sin alfiles, ¿qué peón negro puede atacar tu rey?",
+          "La primera jugada es del alfil de b5."
+        ],
+        "exito": "Sin alfiles, tu rey entra por g4 y ataca el peón de g5: eso decide el final."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l09-e4",
+        "tema": "simplificar",
+        "posicion": "li-0efz8",
+        "enunciado": "Juegan las negras. Gana la torre y llega a un final de peones ganado.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e3f4",
+            "g3h4",
+            "f4d6",
+            "c5d6",
+            "f5e6"
+          ]
+        },
+        "pistas": [
+          "Un jaque puede atacar también la torre de d6.",
+          "La primera jugada es del alfil de e3."
+        ],
+        "exito": "{m:Bf4+} ataca al rey y a la torre. Después tu rey detiene el peón de d6."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Con ventaja, cambia piezas si el final que queda está ganado."
+    }
+  ]
+}

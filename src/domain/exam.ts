@@ -1,5 +1,5 @@
 import { abrir, intentar } from './board.ts';
-import { explicarOpcion, seMueve, siguienteJugada, type Retro } from './judge.ts';
+import { explicarOpcion, seMueve, siguienteJugada, solucionDe, type Retro } from './judge.ts';
 import type { Ejercicio, Examen, Posicion } from './schema.ts';
 import { avanzarPaso, iniciarPaso, type AccionPaso, type PasoRun } from './step.ts';
 
@@ -80,7 +80,8 @@ export function avanzarExamen(ctx: CtxExamen, run: ExamenRun, a: AccionExamen): 
   if (paso.errores > run.paso.errores) {
     // Hay un solo intento: la explicación ya puede decir cuál era la respuesta.
     const retro = ej.objetivo.tipo === 'opcion' ? explicarOpcion(ej.objetivo.regla, run.paso.fen) : conRespuesta(ej, pos, run.paso, paso.retro);
-    return { ...run, paso: { ...paso, retro, estado: 'resuelto' }, respuestas: { ...run.respuestas, [ej.id]: false } };
+    const fen = ej.objetivo.tipo === 'opcion' ? solucionDe(ej, pos).fen : paso.fen;
+    return { ...run, paso: { ...paso, fen, retro, estado: 'resuelto' }, respuestas: { ...run.respuestas, [ej.id]: false } };
   }
   if (paso.estado === 'resuelto') return { ...run, paso, respuestas: { ...run.respuestas, [ej.id]: true } };
   return { ...run, paso };

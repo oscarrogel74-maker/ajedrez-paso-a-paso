@@ -14,6 +14,9 @@ export function recorridoDe(ej: Ejercicio, pos: Posicion): string[] {
   if (o.tipo === 'linea') {
     const c = abrir(fen);
     for (const j of o.jugadas) if (intentar(c, deUci(j))) fens.push(c.fen());
+  } else if (o.tipo === 'opcion' && o.regla.tipo === 'tras') {
+    const c = abrir(fen);
+    for (const j of o.regla.jugadas) if (intentar(c, deUci(j))) fens.push(c.fen());
   } else if (esDeJugada(o)) for (const m of abrir(fen).moves({ verbose: true })) if (o.soluciones.includes(m.san)) fens.push(m.after);
   return fens;
 }
@@ -45,6 +48,11 @@ const hayMate = (fen: string) => abrir(fen).moves().some((s) => s.endsWith('#'))
 function fuerzaMate(fenTras: string): boolean {
   const r = abrir(fenTras).moves({ verbose: true });
   return r.length > 0 && r.every((x) => hayMate(x.after));
+}
+/** ¿Toda respuesta del rival a esta jugada permite mate en dos o antes? Con la primera jugada en jaque hay pocas y se comprueban todas. */
+export function fuerzaMateEnTres(fenTras: string): boolean {
+  const r = abrir(fenTras).moves({ verbose: true });
+  return r.length > 0 && r.every((x) => hayMate(x.after) || abrir(x.after).moves({ verbose: true }).sort((a, b) => Number(b.san.includes('+')) - Number(a.san.includes('+'))).some((m) => fuerzaMate(m.after)));
 }
 /** Primeras jugadas que dan mate en dos; vacío si ya hay mate en una. */
 export function primerasDeMateEnDos(fen: string): string[] {

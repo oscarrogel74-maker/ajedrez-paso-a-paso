@@ -1,5 +1,5 @@
 import type { Chess, Color, Move, PieceSymbol, Square } from 'chess.js';
-import { abrir, reyDe } from './board.ts';
+import { abrir, conTurno, reyDe } from './board.ts';
 import { conArticulo, otroColor } from './explain.ts';
 
 /** Valor orientativo de cada pieza, en peones. El rey no se cambia: no tiene precio. */
@@ -95,11 +95,18 @@ export function sinDesarrollar(fen: string, color: Color): string[] {
 
 /** ¿Quien NO juega daría mate si pudiera mover ahora? Sirve para preguntar por la amenaza del rival. */
 export function amenazaMate(fen: string): boolean {
-  if (abrir(fen).isCheck()) return false;
-  const p = fen.split(' ');
-  p[1] = p[1] === 'w' ? 'b' : 'w';
-  p[3] = '-';
-  return mateEnUna(p.join(' ')) !== null;
+  return amenazaDe(fen)?.mate === true;
+}
+
+/** Lo peor que haría el rival si jugara dos veces seguidas: dar mate o, si no puede, la captura que más gana. Con jaque no se pregunta. */
+export function amenazaDe(fen: string): { jugada: Move; mate: boolean } | null {
+  const c = abrir(fen);
+  if (c.isCheck()) return null;
+  const suyo = conTurno(fen, otroColor(c.turn()));
+  const mate = mateEnUna(suyo);
+  if (mate) return { jugada: mate, mate: true };
+  const p = mejorCaptura(suyo);
+  return p && { jugada: p.jugada, mate: false };
 }
 
 export interface Causa {

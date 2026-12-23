@@ -93,7 +93,7 @@ export const Objetivo = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('partida'), soluciones: Soluciones, tambien: z.array(San) }),
   /** Varias jugadas seguidas: las pares son del alumno y las impares, del rival (se juegan solas). */
   z.strictObject({
-    tipo: z.literal('linea'), jugadas: z.array(Uci).min(1).max(17), mate: z.union([z.literal(1), z.literal(2)]).optional(),
+    tipo: z.literal('linea'), jugadas: z.array(Uci).min(1).max(17), mate: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     /** Línea principal del catálogo de aperturas (content/aperturas.json). */
     apertura: Id.optional(),
     /** Final de torres: qué conserva la línea para quien aprende. */
@@ -169,6 +169,15 @@ export const Objetivo = z.discriminatedUnion('tipo', [
       /** Rey y peón contra rey, con la tabla exacta. */
       z.strictObject({ tipo: z.literal('final-peon'), valores: z.array(z.enum(['gana', 'tablas'])) }),
       z.strictObject({ tipo: z.literal('oposicion'), valores: z.array(z.enum(['w', 'b', 'nadie'])) }),
+      /** Cuántas jugadas legales dan jaque. */
+      z.strictObject({ tipo: z.literal('cuantos-jaques'), valores: z.array(z.string().regex(/^\d+$/)) }),
+      /** Qué haría el rival si jugara ahora: mate, una captura que gana material en esa casilla, o nada de eso. */
+      z.strictObject({ tipo: z.literal('amenaza'), valores: z.array(z.union([z.literal('mate'), z.literal('nada'), Casilla])) }),
+      /** Calcular sin mover: qué hay en una casilla, cómo queda el rey o quién tiene más material después de unas jugadas. */
+      z.strictObject({
+        tipo: z.literal('tras'), jugadas: z.array(Uci).min(1).max(6), sobre: z.union([z.literal('estado'), z.literal('material'), Casilla]),
+        valores: z.array(z.union([z.enum(['jaque', 'mate', 'ahogado', 'normal', 'w', 'b', 'igual', 'vacia']), PiezaColor])),
+      }),
     ]),
   }),
 ]);
@@ -191,7 +200,7 @@ export const Ejercicio = z.strictObject({
   pistas: z.tuple([z.string(), z.string()]),
   exito: z.string(),
   refutaciones: z.array(Refutacion).optional(),
-  /** Sin colocar piezas: muestra una jugada con flecha (para preguntas de notación). */
+  /** Una jugada dibujada (preguntas de notación y de cambio) o, si se responde moviendo, las jugadas candidatas. */
   flechas: z.array(Uci).optional(),
 });
 

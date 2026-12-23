@@ -1,0 +1,155 @@
+{
+  "id": "6-03-jugada-callada",
+  "concepto": "jugada-callada",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 3,
+  "titulo": "La jugada callada",
+  "corto": "Calladas",
+  "pieza": "wR",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Amenazar en silencio",
+      "texto": "No todas las jugadas fuertes dan jaque. Algunas solo amenazan, y el rival no llega a tiempo.",
+      "ejercicio": {
+        "id": "n6l03-p1",
+        "tema": "jugada-callada",
+        "posicion": "li-0h9ji",
+        "enunciado": "Juegan las blancas. Sin dar jaque ni capturar, amenaza mate.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d3h3",
+            "f8e8",
+            "h3h8",
+            "e8d7",
+            "h8a8"
+          ]
+        },
+        "pistas": [
+          "El alfil de f6 controla e7 y g7. ¿Qué pieza puede llegar a la última fila?",
+          "La primera jugada es de la torre de d3."
+        ],
+        "exito": "{m:Rh3} amenaza {m:Rh8#}. El rey huye, pero la torre entra con jaque y captura la torre de a8."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "La jugada callada",
+      "texto": "Una {t:jugada-callada|jugada callada} no da jaque ni captura: crea una amenaza difícil de responder. Cuesta verla porque no hace ruido. Búscala cuando ningún jaque ni captura gane.",
+      "posicion": "tras-0h9ji",
+      "flechas": [
+        "h3h8",
+        "f6e7",
+        "f6g7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l03-e1",
+        "tema": "jugada-callada",
+        "posicion": "li-0jzhg",
+        "enunciado": "Juegan las blancas. Encuentra la jugada callada que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d1h1",
+            "f7f5",
+            "h3h8",
+            "g8f7",
+            "h8c8"
+          ]
+        },
+        "pistas": [
+          "Tienes una torre en la columna h. ¿Quién puede ayudarla?",
+          "La primera jugada es de la torre de d1."
+        ],
+        "exito": "Las dos torres amenazan mate en h8. El rey busca una salida, pero {m:Rh8+} gana la torre de c8."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l03-e2",
+        "tema": "jugada-callada",
+        "posicion": "li-2ga8x",
+        "enunciado": "Juegan las blancas. Encuentra la jugada callada que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4h4",
+            "d6c5",
+            "g1h2",
+            "c5h5",
+            "h4h5"
+          ]
+        },
+        "pistas": [
+          "Tu dama ya está en h6. ¿Qué pieza puede apoyarla en la columna h?",
+          "La primera jugada es de la torre de e4."
+        ],
+        "exito": "{m:Rh4} amenaza {m:Qh8#}. Para frenarlo, las negras entregan la dama en h5."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l03-e3",
+        "tema": "jugada-callada",
+        "posicion": "li-1lo75",
+        "enunciado": "Juegan las negras. Encuentra la jugada callada que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d8e8",
+            "g2g4",
+            "e8e1",
+            "g1g2",
+            "e1d1"
+          ]
+        },
+        "pistas": [
+          "El peón de d2 controla e1. ¿Qué pieza puede llegar a esa casilla?",
+          "La primera jugada es de la torre de d8."
+        ],
+        "exito": "{m:Re8} amenaza {m:Re1#}. Las blancas abren una salida al rey, pero pierden el alfil de d1."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l03-e4",
+        "tema": "jugada-callada",
+        "posicion": "li-0d1ct",
+        "enunciado": "Juegan las blancas. Encuentra la jugada callada que gana material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e1c3",
+            "a3c3",
+            "d4c3"
+          ]
+        },
+        "pistas": [
+          "Pon el alfil detrás de la dama, en la diagonal larga.",
+          "La primera jugada es del alfil de e1."
+        ],
+        "exito": "{m:Bc3} amenaza {m:Qh8#} y {m:Qg7#}. Para frenarlo, las negras entregan la dama por el alfil."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Si ningún jaque ni captura gana, busca una amenaza callada."
+    }
+  ]
+}

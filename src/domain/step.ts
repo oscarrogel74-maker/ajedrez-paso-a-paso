@@ -111,7 +111,7 @@ export function avanzarPaso(ej: Ejercicio, pos: Posicion, run: PasoRun, a: Accio
     }
     case 'elegir': {
       if (run.estado !== 'activo' || o.tipo !== 'opcion') return run;
-      if (a.opcion === o.correcta) return acierto({ opcion: a.opcion });
+      if (a.opcion === o.correcta) return acierto({ opcion: a.opcion, fen: solucionDe(ej, pos).fen });
       return { ...run, opcion: a.opcion, estado: 'refutado', errores: run.errores + 1, retro: refutarOpcion(o.regla, run.fen, o.regla.valores[a.opcion]!) };
     }
     case 'pista':

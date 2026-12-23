@@ -1,0 +1,156 @@
+{
+  "id": "6-07-defensa",
+  "concepto": "defensa",
+  "audience": "adult",
+  "nivel": 6,
+  "orden": 7,
+  "titulo": "Defender: primero, la amenaza",
+  "corto": "Defender",
+  "pieza": "bK",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "¿Qué quiere el rival?",
+      "texto": "Defender empieza con una pregunta: si yo no hiciera nada, ¿qué haría mi rival?",
+      "ejercicio": {
+        "id": "n6l07-p1",
+        "tema": "defensa",
+        "posicion": "li-2snyp",
+        "enunciado": "Juegan las negras. Antes de mover: ¿qué amenazan las blancas?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Capturar la dama de c3",
+            "Dar jaque mate",
+            "Nada grave"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "amenaza",
+            "valores": [
+              "c3",
+              "mate",
+              "nada"
+            ]
+          }
+        },
+        "pistas": [
+          "Mira el peón de d7.",
+          "¿Qué pasa si ese peón llega a d8?"
+        ],
+        "exito": "El peón de d7 corona en d8 con jaque mate. Resolver eso va antes que cualquier plan."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Parar la amenaza y algo más",
+      "texto": "Cuando sepas qué amenaza el rival, busca una jugada que lo pare. Si hay varias, prefiere la que además hace algo útil: capturar, dar jaque o crear tu propia amenaza.",
+      "posicion": "tras-2snyp",
+      "flechas": [
+        "d7d8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n6l07-e1",
+        "tema": "defensa",
+        "posicion": "li-2snyp",
+        "enunciado": "Juegan las negras. Detén el peón que amenaza coronar.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c3c7",
+            "g2g3",
+            "c7d7"
+          ]
+        },
+        "pistas": [
+          "Un jaque te deja llegar al peón sin perder tiempo.",
+          "La primera jugada es de la dama de c3."
+        ],
+        "exito": "{m:Qc7+} da jaque y ataca el peón de d7. Sin ese peón, la amenaza desaparece."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n6l07-e2",
+        "tema": "defensa",
+        "posicion": "li-3qrzn",
+        "enunciado": "Las negras amenazan mate en g2. Juegan las blancas: defiéndete ganando una pieza.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d3e4",
+            "f3g4",
+            "g1f1"
+          ]
+        },
+        "pistas": [
+          "¿Qué pieza protege a la dama negra en g2? Quítala.",
+          "La primera jugada es del peón de d3."
+        ],
+        "exito": "El alfil de e4 sostenía la amenaza. Sin él, la dama negra se queda sola."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n6l07-e3",
+        "tema": "defensa",
+        "posicion": "li-4hati",
+        "enunciado": "Las negras amenazan mate en e2. Juegan las blancas: defiéndete y revisa la amenaza siguiente.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g1g4",
+            "f8f2",
+            "a1d1"
+          ]
+        },
+        "pistas": [
+          "Quita la pieza que daría el mate.",
+          "La primera jugada es de la torre de g1."
+        ],
+        "exito": "Sin la dama, las torres negras todavía amenazan mate. {m:Rd1} lo evita: la pregunta se repite en cada turno."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n6l07-e4",
+        "tema": "defensa",
+        "posicion": "li-3f12f",
+        "enunciado": "Las negras atacan tu caballo. Juegan las blancas: sálvalo ganando material.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b5c7",
+            "e6g6",
+            "c7a8",
+            "f5h3",
+            "g2g3"
+          ]
+        },
+        "pistas": [
+          "Tu caballo puede irse atacando dos piezas.",
+          "La primera jugada es del caballo de b5."
+        ],
+        "exito": "El caballo ataca la dama y la torre de a8. Al final, {m:g3} evita el mate en g2."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Después de cada jugada del rival, pregúntate: ¿qué amenaza?"
+    }
+  ]
+}

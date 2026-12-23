@@ -40,5 +40,9 @@
   {"id":"oposicion","termino":"Oposición","definicion":"Reyes frente a frente con un número impar de casillas en medio. La tiene quien no debe mover.","leccion":"5-02-oposicion"},
   {"id":"casilla-clave","termino":"Casilla clave","definicion":"Casilla que, si la ocupa tu rey, asegura que el peón corone.","leccion":"5-03-casillas-clave"},
   {"id":"philidor","termino":"Posición de Philidor","definicion":"Defensa con torre contra torre y peón: la torre cierra una fila y después da jaques desde atrás.","leccion":"5-05-philidor"},
-  {"id":"lucena","termino":"Posición de Lucena","definicion":"Final ganado de torre y peón contra torre. Se gana construyendo un puente con la torre.","leccion":"5-06-lucena"}
+  {"id":"lucena","termino":"Posición de Lucena","definicion":"Final ganado de torre y peón contra torre. Se gana construyendo un puente con la torre.","leccion":"5-06-lucena"},
+  {"id":"jugada-forzada","termino":"Jugada forzada","definicion":"Jugada que deja al rival pocas respuestas, o una sola. Suele ser un jaque, una captura o una amenaza.","leccion":"6-01-forzadas"},
+  {"id":"jugada-callada","termino":"Jugada callada","definicion":"Jugada fuerte que no da jaque ni captura, pero crea una amenaza.","leccion":"6-03-jugada-callada"},
+  {"id":"jugada-candidata","termino":"Jugada candidata","definicion":"Jugada que vale la pena calcular antes de decidir.","leccion":"6-04-candidatas"},
+  {"id":"simplificar","termino":"Simplificar","definicion":"Cambiar piezas para llegar a una posición más fácil de ganar.","leccion":"6-09-simplificar"}
 ]

@@ -3,7 +3,7 @@ import { abrir, aUci, casillasDe, conTurno, deUci, INICIAL, inicioDe, intentar, 
 import { bando, conArticulo, escapeDeMate, explicarEnroque, explicarIlegal, mayus, metodoSalida, nombrePieza, otroColor } from './explain.ts';
 import { aislados, alcance, columnaPara, defendiblePorPeon, delante, doblados, oposicion, pasados, peonesQueEstorban, piezasDe, puestos } from './estructura.ts';
 import { defensa, jugadasParaMate, leerFinal, mejorFinal } from './finales.ts';
-import { amenazaMate, atacadasPor, balance, causaDelError, CENTRO, clavadas, colgadas, contarMaterial, mateEnUna, metodoSalvar, sinDesarrollar } from './material.ts';
+import { amenazaDe, amenazaMate, atacadasPor, balance, causaDelError, CENTRO, clavadas, colgadas, contarMaterial, mateEnUna, metodoSalvar, sinDesarrollar } from './material.ts';
 import { casillasClave, defensaPeon, faltanParaCoronar, intentoPeon, leerPeon, mejorPeon } from './peones.ts';
 import type { Ejercicio, MetaPlan, Objetivo, Posicion } from './schema.ts';
 
@@ -234,11 +234,13 @@ function juzgarLinea(o: Linea, pos: Posicion, run: { fen: string; jugadas: strin
     retro: { texto: x.texto, flechas: x.flechas, casilla: m.to, ...(x.respuesta ? { fenError: m.after } : {}) },
   });
   if (abrir(m.after).isStalemate()) return mal({ texto: 'Ahogado: el rival no está en jaque y no tiene ninguna jugada legal. La partida termina en tablas.', flechas: [] });
-  if (o.mate && ultima) {
+  // Con tres jugadas por delante no hay una refutación corta que mostrar: responde la causa visible o Stockfish.
+  const faltan = o.mate ? (o.jugadas.length - i + 1) / 2 : 0;
+  if (faltan === 1) {
     if (!abrir(m.after).isCheck()) return mal({ texto: `Después de {m:${m.san}} el rey no está atacado. Sin jaque no hay mate.`, flechas: [] });
     const e = escapeDeMate(m.after);
     if (e) return mal({ texto: e.texto, respuesta: e.jugada, flechas: [aUci(e.jugada)] });
-  } else if (o.mate) {
+  } else if (faltan === 2) {
     const e = escapeDeMateEnDos(m.after);
     if (e) return mal({ texto: `Después de {m:${m.san}}, el rival responde {m:${e.san}} y ya no hay mate en la jugada siguiente.`, respuesta: e, flechas: [aUci(e)] });
   }
@@ -478,7 +480,41 @@ export function valorOpcion(regla: ReglaOpcion, fen: string): string | boolean {
     }
     case 'oposicion':
       return oposicion(fen) ?? 'nadie';
+    case 'cuantos-jaques':
+      return String(jaquesDe(fen).length);
+    case 'amenaza': {
+      const a = amenazaDe(fen);
+      return a ? (a.mate ? 'mate' : a.jugada.to) : 'nada';
+    }
+    case 'tras': {
+      const fin = trasJugadas(fen, regla.jugadas).at(-1)!.after;
+      if (regla.sobre === 'estado') return estadoDe(abrir(fin));
+      if (regla.sobre === 'material') return valorOpcion({ tipo: 'material', valores: [] }, fin);
+      const p = abrir(fin).get(regla.sobre as Square);
+      return p ? p.color + p.type.toUpperCase() : 'vacia';
+    }
   }
+}
+
+/** Jugadas legales que dan jaque o mate. */
+export const jaquesDe = (fen: string): Move[] => abrir(fen).moves({ verbose: true }).filter((m) => /[+#]$/.test(m.san));
+
+/** Las jugadas de una línea, con la posición que deja cada una. */
+export function trasJugadas(fen: string, jugadas: string[]): Move[] {
+  const c = abrir(fen);
+  return jugadas.map((j) => {
+    const m = intentar(c, deUci(j));
+    if (!m) throw new Error(`Jugada ilegal ${j}`);
+    return m;
+  });
+}
+
+/** Lo que captura cada bando a lo largo de una línea, en palabras. */
+function capturasDe(ms: Move[]): string {
+  const de = (c: Move['color']) => ms.filter((m) => m.color === c && m.captured).map((m) => conArticulo(m.captured!));
+  const junta = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0]);
+  const w = junta(de('w')), b = junta(de('b'));
+  return [w && `las blancas capturan ${w}`, b && `las negras capturan ${b}`].filter(Boolean).join('; ') || 'nadie captura nada';
 }
 
 const FALTAN = (n: number) => (n === 0 ? 'todas sus piezas menores fuera' : n === 1 ? '1 pieza sin salir' : `${n} piezas sin salir`);
@@ -530,6 +566,19 @@ export function refutarOpcion(regla: ReglaOpcion, fen: string, elegido: string |
     return { texto: `Desde ${elegido} esa pieza ataca ${alcance(fen, elegido)} casillas. Otra ataca más.`, flechas: [] };
   if (regla.tipo === 'mejor-alfil') return { texto: `Cuenta los peones de cada bando que están en casillas del color de su propio alfil. El blanco tiene ${peonesQueEstorban(fen, 'w')}.`, flechas: [] };
   if (regla.tipo === 'oposicion') return { texto: oposicion(fen) ? 'Los reyes están enfrentados con un número impar de casillas en medio. Fíjate en quién debe mover.' : 'Los reyes no están enfrentados con un número impar de casillas en medio.', flechas: [] };
+  if (regla.tipo === 'cuantos-jaques') return { texto: Number(elegido) < jaquesDe(fen).length ? 'Hay más. Mira cada pieza tuya, también las capturas que dan jaque.' : 'Hay menos. En cada jugada comprueba que una pieza tuya ataque al rey.', flechas: [] };
+  if (regla.tipo === 'amenaza') {
+    const a = amenazaDe(fen);
+    if (elegido === 'nada') return { texto: 'Sí amenaza algo. Imagina que juega dos veces seguidas: ¿qué haría?', flechas: [] };
+    if (elegido === 'mate') return { texto: 'Aunque jugara dos veces seguidas, tu rival no daría mate.', flechas: [] };
+    return { texto: a ? `Capturar en ${elegido} no es lo que más le conviene. Busca algo más grave.` : `Si captura en ${elegido}, no gana nada.`, flechas: [] };
+  }
+  if (regla.tipo === 'tras') {
+    const ms = trasJugadas(fen, regla.jugadas);
+    if (regla.sobre === 'estado') return { texto: refutarOpcion({ tipo: 'estado', valores: [] }, ms.at(-1)!.after, elegido).texto, flechas: [] };
+    if (regla.sobre === 'material') return { texto: `En la línea, ${capturasDe(ms)}. Parte del material que hay ahora y cuenta otra vez.`, flechas: [] };
+    return { texto: `Sigue solo las jugadas que llegan a ${regla.sobre} o salen de ahí. La última manda.`, flechas: [] };
+  }
   return explicarOpcion(regla, fen); // Con dos opciones, explicar el fallo ya dice cuál era la otra.
 }
 
@@ -617,6 +666,21 @@ export function explicarOpcion(regla: ReglaOpcion, fen: string): Retro {
       const o = oposicion(fen);
       return solo(o ? `La tienen las ${bando(o)}: los reyes están enfrentados y deben mover las ${bando(otroColor(o))}.` : 'Nadie: los reyes no están enfrentados con un número impar de casillas en medio.');
     }
+    case 'cuantos-jaques':
+      return { texto: `Son ${jaquesDe(fen).length}: ${jaquesDe(fen).map((m) => `{m:${m.san}}`).join(', ')}.`, flechas: jaquesDe(fen).map((m) => aUci(m).slice(0, 4)) };
+    case 'amenaza': {
+      const a = amenazaDe(fen);
+      if (!a) return solo('Si jugara dos veces seguidas, tu rival no daría mate ni ganaría material con una captura.');
+      return { texto: a.mate ? `Si no haces nada, sigue {m:${a.jugada.san}}.` : `Si no haces nada, ${conArticulo(a.jugada.piece)} de ${a.jugada.from} captura ${conArticulo(a.jugada.captured!)} en ${a.jugada.to} y gana material.`, flechas: [aUci(a.jugada).slice(0, 4)] };
+    }
+    case 'tras': {
+      const ms = trasJugadas(fen, regla.jugadas);
+      const fin = ms.at(-1)!.after;
+      if (regla.sobre === 'estado') return solo(explicarOpcion({ tipo: 'estado', valores: [] }, fin).texto);
+      if (regla.sobre === 'material') return solo(`${mayus(capturasDe(ms))}. Al final, ${explicarOpcion({ tipo: 'material', valores: [] }, fin).texto.replace(/^L/, 'l')}`);
+      const p = abrir(fin).get(regla.sobre as Square);
+      return solo(p ? `En ${regla.sobre} queda ${conArticulo(p.type)} de las ${bando(p.color)}.` : `La casilla ${regla.sobre} queda vacía.`);
+    }
   }
   return solo('');
 }
@@ -691,5 +755,7 @@ export function solucionDe(ej: Ejercicio, pos: Posicion): { fen: string; jugadas
     const m = abrir(fen).moves({ verbose: true }).find((x) => x.san === o.soluciones[0]);
     if (m) return { fen: m.after, jugadas: [{ from: m.from, to: m.to, ...(m.promotion ? { promotion: m.promotion } : {}) }] };
   }
+  // Lo que se calculó sin mover se ve al final sobre el tablero.
+  if (o.tipo === 'opcion' && o.regla.tipo === 'tras') return { fen: trasJugadas(fen, o.regla.jugadas).at(-1)!.after, jugadas: [] };
   return { fen, jugadas: [] };
 }

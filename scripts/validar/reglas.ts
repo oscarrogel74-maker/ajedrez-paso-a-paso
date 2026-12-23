@@ -2,13 +2,14 @@ import { Chess, type Move } from 'chess.js';
 import { abrir, aUci, conTurno, deUci, INICIAL, inicioDe, intentar, minimoRecorrido, problemasFen, turnoDe } from '../../src/domain/board.ts';
 import { jugadasParaMate, leerFinal } from '../../src/domain/finales.ts';
 import { casillasCorrectas, cumple, esDeJugada, seMueve, valorOpcion } from '../../src/domain/judge.ts';
-import { causaDelError } from '../../src/domain/material.ts';
+import { balance, causaDelError } from '../../src/domain/material.ts';
 import { comoLeccion, reproducir } from '../../src/domain/partida.ts';
 import { faltanParaCoronar, leerPeon } from '../../src/domain/peones.ts';
 import { contarPalabras, parseTexto } from '../../src/domain/richtext.ts';
 import { San, type Contenido, type Ejercicio, type Posicion } from '../../src/domain/schema.ts';
 import { sortear } from '../../src/domain/exam.ts';
-import { afirmacionesFalsas, primerasDeMateEnDos, recorridoDe } from './hechos.ts';
+import { afirmacionesFalsas, fuerzaMateEnTres, primerasDeMateEnDos, recorridoDe } from './hechos.ts';
+import { mateEn } from '../../src/domain/uci.ts';
 import type { Analizar, Linea } from './motor.ts';
 import { validarTactica } from './tactica.ts';
 
@@ -39,7 +40,7 @@ export function tambienBuenas(lineas: Linea[], fen: string, uci: string, conserv
 /** Jugadas equivocadas que necesitan una respuesta calculada: legales, sin causa visible en la jugada siguiente. */
 export function sinCausa(ej: Ejercicio, fen: string): Move[] {
   const o = ej.objetivo;
-  if (!(o.tipo === 'mejor-jugada' || o.tipo === 'partida' || (o.tipo !== 'plan' && CON_MOTOR.has(o.tipo)) || (o.tipo === 'linea' && !o.mate && !o.apertura && !o.conserva))) return [];
+  if (!(o.tipo === 'mejor-jugada' || o.tipo === 'partida' || (o.tipo !== 'plan' && CON_MOTOR.has(o.tipo)) || (o.tipo === 'linea' && (!o.mate || o.mate === 3) && !o.apertura && !o.conserva))) return [];
   const primera = o.tipo === 'linea' ? o.jugadas[0] : null;
   return abrir(fen).moves({ verbose: true }).filter((m) => {
     if (o.tipo === 'linea' ? aUci(m) === primera || m.san.endsWith('#') : !esDeJugada(o) || o.soluciones.includes(m.san) || (o.tipo === 'partida' && o.tambien.includes(m.san))) return false;
@@ -76,7 +77,7 @@ const NOTACION_CRUDA = /(?<![\p{L}\d])(?:[KQRBNDTAC][a-h]?[1-8]?x?[a-h][1-8]|[a-
 
 export async function validar(c: Contenido, analizar: Analizar): Promise<{ errores: string[]; resumen: Record<string, number> }> {
   const errores: string[] = [];
-  const resumen = { posiciones: c.posiciones.size, lecciones: c.lecciones.length, ejercicios: 0, mates: 0, matesEnDos: 0, motor: 0, calculadas: 0, lineas: 0, respuestas: 0, problemas: c.tactica.length, partidas: c.partidas.length, jugadasPartidas: 0 };
+  const resumen = { posiciones: c.posiciones.size, lecciones: c.lecciones.length, ejercicios: 0, mates: 0, matesEnDos: 0, matesEnTres: 0, motor: 0, calculadas: 0, lineas: 0, respuestas: 0, problemas: c.tactica.length, partidas: c.partidas.length, jugadasPartidas: 0 };
   const ids = new Set<string>();
   const terminos = new Map(c.glosario.map((t) => [t.id, t]));
 
@@ -173,6 +174,16 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
     for (const t of [ej.enunciado, ej.exito, ...ej.pistas]) hechos(`${donde} [${ej.id}]`, t, recorridoDe(ej, pos));
     await conRespuestas(donde, ej, pos, fen);
     if (seMueve(o) && o.tipo !== 'recorrido' && pos.tipo !== 'legal') err('este objetivo exige una posición legal');
+    if (seMueve(o) && ej.flechas) {
+      const suya = o.tipo === 'linea' ? o.jugadas[0]! : esDeJugada(o) ? aUci(abrir(fen).moves({ verbose: true }).find((m) => m.san === o.soluciones[0])!) : '';
+      if (ej.flechas.length < 2 || ej.flechas.length > 4 || new Set(ej.flechas).size !== ej.flechas.length) err('las candidatas deben ser de 2 a 4 jugadas distintas');
+      if (!ej.flechas.includes(suya)) err('ninguna candidata es la solución');
+      for (const f of ej.flechas) {
+        const m = intentar(abrir(fen), deUci(f));
+        if (!m) err(`candidata ilegal ${f}`);
+        else if (!parseTexto(ej.enunciado).some((s) => s.tipo === 'jugada' && s.san === m.san)) err(`el enunciado no nombra la candidata ${m.san}`);
+      }
+    }
     if (o.tipo === 'linea') return linea(err, ej, o, pos, fen);
     if (o.tipo === 'tecnica' && o.meta && o.meta !== 'mate') {
       const faltan = faltanParaCoronar(fen);
@@ -210,6 +221,22 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
     }
     if (o.tipo === 'opcion') {
       const v = o.regla.valores as (string | boolean)[];
+      const r = o.regla;
+      if (r.tipo === 'tras') {
+        const t = abrir(fen);
+        for (const j of r.jugadas) {
+          const m = intentar(t, deUci(j));
+          if (!m) return err(`jugada ilegal ${j} en la línea que hay que imaginar`);
+          if (!parseTexto(ej.enunciado).some((s) => s.tipo === 'jugada' && s.san === m.san)) err(`el enunciado no dice ${m.san}`);
+        }
+        if (parseTexto(ej.enunciado).filter((s) => s.tipo === 'jugada').map((s) => (s.tipo === 'jugada' ? s.san : '')).join() !== t.history().join()) err('el enunciado no escribe la línea en orden');
+        if (/^[a-h][1-8]$/.test(r.sobre) && !new RegExp(`\\b${r.sobre}\\b`).test(ej.enunciado)) err(`el enunciado no pregunta por ${r.sobre}`);
+      }
+      if (r.tipo === 'amenaza') {
+        if (abrir(fen).isCheck()) err('con jaque no se pregunta por la amenaza');
+        const suyas = abrir(conTurno(fen, turnoDe(fen) === 'w' ? 'b' : 'w')).moves({ verbose: true });
+        for (const [i, x] of r.valores.entries()) if (i !== o.correcta && suyas.some((m) => m.to === x && m.captured && balance(m) > 0)) err(`capturar en ${x} también es una amenaza`);
+      }
       if (v.length !== o.opciones.length) return err('cada opción necesita su valor');
       if (new Set(v).size !== v.length) err('hay opciones con el mismo valor');
       const real = valorOpcion(o.regla, fen);
@@ -318,6 +345,15 @@ export async function validar(c: Contenido, analizar: Analizar): Promise<{ error
         const primeras = primerasDeMateEnDos(fen);
         if (primeras.join() !== hechas[0]!.san) err(`mate en 2: dan mate ${primeras.join(' ') || 'ninguna'}; la solución dice ${hechas[0]!.san}`);
         resumen.matesEnDos++;
+      } else if (o.mate === 3) {
+        // Forzado contra toda defensa, sin otro mate igual de rápido y con una sola segunda jugada: así ninguna respuesta buena se marca como error.
+        if (!fuerzaMateEnTres(hechas[0]!.after)) err('mate en 3: el rival tiene una defensa');
+        if (primerasDeMateEnDos(fen).length || abrir(fen).moves().some((s) => s.endsWith('#'))) err('mate en 3: hay un mate más corto');
+        const segundas = primerasDeMateEnDos(hechas[1]!.after);
+        if (segundas.join() !== hechas[2]!.san) err(`mate en 3: en la segunda jugada dan mate ${segundas.join(' ') || 'ninguna'}; la solución dice ${hechas[2]!.san}`);
+        const rapidas = (await analizar(fen)).filter((l) => { const n = mateEn(l.valor); return l.uci !== o.jugadas[0] && n !== null && n > 0 && n <= 3; });
+        if (rapidas.length) err(`mate en 3: también lo da ${rapidas.map((l) => l.uci).join(', ')}`);
+        resumen.matesEnTres++;
       } else resumen.mates++;
     } else if (c2.isCheckmate()) err('termina en mate y no lo dice');
   }

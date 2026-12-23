@@ -63,5 +63,15 @@
   {"id":"casillas-clave","nivel":5,"nombre":"Casillas clave","posiciones":["cla-1","cla-2","cla-3","cla-4","cla-5"]},
   {"id":"rey-y-peon","nivel":5,"nombre":"Rey y peón contra rey","posiciones":["rey-1","rey-2","rey-3","rey-5","rey-4"]},
   {"id":"philidor","nivel":5,"nombre":"Posición de Philidor","posiciones":["phi-1","phi-2","phi-3","phi-4"]},
-  {"id":"lucena","nivel":5,"nombre":"Posición de Lucena","posiciones":["luc-1","luc-2","luc-3"]}
+  {"id":"lucena","nivel":5,"nombre":"Posición de Lucena","posiciones":["luc-1","luc-2","luc-3"]},
+  {"id":"forzadas","nivel":6,"nombre":"Jugadas forzadas","posiciones":["li-08smn","tras-08smn","li-01iki","li-0570z","li-06avi"]},
+  {"id":"calcular","nivel":6,"nombre":"Calcular sin mover","posiciones":["li-0g2m8","tras-0g2m8","li-0bffq","li-0dmyn","li-0eue6","li-0fb2e"]},
+  {"id":"jugada-callada","nivel":6,"nombre":"Jugadas calladas","posiciones":["li-0h9ji","tras-0h9ji","li-0jzhg","li-2ga8x","li-1lo75","li-0d1ct"]},
+  {"id":"candidatas","nivel":6,"nombre":"Jugadas candidatas","posiciones":["li-0gqcg","tras-0gqcg","li-0exif","li-04awv","li-0fauh","li-03huz"]},
+  {"id":"romper-enroque","nivel":6,"nombre":"Romper el enroque","posiciones":["li-0akqe","tras-0akqe","li-1tyul","li-2hsa3","li-1r8iz","li-0twue"]},
+  {"id":"sumar-ataque","nivel":6,"nombre":"Sumar piezas al ataque","posiciones":["li-0brrl","tras-0brrl","li-03u7i","li-041ke","li-0b9ia"]},
+  {"id":"defensa","nivel":6,"nombre":"Defender","posiciones":["li-2snyp","tras-2snyp","li-3qrzn","li-4hati","li-3f12f"]},
+  {"id":"bajo-jaque","nivel":6,"nombre":"Elegir bajo jaque","posiciones":["li-0c3q4","tras-0c3q4","li-0amjq","li-06awf","li-0xmz9","li-00sto"]},
+  {"id":"simplificar","nivel":6,"nombre":"Cambiar para ganar","posiciones":["li-0inwq","tras-0inwq","li-0mvoh","li-0jsgm","li-0pim0","li-0efz8"]},
+  {"id":"rematar","nivel":6,"nombre":"Cerrar la partida","posiciones":["li-0c7cw","tras-0c7cw","li-07lmv","li-0bevn","aho-6","li-0xm0j"]}
 ]
