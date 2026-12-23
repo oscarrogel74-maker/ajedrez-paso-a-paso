@@ -12,14 +12,14 @@ const PASO = 450;
 const CAMINO_MAXIMO = 8000;
 
 /** Muestra una por una las jugadas que llevan hasta esta pantalla. Devuelve null cuando ya se vieron. */
-export function useCamino(antes: string[] | undefined): string | null {
+export function useCamino(antes: string[] | undefined, ritmo = PASO): string | null {
   const [i, setI] = useState(0);
   const n = antes?.length ?? 0;
   useEffect(() => {
     if (i >= n) return;
-    const t = setTimeout(() => setI(i + 1), Math.min(PASO, CAMINO_MAXIMO / n));
+    const t = setTimeout(() => setI(i + 1), Math.min(ritmo, CAMINO_MAXIMO / n));
     return () => clearTimeout(t);
-  }, [i, n]);
+  }, [i, n, ritmo]);
   return i < n ? antes![i]! : null;
 }
 

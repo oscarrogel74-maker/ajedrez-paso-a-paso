@@ -16,7 +16,7 @@ async function lecciones(c: Caso, nivel: number, parte: 0 | 1) {
   const { p, v, foto, cerrar } = await abrirCaso(navegador, salida, c, `N${nivel}${parte ? 'b' : 'a'}`);
   await sembrar(p, 'avances', Array.from({ length: nivel }, (_, i) => aprobado(i)));
   const suyas = contenido.lecciones.filter((l) => l.nivel === nivel).toSorted((a, b) => a.orden - b.orden).filter((l) => (l.orden > 6 ? 1 : 0) === parte);
-  if (!parte) afirmar((await p.locator('.nivel-cabeza').innerText()).includes(`Nivel ${nivel}`), v('el inicio muestra el nivel recién abierto'));
+  if (!parte) afirmar((await p.locator('.nivel .nivel-cabeza').innerText()).includes(`Nivel ${nivel}`), v('el inicio muestra el nivel recién abierto'));
   for (const l of suyas) {
     await p.goto(`${URL_APP}#/leccion/${l.id}`);
     for (const paso of l.pasos) {
@@ -40,7 +40,7 @@ async function lecciones(c: Caso, nivel: number, parte: 0 | 1) {
   }
   await boton(p, 'Volver al inicio').click();
   await p.locator('.mapa').waitFor();
-  afirmar((await p.locator('.nivel-cabeza').innerText()).includes(`${suyas.length} de 11`), v('las lecciones quedan registradas'));
+  afirmar((await p.locator('.nivel .nivel-cabeza').innerText()).includes(`${suyas.length} de 11`), v('las lecciones quedan registradas'));
   afirmar(/Mañana|para hoy|vuelve/.test(await p.locator('.herramientas').innerText()), v('las lecciones terminadas entran al repaso'));
   if (parte) await foto(`inicio-nivel-${nivel}`, true);
   await cerrar();

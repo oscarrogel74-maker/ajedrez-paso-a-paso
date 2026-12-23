@@ -43,7 +43,7 @@ async function lecciones(c: Caso, nivel: number, parte: number, de: number) {
   }
   await boton(p, 'Volver al inicio').click();
   await p.locator('.mapa').waitFor();
-  afirmar((await p.locator('.nivel-cabeza').innerText()).includes(`${suyas.length} de ${todas.length}`), v('las lecciones quedan registradas'));
+  afirmar((await p.locator('.nivel .nivel-cabeza').innerText()).includes(`${suyas.length} de ${todas.length}`), v('las lecciones quedan registradas'));
   await cerrar();
 }
 

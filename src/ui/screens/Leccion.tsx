@@ -10,6 +10,7 @@ import { Pieza } from '../board/Pieza.tsx';
 import { BotonesEjercicio } from '../components/Botones.tsx';
 import { Ejercitar, useCamino } from '../components/Ejercitar.tsx';
 import { Bocina, Cerrar } from '../components/Marco.tsx';
+import { AvisoPlan, SeguirPlan, usePlan } from '../components/Plan.tsx';
 import { Texto } from '../components/Texto.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
@@ -62,6 +63,7 @@ export function Reproductor({ leccion, posiciones, version, clave, origen, segui
   const titulo = useRef<HTMLHeadingElement>(null);
   const primera = useRef(true);
   const pausa = usePausaSugerida(perfil.ajustes.minutos);
+  const plan = usePlan(origen === 'leccion' ? 'leccion' : null);
 
   const { run, despachar } = useMotor<LeccionRun, AccionLeccion>({
     clave,
@@ -107,7 +109,8 @@ export function Reproductor({ leccion, posiciones, version, clave, origen, segui
     <button type="button" className="boton boton-suave" onClick={() => despachar({ tipo: 'anterior' })}>Anterior</button>
   );
   const continuar = <button type="button" className="boton" onClick={() => despachar({ tipo: 'siguiente' })}>Continuar</button>;
-  const aviso = pausa.visible && (
+  const enPlan = origen === 'leccion' && plan?.plan.activo === true;
+  const aviso = enPlan ? (paso.tipo === 'conclusion' ? null : <AvisoPlan vivo={plan} parte="leccion" salir={recargar} />) : pausa.visible && (
     <div className="aviso" role="status">
       <p>Llevas {perfil.ajustes.minutos} minutos. Tu avance está guardado.</p>
       <div><button type="button" className="boton boton-suave" onClick={salir}>Terminar por hoy</button>
@@ -126,6 +129,7 @@ export function Reproductor({ leccion, posiciones, version, clave, origen, segui
           <h1 ref={titulo} tabIndex={-1}><Texto plano>{paso.texto}</Texto></h1>
           <p>Terminaste «{leccion.titulo}».</p>
           <div className="acciones">
+            {enPlan && <SeguirPlan vivo={plan} parte="leccion" salir={recargar} />}
             {seguir}
             <button type="button" className="boton boton-suave" onClick={salir}>{volver ? 'Ver todas las partidas' : 'Volver al inicio'}</button>
           </div>

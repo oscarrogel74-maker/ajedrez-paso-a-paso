@@ -3,62 +3,23 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
+import { crearLector, type Linea } from '../../src/domain/uci.ts';
+
+export type { Linea };
 
 const require = createRequire(import.meta.url);
 const VERSION: string = require('stockfish/package.json').version;
 /** Nodos fijos, no tiempo: el mismo resultado en cualquier computadora. */
 export const NODOS = 2_000_000;
 
-export interface Linea {
-  uci: string;
-  /** Centipeones desde el lado que juega. El mate se expresa como ±(100000 − distancia). */
-  valor: number;
-  /** Mejor respuesta del rival a esta jugada, si la partida sigue. */
-  respuesta?: string;
-}
 /** Todas las jugadas legales, de mejor a peor. */
 export type Analizar = (fen: string) => Promise<Linea[]>;
-
-/**
- * Lee la salida de Stockfish y se queda con la última vuelta completa. Al llegar al límite de nodos, Stockfish
- * vuelve a imprimir la lista con la vuelta a medias: mezcla dos profundidades y una jugada queda con un valor truncado.
- */
-export function crearLector(limite = NODOS) {
-  let vuelta = new Map<number, Linea>();
-  let profundidades = new Set<string>();
-  let nodos = 0;
-  let completa: Linea[] = [];
-  const cerrar = () => {
-    if (vuelta.size && vuelta.size >= completa.length && profundidades.size === 1 && nodos < limite) completa = [...vuelta.values()];
-    vuelta = new Map();
-    profundidades = new Set();
-  };
-  return {
-    linea(l: string) {
-      const m = /multipv (\d+) score (cp|mate) (-?\d+)(?! (?:lower|upper)bound).* pv (\S+)(?: (\S+))?/.exec(l);
-      if (!m) return;
-      const n = Number(m[3]);
-      // Cada vuelta empieza en multipv 1.
-      if (m[1] === '1') cerrar();
-      const v = / depth (\d+) .* nodes (\d+) /.exec(l);
-      if (v) {
-        profundidades.add(v[1]!);
-        nodos = Number(v[2]);
-      }
-      vuelta.set(Number(m[1]), { uci: m[4]!, valor: m[2] === 'cp' ? n : n > 0 ? 100_000 - n : -100_000 - n, ...(m[5] ? { respuesta: m[5] } : {}) });
-    },
-    fin(): Linea[] {
-      cerrar();
-      return completa.sort((a, b) => b.valor - a.valor);
-    },
-  };
-}
 
 function consultar(fen: string): Promise<Linea[]> {
   return new Promise((resolve, reject) => {
     const p = spawn(process.execPath, [require.resolve('stockfish/bin/stockfish-19-lite-single.js')], { stdio: ['pipe', 'pipe', 'ignore'] });
     const limite = setTimeout(() => { p.kill(); reject(new Error(`Stockfish no respondió para ${fen}`)); }, 180_000);
-    const lector = crearLector();
+    const lector = crearLector(NODOS);
     let resto = '';
     p.on('error', reject);
     p.stdout.on('data', (d) => {
@@ -70,7 +31,7 @@ function consultar(fen: string): Promise<Linea[]> {
           clearTimeout(limite);
           p.stdin.write('quit\n');
           p.kill();
-          resolve(lector.fin());
+          resolve(lector.fin().map(({ pv: _, ...l }) => l));
         }
       }
     });

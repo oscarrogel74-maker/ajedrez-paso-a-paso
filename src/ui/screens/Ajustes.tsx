@@ -86,7 +86,7 @@ export function Ajustes() {
         </section>
         <section>
           <h2>Acerca de</h2>
-          <p className="ayuda">Software libre con licencia GPL-3.0. Posiciones de práctica de la base de problemas y del catálogo de aperturas de Lichess, ambos de dominio público (CC0).</p>
+          <p className="ayuda">Software libre con licencia GPL-3.0. Posiciones de práctica de la base de problemas y del catálogo de aperturas de Lichess, ambos de dominio público (CC0). Motor de juego y análisis: Stockfish 19, también con licencia GPL-3.0.</p>
         </section>
       </div>
     </Marco>

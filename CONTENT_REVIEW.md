@@ -17,7 +17,7 @@ Qué comprobó una máquina, qué no, y qué debería leer una persona que sepa 
 - Los finales de rey y peón contra rey se resuelven con una tabla exacta calculada en la app.
 - Que cada «mate en 1» y cada «mate en 2» lo sea, con una sola primera jugada correcta en los de dos.
 - Los 1.484 problemas del entrenador: legales, con respuesta completa, dentro del rango de dificultad y sin repetir los de lecciones y exámenes.
-- Las 2.200 respuestas guardadas a jugadas equivocadas: son legales y coinciden con el análisis guardado de Stockfish.
+- Las 2.210 respuestas guardadas a jugadas equivocadas: son legales y coinciden con el análisis guardado de Stockfish.
 - Las frases que dicen qué pieza ataca, defiende o clava a otra, cuando siguen un patrón que el validador reconoce. Una frase con otra redacción no se comprueba sola.
 - Máximo de 60 palabras por pantalla, de 3 a 5 ejercicios por lección, dos pistas por ejercicio y definición de cada término en su primer uso.
 
@@ -53,6 +53,29 @@ La especificación pide no escribir posiciones de memoria. Las 232 construidas s
 ## Error corregido en la lectura de Stockfish
 
 Al llegar al límite de análisis, Stockfish repite la lista de jugadas con una vuelta a medias, y una de ellas queda con un valor falso. El validador de la fase 2 leía esa lista. Ahora usa la última vuelta completa. Se recalcularon todos los análisis: el contenido publicado seguía siendo válido, y solo cambió una frase en la respuesta a una jugada equivocada.
+
+## Partidas contra la máquina
+
+**Orden de los niveles.** Se comprobó haciéndolos jugar entre sí, 20 partidas por pareja. Puntos del nivel más alto:
+
+| Niveles | Puntos de 20 |
+| --- | --- |
+| 1 contra 2 | 19,5 |
+| 2 contra 3 | 17 |
+| 3 contra 4 | 16 |
+| 4 contra 5 | 16,5 |
+| 5 contra 6 | 19 |
+
+- **La fuerza no está medida con personas.** Por eso la app no muestra ningún Elo.
+- Se simularon dos principiantes. Uno cuidadoso (toma lo regalado y no cuelga piezas a una jugada) le ganó al nivel 1 en 19 de 20 partidas. Uno que solo ve eso la mitad de las veces quedó casi a mano: 21,5 puntos de 40. Un programa que sigue tres reglas no se equivoca como una persona.
+
+## Revisión de partida
+
+- La app da una causa solo en estos casos: mate en 1 o en 2 que no se dio, mate en 1 permitido, pieza dejada o no salvada donde la capturan, pieza que se podía ganar, y ataque doble permitido o no visto. En los demás dice que no puede comprobar un motivo.
+- Se leyeron los 44 momentos de 15 partidas simuladas, 37 con causa y 7 sin ella, y se compararon con la posición: no apareció ninguna explicación falsa. No incluían un ataque doble no visto ni un mate en 1 permitido; esos dos casos solo se probaron con posiciones preparadas.
+- Es conservadora: hay errores con una causa clara para una persona que la app deja sin explicar.
+- Un error cuenta si baja al menos 10 puntos de cada 100 el resultado esperado, con la curva que publica Lichess. En partidas ya decididas también cuenta el que cuesta dos peones o más, si la causa se puede explicar. Son umbrales elegidos, no medidos.
+- El análisis es más corto que el del validador, para que un teléfono lo termine en un tiempo razonable.
 
 ## Temas del entrenador de táctica
 
@@ -118,4 +141,6 @@ La duración de cada lección (5 a 8 minutos) es una estimación. No se midió c
 - Lectura completa de las 65 lecciones y de las notas de las 10 partidas por alguien que juegue ajedrez. Lo más urgente son los niveles 3 y 4: ahí hay más criterio que cálculo.
 - Prueba con una persona principiante: qué pantallas no se entienden a la primera.
 - El salto entre el nivel 1 y el nivel 2, donde aparecen posiciones de partidas reales con muchas piezas.
+- La fuerza de los seis niveles contra una persona, sobre todo si el 1 se puede vencer al terminar el nivel 0.
+- El tiempo que tardan la máquina y la revisión en el teléfono real.
 - Naturalidad de la voz en el teléfono real; depende de las voces instaladas.

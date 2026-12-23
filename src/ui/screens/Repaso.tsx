@@ -6,6 +6,7 @@ import { comoEjercicio } from '../../domain/tactica.ts';
 import { BotonesEjercicio } from '../components/Botones.tsx';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Cerrar, Marco } from '../components/Marco.tsx';
+import { AvisoPlan, SeguirPlan, usePlan } from '../components/Plan.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
 
@@ -47,6 +48,7 @@ function Reproductor({ buscar }: { buscar: Buscar }) {
   const perfil = usePerfil();
   const { tarjetas, repasosHoy, recargar } = useEstado();
   const [fin, setFin] = useState(false);
+  const plan = usePlan(fin ? null : 'repaso');
   const { run, despachar } = useMotor<RepasoRun, AccionRepaso>({
     clave: 'repaso',
     guardarInicio: false,
@@ -85,7 +87,7 @@ function Reproductor({ buscar }: { buscar: Buscar }) {
           {fin ? (
             <>
               <p>Repasaste {ds.length} {ds.length === 1 ? 'posición' : 'posiciones'}; {bien === ds.length ? 'todas' : bien} a la primera. {bien < ds.length && 'Las que costaron vuelven antes.'}</p>
-              <div className="acciones"><a className="boton" href="#/">Volver al inicio</a></div>
+              <div className="acciones"><SeguirPlan vivo={plan} parte="repaso" salir={recargar} /><a className="boton" href="#/">Volver al inicio</a></div>
             </>
           ) : (
             <>
@@ -109,9 +111,9 @@ function Reproductor({ buscar }: { buscar: Buscar }) {
       <main>
         <Ejercitar key={clave} ej={p.ej} pos={p.pos} run={r} despachar={despachar}
           titulo={<h1>Repaso {run.indice + 1} de {run.cola.length}</h1>}
-          pie={<BotonesEjercicio ej={p.ej} run={r} despachar={despachar} resuelto={
+          pie={<><AvisoPlan vivo={plan} parte="repaso" salir={recargar} /><BotonesEjercicio ej={p.ej} run={r} despachar={despachar} resuelto={
             <button type="button" className="boton" onClick={() => despachar({ tipo: 'siguiente' })}>{run.indice + 1 < run.cola.length ? 'Continuar' : 'Terminar'}</button>
-          } />} />
+          } /></>} />
       </main>
     </>
   );

@@ -179,7 +179,21 @@ button { cursor: pointer; touch-action: manipulation; }
 .herramientas a { display: grid; padding: 0.7rem 0; border-top: 1px solid var(--linea); color: inherit; text-decoration: none; }
 .herramientas a:hover strong { text-decoration: underline; }
 .herramientas span { color: var(--tinta-2); }
-.partidas { display: grid; gap: 0.2rem; max-width: 40rem; }
+.plan { display: grid; gap: 0.8rem; max-width: 34rem; }
+.plan .boton { justify-self: start; }
+.plan ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+.plan li { display: grid; padding-top: 0.5rem; border-top: 4px solid var(--linea); }
+.plan li[data-estado='hecha'] { border-color: var(--accion); }
+.plan li[data-estado='sigue'] { border-top-style: dashed; border-color: var(--accion); }
+.plan li span { color: var(--tinta-2); }
+.jugadas { max-height: 9rem; overflow-y: auto; padding: 0.6rem 0.8rem; background: var(--suave); border-radius: var(--radio); }
+.jugadas:focus-visible { outline: 3px solid var(--senal); outline-offset: 2px; }
+.chequeo { display: grid; gap: 0.5rem; font-size: 1.15rem; font-weight: 600; }
+.barra { width: 100%; height: 0.6rem; accent-color: var(--accion); }
+.niveles label { align-items: baseline; padding: 0.35rem 0; }
+.niveles input { flex: none; align-self: center; }
+.partidas { display: grid; gap: 0.2rem; width: 100%; max-width: 40rem; }
+.partidas-seccion, .reposo section { display: grid; gap: 0.5rem; justify-items: start; width: 100%; }
 .partidas li { display: grid; padding: 0.7rem 0; border-top: 1px solid var(--linea); }
 .partidas a { width: fit-content; padding: 0.3rem 0; font-weight: 700; font-size: 1.1rem; }
 .proximos { display: grid; gap: 0.6rem; }
@@ -233,8 +247,8 @@ legend { font-weight: 700; padding: 0; margin-bottom: 0.4rem; }
   .cabecera { padding: 0.6rem 2rem; }
   .cabecera .marca { padding-left: 0; }
   .contenido { padding: 1.4rem 2rem 4rem; }
-  .inicio { grid-template-columns: minmax(16rem, 1fr) min(34rem, 50vw); grid-template-areas: 'ahora nivel' 'herr nivel' 'prox nivel'; grid-template-rows: auto auto 1fr; column-gap: 4rem; }
-  .ahora { grid-area: ahora; } .nivel { grid-area: nivel; } .herramientas { grid-area: herr; } .proximos { grid-area: prox; }
+  .inicio { grid-template-columns: minmax(16rem, 1fr) min(34rem, 50vw); grid-template-areas: 'ahora nivel' 'plan nivel' 'herr nivel' 'prox nivel'; grid-template-rows: auto auto auto 1fr; column-gap: 4rem; }
+  .ahora { grid-area: ahora; } .plan { grid-area: plan; } .nivel { grid-area: nivel; } .herramientas { grid-area: herr; } .proximos { grid-area: prox; }
   .ahora h1 { font-size: 2.7rem; }
   .mapa { margin: 0; border-radius: 6px; overflow: hidden; }
 }

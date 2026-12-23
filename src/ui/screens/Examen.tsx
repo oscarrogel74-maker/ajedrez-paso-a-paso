@@ -6,6 +6,7 @@ import type { Examen as TExamen } from '../../domain/schema.ts';
 import type { AccionPaso } from '../../domain/step.ts';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Cerrar } from '../components/Marco.tsx';
+import { AvisoPlan, SeguirPlan, usePlan } from '../components/Plan.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
 import { SiAbierto } from './Nivel.tsx';
@@ -37,6 +38,8 @@ function Reproductor({ examen }: { examen: TExamen }) {
       return !despues.terminado;
     },
   });
+  // El examen ocupa el lugar de la lección cuando ya no quedan lecciones en el nivel.
+  const plan = usePlan(run && !run.terminado ? 'leccion' : null);
   if (!run) return <main className="contenido" aria-busy="true" />;
   const salir = () => void recargar().then(() => ir(''));
 
@@ -60,6 +63,7 @@ function Reproductor({ examen }: { examen: TExamen }) {
           </>
         )}
         <div className="acciones">
+          <SeguirPlan vivo={plan} parte="leccion" salir={recargar} />
           <button type="button" className="boton" onClick={salir}>Volver al inicio</button>
           {!c.aprobado && <button type="button" className="boton boton-suave" onClick={() => despachar({ tipo: 'repetir' })}>Intentar otra vez</button>}
         </div>
@@ -81,14 +85,15 @@ function Reproductor({ examen }: { examen: TExamen }) {
         <Ejercitar key={ej.id} examen ej={ej} pos={posiciones.get(ej.posicion)!} run={r}
           despachar={(a: AccionPaso) => { if (a.tipo !== 'pista' && a.tipo !== 'revelar' && a.tipo !== 'reintentar') despachar(a); }}
           titulo={<h1>Pregunta {run.indice + 1} de {run.orden.length}</h1>}
-          pie={
+          pie={<>
+            <AvisoPlan vivo={plan} parte="leccion" salir={recargar} />
             <div className="acciones">
               {r.estado === 'resuelto' && <button type="button" className="boton" onClick={() => despachar({ tipo: 'siguiente' })}>Continuar</button>}
               {r.estado !== 'resuelto' && o.tipo === 'casillas' && o.correctas.length > 1 && (
                 <button type="button" className="boton" disabled={r.marcadas.length === 0} onClick={() => despachar({ tipo: 'comprobar' })}>Responder</button>
               )}
             </div>
-          } />
+          </>} />
       </main>
     </>
   );

@@ -42,7 +42,7 @@ async function dedo() {
   await p.getByRole('button', { name: 'Cambiar de perfil' }).tap();
   await p.getByRole('button', { name: 'Agregar perfil' }).tap();
   await perfil(p, 'Dos');
-  afirmar(await p.getByRole('link', { name: 'Empezar' }).isVisible(), 'el segundo perfil empieza de cero');
+  afirmar(await p.getByRole('link', { name: 'Empezar', exact: true }).isVisible(), 'el segundo perfil empieza de cero');
   afirmar((await p.evaluate(() => document.documentElement.dataset['texto'])) === 'normal', 'el segundo perfil no hereda el tamaño de letra');
   await p.goto(`${URL_APP}#/leccion/0-15-notacion`);
   afirmar((await p.locator('.consigna').innerText()).includes('Cf3'), 'el segundo perfil lee en español (Cf3)');

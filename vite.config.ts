@@ -10,7 +10,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icono.svg', 'apple-touch-icon.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], cleanupOutdatedCaches: true },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm}'], cleanupOutdatedCaches: true },
       manifest: {
         name: 'Ajedrez paso a paso',
         short_name: 'Ajedrez',
@@ -31,5 +31,14 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // El guion de Stockfish busca su .wasm con el mismo nombre: los dos van sin huella en el nombre, y fuera de
+        // `assets/` para que la caché sin conexión compare su contenido en cada versión.
+        assetFileNames: (a) => (a.names.some((n) => n.startsWith('stockfish')) ? 'motor/[name][extname]' : 'assets/[name]-[hash][extname]'),
+      },
+    },
+  },
   test: { include: ['tests/**/*.test.ts'], environment: 'node' },
 });

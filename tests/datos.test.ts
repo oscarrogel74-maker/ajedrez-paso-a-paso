@@ -56,7 +56,7 @@ describe('copia de seguridad', () => {
     expect((await d.leerSesion('1', 'leccion:b'))?.datos).toEqual({ indice: 2 });
     expect((await d.listarPerfiles()).map((p) => p.nombre)).toEqual(['Uno', 'Otro']);
   });
-  it.each([['no es JSON', '{'], ['otro archivo', '{"a":1}'], ['versión futura', '{"app":"ajedrez-paso-a-paso","version":3,"fecha":1,"perfiles":[],"avances":[],"intentos":[],"sesiones":[]}']])(
+  it.each([['no es JSON', '{'], ['otro archivo', '{"a":1}'], ['versión futura', '{"app":"ajedrez-paso-a-paso","version":4,"fecha":1,"perfiles":[],"avances":[],"intentos":[],"sesiones":[]}']])(
     'rechaza %s', async (_n, t) => expect(await d.revisarRespaldo(t)).toBeNull());
 });
 

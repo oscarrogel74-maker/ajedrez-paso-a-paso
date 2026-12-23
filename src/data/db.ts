@@ -1,6 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Tarjeta } from '../domain/repaso.ts';
-import { Respaldo, Sesion, type Avance, type Intento, type Perfil } from './types.ts';
+import { AJUSTES_INICIALES, Respaldo, Sesion, type Avance, type Intento, type Juego, type Perfil } from './types.ts';
 
 interface Esquema extends DBSchema {
   perfiles: { key: string; value: Perfil };
@@ -8,15 +8,16 @@ interface Esquema extends DBSchema {
   intentos: { key: string; value: Intento; indexes: { perfil: string } };
   sesiones: { key: [string, string]; value: Sesion; indexes: { perfil: string } };
   repasos: { key: [string, string]; value: Tarjeta; indexes: { perfil: string } };
+  juegos: { key: string; value: Juego; indexes: { perfil: string } };
   meta: { key: string; value: string };
 }
 
-const DEL_PERFIL = ['avances', 'intentos', 'sesiones', 'repasos'] as const;
+const DEL_PERFIL = ['avances', 'intentos', 'sesiones', 'repasos', 'juegos'] as const;
 
 let conexion: Promise<IDBPDatabase<Esquema>> | null = null;
 
 export function db(): Promise<IDBPDatabase<Esquema>> {
-  conexion ??= openDB<Esquema>('ajedrez-paso-a-paso', 2, {
+  conexion ??= openDB<Esquema>('ajedrez-paso-a-paso', 3, {
     // Cada fase agrega almacenes subiendo la versión, sin tocar lo guardado.
     upgrade(d, anterior) {
       if (anterior < 1) {
@@ -27,6 +28,7 @@ export function db(): Promise<IDBPDatabase<Esquema>> {
         d.createObjectStore('meta');
       }
       if (anterior < 2) d.createObjectStore('repasos', { keyPath: ['perfilId', 'clave'] }).createIndex('perfil', 'perfilId');
+      if (anterior < 3) d.createObjectStore('juegos', { keyPath: 'id' }).createIndex('perfil', 'perfilId');
     },
     // Otra ventana con la versión vieja impide actualizar: se avisa en pantalla en vez de quedar en blanco.
     blocked: () => void globalThis.dispatchEvent?.(new Event('datos-bloqueados')),
@@ -36,7 +38,9 @@ export function db(): Promise<IDBPDatabase<Esquema>> {
   return conexion;
 }
 
-export const listarPerfiles = async () => (await (await db()).getAll('perfiles')).sort((a, b) => a.creado - b.creado);
+/** Un perfil guardado por una versión anterior recibe los ajustes que todavía no existían. */
+export const listarPerfiles = async (): Promise<Perfil[]> =>
+  (await (await db()).getAll('perfiles')).map((p) => ({ ...p, ajustes: { ...AJUSTES_INICIALES, ...p.ajustes } })).sort((a, b) => a.creado - b.creado);
 export const guardarPerfil = async (p: Perfil) => void (await (await db()).put('perfiles', p));
 
 export async function borrarPerfil(id: string): Promise<void> {
@@ -85,6 +89,17 @@ export async function agregarRepasos(tarjetas: Tarjeta[]): Promise<void> {
   if (!tarjetas.length) return;
   const tx = (await db()).transaction('repasos', 'readwrite');
   for (const t of tarjetas) if (!(await tx.store.get([t.perfilId, t.clave]))) await tx.store.put(t);
+  await tx.done;
+}
+
+/** Partidas contra la máquina, de la más reciente a la más antigua. */
+export const listarJuegos = async (perfilId: string) => (await (await db()).getAllFromIndex('juegos', 'perfil', perfilId)).sort((a, b) => b.fecha - a.fecha);
+export const leerJuego = async (id: string) => (await db()).get('juegos', id);
+/** Guarda una partida terminada. Si ya estaba, no pisa su revisión. */
+export async function guardarJuego(j: Juego): Promise<void> {
+  const tx = (await db()).transaction('juegos', 'readwrite');
+  const previo = await tx.store.get(j.id);
+  await tx.store.put(previo?.momentos && !j.momentos ? previo : j);
   await tx.done;
 }
 
@@ -143,10 +158,10 @@ export async function recuperarPendientes(): Promise<void> {
 
 export async function exportar(): Promise<Respaldo> {
   const d = await db();
-  const [perfiles, avances, intentos, sesiones, repasos] = await Promise.all([
-    d.getAll('perfiles'), d.getAll('avances'), d.getAll('intentos'), d.getAll('sesiones'), d.getAll('repasos'),
+  const [perfiles, avances, intentos, sesiones, repasos, juegos] = await Promise.all([
+    d.getAll('perfiles'), d.getAll('avances'), d.getAll('intentos'), d.getAll('sesiones'), d.getAll('repasos'), d.getAll('juegos'),
   ]);
-  return { app: 'ajedrez-paso-a-paso', version: 2, fecha: Date.now(), perfiles, avances, intentos, sesiones, repasos };
+  return { app: 'ajedrez-paso-a-paso', version: 3, fecha: Date.now(), perfiles, avances, intentos, sesiones, repasos, juegos };
 }
 
 export interface ResumenRespaldo {
@@ -194,6 +209,7 @@ export async function importar(r: Respaldo): Promise<void> {
     ...mios(r.intentos).map((i) => tx.objectStore('intentos').put(i)),
     ...mios(r.sesiones).map((s) => tx.objectStore('sesiones').put(s)),
     ...mios(r.repasos).map((t) => tx.objectStore('repasos').put(t)),
+    ...mios(r.juegos).map((j) => tx.objectStore('juegos').put(j)),
     tx.done,
   ]);
 }

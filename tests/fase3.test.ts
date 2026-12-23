@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { leerContenido } from '../scripts/validar/leer.ts';
-import { crearLector } from '../scripts/validar/motor.ts';
+import { crearLector } from '../src/domain/uci.ts';
 import { validar } from '../scripts/validar/reglas.ts';
 import { abrir, deUci } from '../src/domain/board.ts';
 import { aislados, alcance, columnaPara, doblados, oposicion, pasados, peonesQueEstorban, puestos } from '../src/domain/estructura.ts';

@@ -109,7 +109,7 @@ async function recorrer(navegador: any, c: Caso) {
   }
   await p.getByRole('button', { name: 'Volver al inicio' }).click();
   await p.locator('.mapa').waitFor();
-  afirmar((await p.locator('.nivel-cabeza').innerText()).includes('15 de 15'), v('las 15 lecciones quedan registradas'));
+  afirmar((await p.locator('.nivel .nivel-cabeza').innerText()).includes('15 de 15'), v('las 15 lecciones quedan registradas'));
   await foto('inicio-completo', true);
 
   /* Examen: se sale a la mitad y se vuelve. */
@@ -166,7 +166,7 @@ async function recorrer(navegador: any, c: Caso) {
   await q.getByRole('button', { name: 'Restaurar', exact: true }).click();
   await q.getByRole('button', { name: 'Prueba' }).click();
   await q.locator('.mapa').waitFor();
-  afirmar((await q.locator('.nivel-cabeza').innerText()).includes('Nivel 1'), v('con el examen aprobado, el inicio pasa al nivel 1'));
+  afirmar((await q.locator('.nivel .nivel-cabeza').innerText()).includes('Nivel 1'), v('con el examen aprobado, el inicio pasa al nivel 1'));
   await q.goto(`${URL_APP}#/nivel/0`);
   await q.getByRole('heading', { name: 'Nivel 0' }).waitFor();
   afirmar((await q.locator('.nivel').innerText()).includes('15 de 15'), v('la copia restaura el avance en otro navegador'));

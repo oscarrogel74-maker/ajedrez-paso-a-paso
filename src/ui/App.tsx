@@ -5,18 +5,21 @@ import { ProveedorGlosario } from './components/Texto.tsx';
 import { useRuta } from './ruta.ts';
 import { Ajustes } from './screens/Ajustes.tsx';
 import { Coordenadas } from './screens/Coordenadas.tsx';
+import { Diario } from './screens/Diario.tsx';
 import { Examen } from './screens/Examen.tsx';
 import { Glosario } from './screens/Glosario.tsx';
 import { Inicio } from './screens/Inicio.tsx';
+import { Jugar } from './screens/Jugar.tsx';
 import { Leccion } from './screens/Leccion.tsx';
 import { Nivel } from './screens/Nivel.tsx';
 import { Partida, Partidas } from './screens/Partidas.tsx';
 import { Perfiles } from './screens/Perfiles.tsx';
 import { Repaso } from './screens/Repaso.tsx';
+import { Revision } from './screens/Revision.tsx';
 import { Tactica } from './screens/Tactica.tsx';
 
 /** Aquí no se interrumpe: el aviso de versión nueva espera a la siguiente pantalla. */
-const EN_EJERCICIO = new Set(['leccion', 'examen', 'repaso', 'tactica', 'partida']);
+const EN_EJERCICIO = new Set(['leccion', 'examen', 'repaso', 'tactica', 'partida', 'jugar', 'revision']);
 
 export function App() {
   const { cargando, perfil } = useEstado();
@@ -39,6 +42,9 @@ export function App() {
     : pantalla === 'tactica' ? <Tactica />
     : pantalla === 'partidas' ? <Partidas />
     : pantalla === 'partida' ? <Partida id={parametro} />
+    : pantalla === 'jugar' ? <Jugar />
+    : pantalla === 'revision' ? <Revision id={parametro} />
+    : pantalla === 'diario' ? <Diario />
     : pantalla === 'coordenadas' ? <Coordenadas />
     : pantalla === 'glosario' ? <Glosario />
     : pantalla === 'ajustes' ? <Ajustes key={perfil.id} />

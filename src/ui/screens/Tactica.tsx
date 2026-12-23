@@ -8,6 +8,7 @@ import { avanzarTactica, comoEjercicio, conProblema, DIFICULTADES, elegirProblem
 import { BotonesEjercicio } from '../components/Botones.tsx';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Atras } from '../components/Marco.tsx';
+import { AvisoPlan, usePlan } from '../components/Plan.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
 
@@ -30,6 +31,7 @@ function Entrenador({ problemas, vistos: iniciales }: { problemas: Problema[]; v
   const perfil = usePerfil();
   const { recargar } = useEstado();
   const vistos = useRef(iniciales);
+  const plan = usePlan('tactica');
   const porId = useMemo(() => new Map(problemas.map((p) => [p.id, p])), [problemas]);
   const de = (id: string | null) => (id ? porId.get(id) ?? null : null);
   const { run, despachar } = useMotor<TacticaRun, AccionTactica>({
@@ -85,6 +87,7 @@ function Entrenador({ problemas, vistos: iniciales }: { problemas: Problema[]; v
           <Ejercitar key={ej.id} ej={ej} pos={pos} run={r} despachar={despachar} titulo={<h1>Entrenador de táctica</h1>} despues={filtros}
             pie={
               <>
+                <AvisoPlan vivo={plan} parte="tactica" salir={recargar} />
                 {costo && <p className="ayuda">Este problema volverá en tu repaso.</p>}
                 <BotonesEjercicio ej={ej} run={r} despachar={despachar} resuelto={
                   <button type="button" className="boton" onClick={() => despachar({ tipo: 'siguiente', siguiente: elegir(run.filtro) })}>Otro problema</button>
