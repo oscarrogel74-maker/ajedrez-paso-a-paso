@@ -1,0 +1,162 @@
+{
+  "id": "1-06-desarrollo",
+  "concepto": "desarrollo",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 6,
+  "titulo": "Saca tus piezas",
+  "corto": "Desarrollo",
+  "pieza": "wN",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Caballos y alfiles primero",
+      "texto": "El {t:desarrollo} es sacar tus piezas de su casilla inicial para que participen. Empieza por caballos y alfiles.",
+      "ejercicio": {
+        "id": "n1l06-p1",
+        "tema": "desarrollo",
+        "posicion": "tras-e4-e5",
+        "enunciado": "Saca un caballo o un alfil a una buena casilla.",
+        "objetivo": {
+          "tipo": "desarrollar",
+          "soluciones": [
+            "Nc3",
+            "Be2",
+            "Bd3",
+            "Bc4",
+            "Bb5",
+            "Ne2",
+            "Nf3"
+          ]
+        },
+        "pistas": [
+          "El caballo es más útil hacia el centro que en el borde.",
+          "El caballo de g1 puede ir a f3 y atacar e5."
+        ],
+        "exito": "Una pieza más en juego."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Una jugada, una pieza",
+      "texto": "Las blancas sacaron un caballo y un alfil, y cada uno mira hacia el centro. Intenta no mover dos veces la misma pieza al principio. La dama puede esperar: si sale pronto, la atacan y pierdes tiempo moviéndola.",
+      "posicion": "italiana-3",
+      "flechas": [
+        "f3e5",
+        "f3d4",
+        "c4d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l06-e1",
+        "tema": "desarrollo",
+        "posicion": "tras-cf3",
+        "enunciado": "El caballo blanco ataca tu peón de e5. Desarrolla una pieza que lo defienda.",
+        "objetivo": {
+          "tipo": "desarrollar",
+          "defiende": "e5",
+          "soluciones": [
+            "Nc6",
+            "Bd6"
+          ]
+        },
+        "pistas": [
+          "Una sola jugada puede hacer dos cosas: sacar una pieza y defender.",
+          "El caballo de b8 puede defender e5."
+        ],
+        "exito": "Desarrollas y defiendes a la vez."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l06-e2",
+        "tema": "desarrollo",
+        "posicion": "italiana-piano",
+        "enunciado": "Toca los caballos y alfiles blancos que todavía no han salido.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "b1",
+            "c1"
+          ],
+          "regla": {
+            "tipo": "sin-desarrollar",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Mira la fila 1.",
+          "Son dos, en las columnas b y c."
+        ],
+        "exito": "Faltan el caballo de b1 y el alfil de c1."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l06-e3",
+        "tema": "desarrollo",
+        "posicion": "escandinava",
+        "enunciado": "¿Quién tiene más caballos y alfiles fuera?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Igual"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "desarrollo",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Cuenta solo caballos y alfiles. La dama no cuenta aquí.",
+          "Las negras movieron su dama dos veces."
+        ],
+        "exito": "Las negras gastaron dos jugadas en la dama; las blancas sacaron dos caballos."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l06-e4",
+        "tema": "desarrollo",
+        "posicion": "italiana-d3",
+        "enunciado": "Juegan las negras. Saca una pieza que todavía no se haya movido.",
+        "objetivo": {
+          "tipo": "desarrollar",
+          "soluciones": [
+            "Nf6",
+            "Nge7"
+          ]
+        },
+        "pistas": [
+          "Dos piezas negras siguen en casa. Una de ellas está encerrada.",
+          "El caballo de g8 puede salir."
+        ],
+        "exito": "Con esa jugada también dejas libre el camino para enrocar."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Al empezar: una jugada, una pieza nueva."
+    }
+  ]
+}

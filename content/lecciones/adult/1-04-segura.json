@@ -1,0 +1,159 @@
+{
+  "id": "1-04-segura",
+  "concepto": "segura",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 4,
+  "titulo": "Capturas seguras",
+  "corto": "Capturas",
+  "pieza": "bP",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Mira quién defiende",
+      "texto": "Si capturas una pieza defendida, el rival {t:recapturar|recaptura}: se lleva la tuya en la misma casilla. Compara lo que ganas con lo que pierdes.",
+      "ejercicio": {
+        "id": "n1l04-p1",
+        "tema": "segura",
+        "posicion": "segura-dos",
+        "enunciado": "Una de tus capturas gana material. Encuéntrala.",
+        "objetivo": {
+          "tipo": "ganar-material",
+          "soluciones": [
+            "Rxa7"
+          ]
+        },
+        "pistas": [
+          "El peón de d6 defiende el peón de e5.",
+          "Mira la columna a."
+        ],
+        "exito": "El caballo no tenía defensa. En e5 habrías dado una torre por un peón."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cuenta los dos lados",
+      "texto": "Sobre d5 hay dos atacantes blancos y un defensor negro. Capturas, el peón recaptura y vuelves a capturar: das 3 y recibes 4. Con más atacantes que defensores, y empezando por lo que menos vale, capturar suele convenir.",
+      "posicion": "segura-cuenta",
+      "flechas": [
+        "c3d5",
+        "b3d5",
+        "e6d5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l04-e1",
+        "tema": "segura",
+        "posicion": "italiana-d6",
+        "enunciado": "Toca las piezas y peones negros que defienden e5.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "c6",
+            "d6"
+          ],
+          "regla": {
+            "tipo": "vigilan",
+            "casilla": "e5",
+            "bando": "b"
+          }
+        },
+        "pistas": [
+          "Son dos.",
+          "Un peón y un caballo llegan a e5."
+        ],
+        "exito": "El caballo de c6 y el peón de d6 defienden e5."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l04-e2",
+        "tema": "segura",
+        "posicion": "philidor",
+        "enunciado": "Si las blancas juegan {m:Nxe5}, ¿qué pasa?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Ganan material",
+            "Pierden material",
+            "El cambio es parejo"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "cambio",
+            "jugada": "f3e5",
+            "valores": [
+              "gana",
+              "pierde",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "¿Alguien defiende e5?",
+          "El peón de d6 puede recapturar."
+        ],
+        "exito": "Capturan un peón y pierden un caballo: 1 por 3.",
+        "flechas": [
+          "f3e5"
+        ]
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l04-e3",
+        "tema": "segura",
+        "posicion": "lp-2qgl8",
+        "enunciado": "Tu dama puede capturar varias piezas. Solo una captura gana material.",
+        "objetivo": {
+          "tipo": "ganar-material",
+          "soluciones": [
+            "Qxh4"
+          ]
+        },
+        "pistas": [
+          "La dama vale 9: solo le conviene capturar lo que nadie defiende.",
+          "Descarta las que tocan al rey o a un peón. Mira la columna h."
+        ],
+        "exito": "La torre de h4 no tenía defensa. En las otras casillas perdías la dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l04-e4",
+        "tema": "segura",
+        "posicion": "segura-dos-atacantes",
+        "enunciado": "Juegan las negras. El caballo de d5 está defendido una vez. ¿Conviene capturarlo?",
+        "objetivo": {
+          "tipo": "ganar-material",
+          "soluciones": [
+            "Bxd5",
+            "Nxd5"
+          ]
+        },
+        "pistas": [
+          "Cuenta: ¿cuántas piezas negras llegan a d5?",
+          "El caballo de f6 y el alfil de b7. Las blancas solo recapturan una vez."
+        ],
+        "exito": "Dos atacantes contra un defensor: al final ganas un peón."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Antes de capturar, cuenta atacantes y defensores."
+    }
+  ]
+}

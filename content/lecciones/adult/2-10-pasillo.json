@@ -1,0 +1,149 @@
+{
+  "id": "2-10-pasillo",
+  "concepto": "pasillo",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 10,
+  "titulo": "El mate del pasillo",
+  "corto": "Pasillo",
+  "pieza": "bR",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Encerrado por los suyos",
+      "texto": "El {t:pasillo|mate del pasillo} ocurre cuando el rey está en su última fila y sus propios peones le cierran el paso. Una torre o una dama que entra ahí da mate.",
+      "ejercicio": {
+        "id": "n2l10-p1",
+        "tema": "pasillo",
+        "posicion": "pasillo-simple",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Re8#"
+          ]
+        },
+        "pistas": [
+          "Los peones de f7, g7 y h7 encierran al rey.",
+          "Lleva la torre a la fila 8."
+        ],
+        "exito": "El rey no puede salir: sus peones ocupan las tres casillas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Dale aire a tu rey",
+      "texto": "Esto también te puede pasar a ti. Las blancas avanzaron el peón a h3: ahora su rey tiene la casilla h2 para escapar. Un avance de peón a tiempo evita este mate.",
+      "posicion": "pasillo-aire",
+      "flechas": [
+        "g1h2"
+      ],
+      "marcas": [
+        "h2"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l10-e1",
+        "tema": "pasillo",
+        "posicion": "li-3se51",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f1f8"
+          ],
+          "mate": 1
+        },
+        "pistas": [
+          "El rey no tiene salida en su última fila.",
+          "Entra con la torre de f1."
+        ],
+        "exito": "{m:Rxf8#} es mate: el rey está encerrado en su última fila."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l10-e2",
+        "tema": "pasillo",
+        "posicion": "li-33alr",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f4b8",
+            "c6c8",
+            "b8c8"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "¿Cuántas piezas tuyas pueden llegar a la última fila? ¿Y cuántas la defienden?",
+          "Entra con la dama de f4."
+        ],
+        "exito": "Primero {m:Qb8+}, el rival responde {m:Qc8}, y {m:Qxc8#} es mate en la última fila."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l10-e3",
+        "tema": "pasillo",
+        "posicion": "li-1vk3b",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4e8",
+            "d8e8",
+            "e1e8"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "El rey no tiene salida en su última fila.",
+          "Entra con la dama de e4."
+        ],
+        "exito": "Primero {m:Qe8+}, el rival responde {m:Rxe8}, y {m:Rxe8#} es mate en la última fila."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l10-e4",
+        "tema": "pasillo",
+        "posicion": "li-4unlk",
+        "enunciado": "Juegan las negras. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e5e1",
+            "h4e1",
+            "e8e1"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "¿Cuántas piezas tuyas pueden llegar a la última fila? ¿Y cuántas la defienden?",
+          "Entra con la torre de e5."
+        ],
+        "exito": "Primero {m:Rxe1+}, el rival responde {m:Qxe1}, y {m:Rxe1#} es mate en la última fila."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Mira la última fila: la del rival y la tuya."
+    }
+  ]
+}

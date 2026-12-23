@@ -1,0 +1,756 @@
+{
+  "nivel": 1,
+  "audience": "adult",
+  "aprobar": 0.8,
+  "secciones": [
+    {
+      "tema": "valor",
+      "leccion": "1-01-valor",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-valor-1",
+          "tema": "valor",
+          "posicion": "lp-0fge0",
+          "enunciado": "¿Quién tiene más material?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Están iguales"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "material",
+              "valores": [
+                "w",
+                "b",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Blancas 7, negras 8."
+        },
+        {
+          "id": "x1-valor-2",
+          "tema": "valor",
+          "posicion": "lp-0b79m",
+          "enunciado": "¿Quién tiene más material?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Están iguales"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "material",
+              "valores": [
+                "w",
+                "b",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Blancas 8, negras 5."
+        },
+        {
+          "id": "x1-valor-3",
+          "tema": "valor",
+          "posicion": "ex1-valor-1",
+          "enunciado": "Juegan las blancas. Elige la captura que más gana.",
+          "objetivo": {
+            "tipo": "mejor-jugada",
+            "soluciones": [
+              "Rxg4"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre vale más que el alfil, y nadie la defendía."
+        }
+      ]
+    },
+    {
+      "tema": "colgadas",
+      "leccion": "1-02-colgadas",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-colgadas-1",
+          "tema": "colgadas",
+          "posicion": "lp-26orc",
+          "enunciado": "Juegan las blancas. Toca la pieza negra colgada.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "f5"
+            ],
+            "regla": {
+              "tipo": "colgadas",
+              "bando": "b"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El rey ataca la torre de f5 y nadie la defiende."
+        },
+        {
+          "id": "x1-colgadas-2",
+          "tema": "colgadas",
+          "posicion": "lp-0pv4u",
+          "enunciado": "Juegan las negras. Toca la pieza blanca colgada.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "e4"
+            ],
+            "regla": {
+              "tipo": "colgadas",
+              "bando": "w"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El rey ataca el alfil de e4 y nadie lo defiende."
+        },
+        {
+          "id": "x1-colgadas-3",
+          "tema": "colgadas",
+          "posicion": "lp-0a2i3",
+          "enunciado": "Juegan las negras. Toca la pieza blanca colgada.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "d8"
+            ],
+            "regla": {
+              "tipo": "colgadas",
+              "bando": "w"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre de d6 ataca la torre de d8 y nadie la defiende."
+        }
+      ]
+    },
+    {
+      "tema": "salvar",
+      "leccion": "1-03-salvar",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-salvar-1",
+          "tema": "salvar",
+          "posicion": "ex1-salvar-1",
+          "enunciado": "Un peón ataca tu alfil. Ponlo a salvo.",
+          "objetivo": {
+            "tipo": "a-salvo",
+            "pieza": "d4",
+            "soluciones": [
+              "Bxc5",
+              "Be5",
+              "Be3",
+              "Bc3",
+              "Bb2",
+              "Ba1"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil ya no corre peligro."
+        },
+        {
+          "id": "x1-salvar-2",
+          "tema": "salvar",
+          "posicion": "ex1-salvar-2",
+          "enunciado": "Un caballo ataca tu torre. Resuélvelo capturando.",
+          "objetivo": {
+            "tipo": "a-salvo",
+            "pieza": "d1",
+            "metodo": "capturar",
+            "soluciones": [
+              "bxc3"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Sin atacante no hay amenaza."
+        },
+        {
+          "id": "x1-salvar-3",
+          "tema": "salvar",
+          "posicion": "ex1-salvar-3",
+          "enunciado": "El alfil negro ataca tu caballo, que está defendido. Toca las piezas y peones blancos que lo defienden.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "e3",
+              "f2"
+            ],
+            "regla": {
+              "tipo": "vigilan",
+              "casilla": "g3",
+              "bando": "w"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre de e3 y el peón de f2 lo defienden."
+        }
+      ]
+    },
+    {
+      "tema": "segura",
+      "leccion": "1-04-segura",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-segura-1",
+          "tema": "segura",
+          "posicion": "lp-07dgo",
+          "enunciado": "Si las blancas juegan {m:Qxe7+}, ¿qué pasa?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Ganan material",
+              "Pierden material",
+              "El cambio es parejo"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "cambio",
+              "jugada": "d6e7",
+              "valores": [
+                "gana",
+                "pierde",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Capturan una torre, pero el alfil recaptura la dama.",
+          "flechas": [
+            "d6e7"
+          ]
+        },
+        {
+          "id": "x1-segura-2",
+          "tema": "segura",
+          "posicion": "lp-0hird",
+          "enunciado": "Si las blancas juegan {m:Bxb4}, ¿qué pasa?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Ganan material",
+              "Pierden material",
+              "El cambio es parejo"
+            ],
+            "correcta": 2,
+            "regla": {
+              "tipo": "cambio",
+              "jugada": "e1b4",
+              "valores": [
+                "gana",
+                "pierde",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Alfil por alfil: el cambio es parejo.",
+          "flechas": [
+            "e1b4"
+          ]
+        },
+        {
+          "id": "x1-segura-3",
+          "tema": "segura",
+          "posicion": "lp-0fge0",
+          "enunciado": "Si las blancas juegan {m:Rxg4}, ¿qué pasa?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Ganan material",
+              "Pierden material",
+              "El cambio es parejo"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "cambio",
+              "jugada": "c4g4",
+              "valores": [
+                "gana",
+                "pierde",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dan una torre por un peón bien defendido.",
+          "flechas": [
+            "c4g4"
+          ]
+        },
+        {
+          "id": "x1-segura-4",
+          "tema": "segura",
+          "posicion": "ex1-colgada-1",
+          "enunciado": "Juegan las blancas. Haz una captura que gane material.",
+          "objetivo": {
+            "tipo": "ganar-material",
+            "soluciones": [
+              "Bxe5",
+              "Nxe5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Más atacantes que defensores: ganas material."
+        }
+      ]
+    },
+    {
+      "tema": "centro",
+      "leccion": "1-05-centro",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x1-centro-1",
+          "tema": "centro",
+          "posicion": "ex1-francesa",
+          "enunciado": "Juegan las negras. Ocupa el centro con un peón, sin perderlo.",
+          "objetivo": {
+            "tipo": "centro",
+            "soluciones": [
+              "d5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de e6 lo defiende."
+        },
+        {
+          "id": "x1-centro-2",
+          "tema": "centro",
+          "posicion": "ex1-caro",
+          "enunciado": "Juegan las negras. Ocupa el centro con un peón, sin perderlo.",
+          "objetivo": {
+            "tipo": "centro",
+            "soluciones": [
+              "d5"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El peón de c6 lo defiende."
+        }
+      ]
+    },
+    {
+      "tema": "desarrollo",
+      "leccion": "1-06-desarrollo",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-desarrollo-1",
+          "tema": "desarrollo",
+          "posicion": "ex1-cuatro",
+          "enunciado": "Toca los caballos y alfiles negros que todavía no han salido.",
+          "objetivo": {
+            "tipo": "casillas",
+            "correctas": [
+              "c8",
+              "f8"
+            ],
+            "regla": {
+              "tipo": "sin-desarrollar",
+              "bando": "b"
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Faltan los dos alfiles."
+        },
+        {
+          "id": "x1-desarrollo-2",
+          "tema": "desarrollo",
+          "posicion": "ex1-londres",
+          "enunciado": "¿Quién tiene más caballos y alfiles fuera?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Las blancas",
+              "Las negras",
+              "Igual"
+            ],
+            "correcta": 0,
+            "regla": {
+              "tipo": "desarrollo",
+              "valores": [
+                "w",
+                "b",
+                "igual"
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Las blancas sacaron dos piezas y las negras, una."
+        },
+        {
+          "id": "x1-desarrollo-3",
+          "tema": "desarrollo",
+          "posicion": "ex1-petrov",
+          "enunciado": "Juegan las negras. Saca una pieza que defienda e5.",
+          "objetivo": {
+            "tipo": "desarrollar",
+            "defiende": "e5",
+            "soluciones": [
+              "Nc6",
+              "Bd6"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Desarrollas y defiendes a la vez."
+        }
+      ]
+    },
+    {
+      "tema": "rey-seguro",
+      "leccion": "1-07-rey-seguro",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-rey-seguro-1",
+          "tema": "rey-seguro",
+          "posicion": "ex1-enroque",
+          "enunciado": "Juegan las blancas. Pon a salvo a tu rey.",
+          "objetivo": {
+            "tipo": "enroque",
+            "lado": "corto",
+            "soluciones": [
+              "O-O"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El enroque corto lo protege."
+        },
+        {
+          "id": "x1-rey-seguro-2",
+          "tema": "rey-seguro",
+          "posicion": "ex1-pastor",
+          "enunciado": "Juegan las blancas. Las negras olvidaron su punto débil.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qxf7#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil protege la dama en f7: es mate."
+        },
+        {
+          "id": "x1-rey-seguro-3",
+          "tema": "rey-seguro",
+          "posicion": "ex1-amenaza",
+          "enunciado": "Juegan las blancas. ¿Las negras amenazan mate en la jugada siguiente?",
+          "objetivo": {
+            "tipo": "opcion",
+            "opciones": [
+              "Sí",
+              "No"
+            ],
+            "correcta": 1,
+            "regla": {
+              "tipo": "amenaza-mate",
+              "valores": [
+                true,
+                false
+              ]
+            }
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil ataca f2, pero sin ayuda no hay mate."
+        }
+      ]
+    },
+    {
+      "tema": "mate-dama",
+      "leccion": "1-08-mate-dama",
+      "tomar": 2,
+      "ejercicios": [
+        {
+          "id": "x1-mate-dama-1",
+          "tema": "mate-dama",
+          "posicion": "li-3eink",
+          "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qxh6#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La dama captura en h6 y el rey no tiene salida."
+        },
+        {
+          "id": "x1-mate-dama-2",
+          "tema": "mate-dama",
+          "posicion": "li-1l9ec",
+          "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qh5#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La dama da jaque y no hay defensa."
+        },
+        {
+          "id": "x1-mate-dama-3",
+          "tema": "mate-dama",
+          "posicion": "li-26paq",
+          "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qxf7#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La dama captura en f7 y nadie puede capturarla."
+        }
+      ]
+    },
+    {
+      "tema": "mate-1",
+      "leccion": "1-09-mate-1",
+      "tomar": 3,
+      "ejercicios": [
+        {
+          "id": "x1-mate-1-1",
+          "tema": "mate-1",
+          "posicion": "li-0s80i",
+          "enunciado": "Juegan las negras. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Ra4#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre da jaque y el rey no tiene casillas."
+        },
+        {
+          "id": "x1-mate-1-2",
+          "tema": "mate-1",
+          "posicion": "li-2p4kb",
+          "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Rg8#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre da jaque desde g8 y no hay defensa."
+        },
+        {
+          "id": "x1-mate-1-3",
+          "tema": "mate-1",
+          "posicion": "li-0gepl",
+          "enunciado": "Juegan las negras. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Bxe4#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "El alfil captura la dama y da mate a la vez."
+        },
+        {
+          "id": "x1-mate-1-4",
+          "tema": "mate-1",
+          "posicion": "li-4535p",
+          "enunciado": "Juegan las negras. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Rc3#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "La torre da jaque y el rey no puede escapar."
+        }
+      ]
+    },
+    {
+      "tema": "dama-rey",
+      "leccion": "1-10-dama-rey",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x1-dama-rey-1",
+          "tema": "dama-rey",
+          "posicion": "ex1-dama-1",
+          "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Qh1#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Jaque mate, sin ahogar."
+        },
+        {
+          "id": "x1-dama-rey-2",
+          "tema": "dama-rey",
+          "posicion": "ex1-dama-2",
+          "enunciado": "Da mate en 5 jugadas o menos.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 5
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Dama y rey, juntos."
+        }
+      ]
+    },
+    {
+      "tema": "torre-rey",
+      "leccion": "1-11-torre-rey",
+      "tomar": 1,
+      "ejercicios": [
+        {
+          "id": "x1-torre-rey-1",
+          "tema": "torre-rey",
+          "posicion": "ex1-torre-1",
+          "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+          "objetivo": {
+            "tipo": "mate",
+            "en": 1,
+            "soluciones": [
+              "Rc8#"
+            ]
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Los reyes frente a frente y la torre en la última fila."
+        },
+        {
+          "id": "x1-torre-rey-2",
+          "tema": "torre-rey",
+          "posicion": "ex1-torre-2",
+          "enunciado": "Da mate en 5 jugadas o menos.",
+          "objetivo": {
+            "tipo": "tecnica",
+            "tope": 5
+          },
+          "pistas": [
+            "",
+            ""
+          ],
+          "exito": "Esperar también es una jugada."
+        }
+      ]
+    }
+  ]
+}

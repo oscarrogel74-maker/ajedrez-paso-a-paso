@@ -9,10 +9,13 @@ export const CENTRO = ['d4', 'e4', 'd5', 'e5'];
 const coste = (t: PieceSymbol) => (t === 'k' ? 100 : VALOR[t]);
 const ganaDirecto = (m: Move) => (m.captured ? VALOR[m.captured] : 0) + (m.promotion ? VALOR[m.promotion] - 1 : 0);
 
+/** Jugadas que cumplen un filtro sobre su SAN. Pedir el detalle de todas cuesta diez veces más. */
+const jugadasCon = (fen: string, f: (san: string) => boolean): Move[] => abrir(fen).moves().filter(f).map((san) => abrir(fen).move(san));
+const capturas = (fen: string) => jugadasCon(fen, (san) => san.includes('x'));
+
 /** Lo que gana quien juega si captura en `casilla`, con las recapturas legales. Nunca es negativo: puede no capturar. */
 function recaptura(fen: string, casilla: string): number {
-  const c = abrir(fen);
-  const [m] = c.moves({ verbose: true }).filter((x) => x.to === casilla && x.captured).sort((a, b) => coste(a.piece) - coste(b.piece));
+  const [m] = jugadasCon(fen, (san) => san.includes(`x${casilla}`)).sort((a, b) => coste(a.piece) - coste(b.piece));
   return m ? Math.max(0, ganaDirecto(m) - recaptura(m.after, casilla)) : 0;
 }
 
@@ -29,8 +32,7 @@ export interface Peligro {
 /** La captura legal que más material gana para quien juega, si alguna gana. */
 export function mejorCaptura(fen: string): Peligro | null {
   let mejor: Peligro | null = null;
-  for (const m of abrir(fen).moves({ verbose: true })) {
-    if (!m.captured) continue;
+  for (const m of capturas(fen)) {
     const gana = balance(m);
     if (gana > 0 && (!mejor || gana > mejor.gana)) mejor = { jugada: m, gana };
   }
@@ -38,7 +40,7 @@ export function mejorCaptura(fen: string): Peligro | null {
 }
 
 export function mateEnUna(fen: string): Move | null {
-  return abrir(fen).moves({ verbose: true }).find((m) => m.san.endsWith('#')) ?? null;
+  return jugadasCon(fen, (san) => san.endsWith('#'))[0] ?? null;
 }
 
 export function contarMaterial(fen: string): Record<Color, number> {
@@ -121,4 +123,12 @@ export function causaDelError(m: Move): Causa | null {
     return { respuesta: r, texto: `Capturas ${conArticulo(m.captured)}, pero ${quien} de ${r.from} captura ${perdida} en ${r.to}. Pierdes más de lo que ganas.` };
   if (r.to === m.to) return { respuesta: r, texto: `La casilla ${r.to} está vigilada: ${quien} de ${r.from} captura ${perdida} y gana material.` };
   return { respuesta: r, texto: `Después de {m:${m.san}}, ${quien} de ${r.from} captura ${perdida} en ${r.to} y gana material.` };
+}
+
+export type MetodoSalvar = 'mover' | 'defender' | 'capturar';
+/** Cómo salva una jugada a la pieza atacada: capturando al atacante, apartándola o defendiéndola. */
+export function metodoSalvar(fenAntes: string, m: Move, pieza: string): MetodoSalvar | null {
+  if (abrir(fenAntes).attackers(pieza as Square, otroColor(m.color)).includes(m.to)) return 'capturar';
+  if (m.from === pieza) return 'mover';
+  return abrir(m.after).isAttacked(pieza as Square, m.color) ? 'defender' : null;
 }

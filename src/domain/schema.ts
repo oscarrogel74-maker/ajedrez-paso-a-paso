@@ -59,7 +59,9 @@ export const Objetivo = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('centro'), soluciones: Soluciones }),
   /** Sacar un caballo o un alfil de su casilla inicial, sin perderlo; `defiende` pide además cubrir una casilla. */
   z.strictObject({ tipo: z.literal('desarrollar'), defiende: Casilla.optional(), soluciones: Soluciones }),
-  /** El rival amenaza mate en una: impedirlo sin perder la pieza que se mueve. */
+  /** Una pieza propia está atacada: que nada se pierda en la jugada siguiente. `metodo` pide una forma concreta. */
+  z.strictObject({ tipo: z.literal('a-salvo'), pieza: Casilla, metodo: z.enum(['mover', 'defender', 'capturar']).optional(), soluciones: Soluciones }),
+  /** El rival amenaza mate en una: impedirlo sin mover el rey y sin perder material en la jugada siguiente. */
   z.strictObject({ tipo: z.literal('evitar-mate'), soluciones: Soluciones }),
   /** Varias jugadas seguidas: las pares son del alumno y las impares, del rival (se juegan solas). */
   z.strictObject({ tipo: z.literal('linea'), jugadas: z.array(Uci).min(1).max(7), mate: z.union([z.literal(1), z.literal(2)]).optional() }),

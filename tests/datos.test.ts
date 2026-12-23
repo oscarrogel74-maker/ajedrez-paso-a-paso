@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as d from '../src/data/db.ts';
 import { AJUSTES_INICIALES, type Perfil } from '../src/data/types.ts';
+import { crearTarjeta } from '../src/domain/repaso.ts';
 
 const perfil = (id: string, nombre: string): Perfil => ({
   id, nombre, avatar: { pieza: 'wN', color: 1 }, audience: 'adult', creado: Number(id), ajustes: AJUSTES_INICIALES,
@@ -55,8 +56,55 @@ describe('copia de seguridad', () => {
     expect((await d.leerSesion('1', 'leccion:b'))?.datos).toEqual({ indice: 2 });
     expect((await d.listarPerfiles()).map((p) => p.nombre)).toEqual(['Uno', 'Otro']);
   });
-  it.each([['no es JSON', '{'], ['otro archivo', '{"a":1}'], ['versión futura', '{"app":"ajedrez-paso-a-paso","version":2}']])(
+  it.each([['no es JSON', '{'], ['otro archivo', '{"a":1}'], ['versión futura', '{"app":"ajedrez-paso-a-paso","version":3,"fecha":1,"perfiles":[],"avances":[],"intentos":[],"sesiones":[]}']])(
     'rechaza %s', async (_n, t) => expect(await d.revisarRespaldo(t)).toBeNull());
+});
+
+describe('de la fase 1 a la fase 2', () => {
+  const avance = { perfilId: '7', clave: 'leccion:0-02-torre', veces: 1, mejor: 1, aprobado: true, fecha: 5 };
+  it('actualiza la base de datos sin perder el avance guardado', async () => {
+    vi.resetModules();
+    const { IDBFactory } = await import('fake-indexeddb');
+    vi.stubGlobal('indexedDB', new IDBFactory());
+    const { openDB } = await import('idb');
+    const v1 = await openDB('ajedrez-paso-a-paso', 1, {
+      upgrade(b) {
+        b.createObjectStore('perfiles', { keyPath: 'id' });
+        b.createObjectStore('avances', { keyPath: ['perfilId', 'clave'] }).createIndex('perfil', 'perfilId');
+        b.createObjectStore('intentos', { keyPath: 'id' }).createIndex('perfil', 'perfilId');
+        b.createObjectStore('sesiones', { keyPath: ['perfilId', 'clave'] }).createIndex('perfil', 'perfilId');
+        b.createObjectStore('meta');
+      },
+    });
+    await v1.put('perfiles', perfil('7', 'Siete'));
+    await v1.put('avances', avance);
+    await v1.put('sesiones', { perfilId: '7', clave: 'leccion:0-03-alfil', datos: { indice: 4 }, fecha: 6 });
+    v1.close();
+    const nueva = await import('../src/data/db.ts');
+    expect((await nueva.listarPerfiles()).map((p) => p.nombre)).toEqual(['Siete']);
+    expect(await nueva.listarAvances('7')).toEqual([avance]);
+    expect((await nueva.leerSesion('7', 'leccion:0-03-alfil'))?.datos).toEqual({ indice: 4 });
+    expect(await nueva.listarRepasos('7')).toEqual([]);
+    vi.unstubAllGlobals();
+  });
+  it('acepta una copia hecha en la fase 1', async () => {
+    const texto = JSON.stringify({ app: 'ajedrez-paso-a-paso', version: 1, fecha: 9, perfiles: [perfil('7', 'Siete')], avances: [avance], intentos: [], sesiones: [] });
+    const r = await d.revisarRespaldo(texto);
+    await d.importar(r!.respaldo);
+    expect(await d.listarAvances('7')).toEqual([avance]);
+  });
+  it('los repasos viajan en la copia y no pisan la memoria que ya existe', async () => {
+    await d.guardarPerfil(perfil('1', 'Uno'));
+    const t = crearTarjeta({ perfilId: '1', clave: 'ejercicio:a', grupo: 'leccion:a' }, { errores: 1, pistas: 0, revelado: false }, 1000);
+    await d.agregarRepasos([t]);
+    await d.agregarRepasos([{ ...t, veces: 99 }]);
+    expect(await d.listarRepasos('1')).toEqual([t]);
+    const r = await d.revisarRespaldo(JSON.stringify(await d.exportar()));
+    await d.borrarPerfil('1');
+    expect(await d.listarRepasos('1')).toEqual([]);
+    await d.importar(r!.respaldo);
+    expect(await d.listarRepasos('1')).toEqual([t]);
+  });
 });
 
 describe('cierre en mitad de una escritura', () => {

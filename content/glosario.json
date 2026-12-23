@@ -10,5 +10,16 @@
   {"id":"coronar","termino":"Coronar","definicion":"Convertir un peón que llega a la última fila en dama, torre, alfil o caballo.","leccion":"0-12-coronar"},
   {"id":"enroque","termino":"Enroque","definicion":"Jugada en la que el rey avanza dos casillas hacia una torre y la torre pasa a su otro lado.","leccion":"0-13-enroque"},
   {"id":"al-paso","termino":"Al paso","definicion":"Captura de un peón que acaba de avanzar dos casillas, como si hubiera avanzado una.","leccion":"0-14-al-paso"},
-  {"id":"notacion","termino":"Notación","definicion":"Forma de escribir las jugadas: letra de la pieza y casilla de llegada.","leccion":"0-15-notacion"}
+  {"id":"notacion","termino":"Notación","definicion":"Forma de escribir las jugadas: letra de la pieza y casilla de llegada.","leccion":"0-15-notacion"},
+  {"id":"material","termino":"Material","definicion":"Suma del valor de las piezas de un bando.","leccion":"1-01-valor"},
+  {"id":"colgada","termino":"Colgada","definicion":"Pieza atacada que ninguna compañera defiende.","leccion":"1-02-colgadas"},
+  {"id":"recapturar","termino":"Recaptura","definicion":"Captura, en la misma casilla, de la pieza que acaba de capturar la tuya.","leccion":"1-04-segura"},
+  {"id":"desarrollo","termino":"Desarrollo","definicion":"Sacar las piezas de su casilla inicial para que participen en la partida.","leccion":"1-06-desarrollo"},
+  {"id":"ataque-doble","termino":"Ataque doble","definicion":"Una jugada que amenaza dos piezas a la vez.","leccion":"2-01-doble-caballo"},
+  {"id":"clavada","termino":"Clavada","definicion":"Pieza que no debe apartarse, porque detrás de ella hay otra más valiosa.","leccion":"2-03-clavada"},
+  {"id":"enfilada","termino":"Enfilada","definicion":"Ataque a una pieza valiosa que, al apartarse, deja sin protección a la que está detrás.","leccion":"2-05-enfilada"},
+  {"id":"ataque-descubierto","termino":"Ataque descubierto","definicion":"Una pieza se aparta y destapa el ataque de la que estaba detrás.","leccion":"2-06-descubierto"},
+  {"id":"jaque-doble","termino":"Jaque doble","definicion":"Dos piezas dan jaque a la vez. El rey está obligado a moverse.","leccion":"2-07-jaque-doble"},
+  {"id":"desviacion","termino":"Desviación","definicion":"Obligar a una pieza a dejar la casilla o la pieza que defendía.","leccion":"2-09-desviacion"},
+  {"id":"pasillo","termino":"Mate del pasillo","definicion":"Mate en la última fila contra un rey encerrado por sus propios peones.","leccion":"2-10-pasillo"}
 ]

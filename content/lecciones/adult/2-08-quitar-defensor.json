@@ -1,0 +1,148 @@
+{
+  "id": "2-08-quitar-defensor",
+  "concepto": "quitar-defensor",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 8,
+  "titulo": "Quita al defensor",
+  "corto": "Defensor",
+  "pieza": "bQ",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un solo guardián",
+      "texto": "Si una pieza depende de un solo defensor, captúralo primero. Aunque ese cambio sea parejo, la pieza que cuidaba queda sola.",
+      "ejercicio": {
+        "id": "n2l08-p1",
+        "tema": "quitar-defensor",
+        "posicion": "li-1bfpo",
+        "enunciado": "Juegan las negras. Gana material quitando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f8d6",
+            "e5d6",
+            "c6d5"
+          ]
+        },
+        "pistas": [
+          "¿Quién defiende el alfil de d5?",
+          "La torre de d6 es quien lo defiende. Captúrala."
+        ],
+        "exito": "La torre de d6 defendía el alfil de d5. Sin defensor, la segunda captura gana material."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Dos pasos",
+      "texto": "El alfil acaba de capturar una torre en d6: era la que cuidaba el alfil de d5. Si el rival recaptura, ese alfil cae. Pregúntate siempre: ¿qué defiende a esa pieza?, ¿puedo capturarlo?",
+      "posicion": "tras-1bfpo",
+      "flechas": [
+        "c6d5"
+      ],
+      "marcas": [
+        "d6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l08-e1",
+        "tema": "quitar-defensor",
+        "posicion": "li-3h00i",
+        "enunciado": "Juegan las negras. Gana material quitando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e8e4",
+            "f3e4",
+            "d8d4"
+          ]
+        },
+        "pistas": [
+          "El alfil de d4 tiene defensa. ¿De quién depende?",
+          "La torre de e4 es quien lo defiende. Captúrala."
+        ],
+        "exito": "La torre de e4 defendía el alfil de d4. Sin defensor, la segunda captura gana material."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l08-e2",
+        "tema": "quitar-defensor",
+        "posicion": "li-2ddya",
+        "enunciado": "Juegan las blancas. Gana material quitando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a7d7",
+            "f6d7",
+            "c4d5"
+          ]
+        },
+        "pistas": [
+          "¿Quién defiende la torre de d5?",
+          "La torre de d7 es quien la defiende. Captúrala."
+        ],
+        "exito": "La torre de d7 defendía la torre de d5. Sin defensor, la segunda captura gana material."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l08-e3",
+        "tema": "quitar-defensor",
+        "posicion": "li-24eqh",
+        "enunciado": "Juegan las blancas. Gana material quitando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e3c5",
+            "b6c5",
+            "c2d3"
+          ]
+        },
+        "pistas": [
+          "La torre de d3 tiene defensa. ¿De quién depende?",
+          "El caballo de c5 es quien la defiende. Captúralo."
+        ],
+        "exito": "El caballo de c5 defendía la torre de d3. Sin defensor, la segunda captura gana material."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l08-e4",
+        "tema": "quitar-defensor",
+        "posicion": "li-1qqyx",
+        "enunciado": "Juegan las blancas. Gana material quitando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f5f7",
+            "c7f7",
+            "h4d8"
+          ]
+        },
+        "pistas": [
+          "¿Quién defiende la torre de d8?",
+          "El caballo de f7 es quien la defiende. Captúralo."
+        ],
+        "exito": "El caballo de f7 defendía la torre de d8. Sin defensor, la segunda captura gana material."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Primero el defensor, después la pieza."
+    }
+  ]
+}

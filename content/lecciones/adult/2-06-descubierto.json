@@ -1,0 +1,146 @@
+{
+  "id": "2-06-descubierto",
+  "concepto": "descubierto",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 6,
+  "titulo": "El ataque descubierto",
+  "corto": "Descubierto",
+  "pieza": "wB",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Abrir la línea",
+      "texto": "En un {t:ataque-descubierto|ataque descubierto}, una pieza se aparta y destapa a la que estaba detrás. Si la que se mueve también amenaza, hay dos problemas en una jugada.",
+      "ejercicio": {
+        "id": "n2l06-p1",
+        "tema": "descubierto",
+        "posicion": "li-3zp67",
+        "enunciado": "Juegan las blancas. Gana material con un ataque descubierto.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4e5",
+            "f6e7",
+            "g6b1"
+          ]
+        },
+        "pistas": [
+          "El alfil de g6 apunta a la torre de b1, pero una pieza tuya tapa la línea.",
+          "Mueve el peón de e4 con jaque."
+        ],
+        "exito": "El peón se aparta con jaque y destapa el alfil de g6. El rival no puede atender las dos cosas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Dos amenazas",
+      "texto": "El peón avanzó con jaque. Al salir de e4 abrió la diagonal del alfil, que ahora ataca la torre de b1. El rival atiende el jaque y pierde la torre.",
+      "posicion": "tras-3zp67",
+      "flechas": [
+        "e5f6",
+        "g6b1"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l06-e1",
+        "tema": "descubierto",
+        "posicion": "li-00r2a",
+        "enunciado": "Juegan las negras. Gana material con un ataque descubierto.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f8b4",
+            "d2d3",
+            "d8h8"
+          ]
+        },
+        "pistas": [
+          "La torre de d8 apunta a la torre de h8, pero una pieza tuya tapa la línea.",
+          "Mueve el alfil de f8 con jaque."
+        ],
+        "exito": "El alfil se aparta con jaque y destapa la torre de d8. El rival no puede atender las dos cosas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l06-e2",
+        "tema": "descubierto",
+        "posicion": "li-0c9bf",
+        "enunciado": "Juegan las negras. Gana material con un ataque descubierto.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c4e3",
+            "f2e3",
+            "c6c1"
+          ]
+        },
+        "pistas": [
+          "La torre de c6 apunta a la torre de c1, pero una pieza tuya tapa la línea.",
+          "Mueve el caballo de c4 con jaque."
+        ],
+        "exito": "El caballo se aparta con jaque y destapa la torre de c6. El rival no puede atender las dos cosas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l06-e3",
+        "tema": "descubierto",
+        "posicion": "li-2cdtz",
+        "enunciado": "Juegan las negras. Gana material con un ataque descubierto.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e6f4",
+            "g3f4",
+            "f7b3"
+          ]
+        },
+        "pistas": [
+          "La dama de f7 apunta a la dama de b3, pero una pieza tuya tapa la línea.",
+          "Mueve el caballo de e6 con jaque."
+        ],
+        "exito": "El caballo se aparta con jaque y destapa la dama de f7. El rival no puede atender las dos cosas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l06-e4",
+        "tema": "descubierto",
+        "posicion": "li-1qh33",
+        "enunciado": "Juegan las blancas. Gana material con un ataque descubierto.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d4e6",
+            "f7e6",
+            "d2d8"
+          ]
+        },
+        "pistas": [
+          "La torre de d2 apunta a la torre de d8, pero una pieza tuya tapa la línea.",
+          "Mueve el caballo de d4 con jaque."
+        ],
+        "exito": "El caballo se aparta con jaque y destapa la torre de d2. El rival no puede atender las dos cosas."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Si algo tuyo tapa una línea, muévelo con amenaza."
+    }
+  ]
+}

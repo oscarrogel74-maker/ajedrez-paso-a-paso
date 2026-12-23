@@ -2,7 +2,7 @@ import type { Chess, Move, PieceSymbol, Square } from 'chess.js';
 import { abrir, aUci, casillasDe, conTurno, deUci, INICIAL, inicioDe, intentar, minimoRecorrido, piezaDeRecorrido, reyDe, turnoDe, type Jugada } from './board.ts';
 import { bando, conArticulo, escapeDeMate, explicarEnroque, explicarIlegal, mayus, metodoSalida, nombrePieza, otroColor } from './explain.ts';
 import { defensa, jugadasParaMate, leerFinal, mejorFinal } from './finales.ts';
-import { amenazaMate, atacadasPor, balance, causaDelError, CENTRO, clavadas, colgadas, contarMaterial, mateEnUna, sinDesarrollar } from './material.ts';
+import { amenazaMate, atacadasPor, balance, causaDelError, CENTRO, clavadas, colgadas, contarMaterial, mateEnUna, metodoSalvar, sinDesarrollar } from './material.ts';
 import type { Ejercicio, Objetivo, Posicion } from './schema.ts';
 
 export interface Retro {
@@ -55,8 +55,10 @@ export function cumple(o: ObjetivoJugada, fenAntes: string, m: Move): boolean {
     case 'desarrollar':
       return sinDesarrollar(fenAntes, m.color).includes(m.from) && !enElBorde(m) && balance(m) >= 0 &&
         (o.defiende === undefined || abrir(m.after).attackers(o.defiende as Square, m.color).includes(m.to));
+    case 'a-salvo':
+      return causaDelError(m) === null && (o.metodo === undefined || metodoSalvar(fenAntes, m, o.pieza) === o.metodo);
     case 'evitar-mate':
-      return mateEnUna(m.after) === null && balance(m) >= 0;
+      return m.piece !== 'k' && causaDelError(m) === null;
   }
 }
 
@@ -67,6 +69,8 @@ export function necesitaCorona(fen: string, from: string, to: string): boolean {
 }
 
 const METODO = { mover: 'moviendo el rey', capturar: 'capturando la pieza que da jaque', bloquear: 'poniendo una pieza en medio' };
+
+const SALVAR = { mover: 'llevar la pieza a otra casilla', defender: 'defenderla con otra pieza', capturar: 'capturar a quien la ataca' };
 
 /** Por qué una jugada legal no cumple el objetivo, con la refutación que se dibuja en el tablero. */
 type Refutada = { texto: string; respuesta?: Move; flechas: string[] };
@@ -117,8 +121,10 @@ function refutar(ej: Ejercicio, o: ObjetivoJugada, m: Move, respuestas?: Record<
     case 'ganar-material':
       if (!m.captured) return nada('Esa jugada no captura nada. Busca una pieza que puedas llevarte sin perder más.');
       return porCausa(m, respuestas);
+    case 'a-salvo':
+      return causaDelError(m) ? porCausa(m, respuestas) : nada(`Así tampoco pierdes nada, pero aquí practicamos otra forma: ${SALVAR[o.metodo ?? 'mover']}.`);
     case 'evitar-mate':
-      return porCausa(m, respuestas);
+      return causaDelError(m) ? porCausa(m, respuestas) : nada(`Con el rey en ${m.to} evitas el mate, pero ya no podrás enrocar. Busca otra defensa.`);
     case 'centro': {
       if (m.piece === 'p' && CENTRO.includes(m.to)) return porCausa(m, respuestas);
       return nada(m.piece === 'p' ? `El peón queda en ${m.to}, fuera del centro.` : 'Esa jugada es legal, pero aquí buscamos ocupar el centro con un peón.');

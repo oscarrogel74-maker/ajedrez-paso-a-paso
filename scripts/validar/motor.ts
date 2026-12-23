@@ -22,7 +22,7 @@ export type Analizar = (fen: string) => Promise<Linea[]>;
 function consultar(fen: string): Promise<Linea[]> {
   return new Promise((resolve, reject) => {
     const p = spawn(process.execPath, [require.resolve('stockfish/bin/stockfish-19-lite-single.js')], { stdio: ['pipe', 'pipe', 'ignore'] });
-    const limite = setTimeout(() => { p.kill(); reject(new Error(`Stockfish no respondió para ${fen}`)); }, 90_000);
+    const limite = setTimeout(() => { p.kill(); reject(new Error(`Stockfish no respondió para ${fen}`)); }, 180_000);
     let resto = '';
     let vuelta = new Map<number, Linea>();
     let completa: Linea[] = [];
@@ -62,9 +62,10 @@ const aLineas = (t: string): Linea[] => t.split('|').map((x) => {
 });
 
 /** Guarda los análisis en un archivo versionado para que el build no repita trabajo. */
-export function crearMotor(cache: string): { analizar: Analizar; guardar: () => void; nuevos: () => number } {
+export function crearMotor(cache: string): { analizar: Analizar; guardar: (o?: { conservar?: boolean }) => void; nuevos: () => number } {
   const datos: Guardado = existsSync(cache) ? JSON.parse(readFileSync(cache, 'utf8')) : {};
   const usadas = new Set<string>();
+  const enCurso = new Map<string, Promise<Linea[]>>();
   let nuevos = 0;
   let libres = Math.max(1, availableParallelism() - 1);
   const espera: (() => void)[] = [];
@@ -86,14 +87,20 @@ export function crearMotor(cache: string): { analizar: Analizar; guardar: () => 
       usadas.add(clave);
       const previo = datos[clave];
       if (previo) return aLineas(previo.lineas);
-      const lineas = await turno(() => consultar(fen));
-      datos[clave] = { fen, lineas: aTexto(lineas) };
-      nuevos++;
-      return lineas;
+      let p = enCurso.get(clave);
+      if (!p) {
+        p = turno(() => consultar(fen)).then((lineas) => {
+          datos[clave] = { fen, lineas: aTexto(lineas) };
+          nuevos++;
+          return lineas;
+        });
+        enCurso.set(clave, p);
+      }
+      return p;
     },
-    /** Escribe solo lo que se usó en esta validación, en orden estable. */
-    guardar: () => {
-      const claves = Object.keys(datos).filter((k) => usadas.has(k)).sort();
+    /** Escribe solo lo que se usó (o todo, con `conservar`), en orden estable. */
+    guardar: ({ conservar = false } = {}) => {
+      const claves = Object.keys(datos).filter((k) => conservar || usadas.has(k)).sort();
       if (nuevos || claves.length !== Object.keys(datos).length)
         writeFileSync(cache, JSON.stringify(Object.fromEntries(claves.map((k) => [k, datos[k]])), null, 1) + '\n');
     },

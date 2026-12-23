@@ -1,0 +1,150 @@
+{
+  "id": "2-03-clavada",
+  "concepto": "clavada",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 3,
+  "titulo": "La clavada",
+  "corto": "Clavada",
+  "pieza": "bB",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Sin poder apartarse",
+      "texto": "Una pieza está {t:clavada} cuando detrás de ella, en la misma línea, hay otra más valiosa. Si detrás está el rey, las reglas le prohíben apartarse de la línea.",
+      "ejercicio": {
+        "id": "n2l03-p1",
+        "tema": "clavada",
+        "posicion": "li-0xlcm",
+        "enunciado": "Juegan las negras. Gana material con una clavada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a4d7",
+            "g4f4",
+            "d7f5"
+          ]
+        },
+        "pistas": [
+          "La torre de f5 está en la misma línea que su rey.",
+          "Lleva el alfil de a4 a esa línea."
+        ],
+        "exito": "La torre de f5 queda clavada: detrás está el rey. No puede escapar y la capturas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Quiénes clavan",
+      "texto": "El alfil negro apunta a la torre y, detrás, al rey. La torre no puede irse de la diagonal. Solo clavan las piezas que atacan de lejos: alfil, torre y dama.",
+      "posicion": "tras-0xlcm",
+      "flechas": [
+        "d7f5"
+      ],
+      "marcas": [
+        "g4"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l03-e1",
+        "tema": "clavada",
+        "posicion": "li-4fhdp",
+        "enunciado": "Toca la pieza blanca que está clavada contra su rey.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "e2"
+          ],
+          "regla": {
+            "tipo": "clavadas",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Busca una pieza negra que apunte al rey a través de otra pieza.",
+          "La torre de h2 mira toda la fila 2."
+        ],
+        "exito": "El caballo de e2 está entre la torre y el rey: no puede moverse."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l03-e2",
+        "tema": "clavada",
+        "posicion": "li-33tu7",
+        "enunciado": "Juegan las blancas. Gana material con una clavada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d2c3",
+            "h8g8",
+            "c3d4"
+          ]
+        },
+        "pistas": [
+          "La torre de d4 está en la misma línea que su rey.",
+          "Lleva la dama de d2 a esa línea."
+        ],
+        "exito": "La torre de d4 queda clavada: detrás está el rey. No puede escapar y la capturas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l03-e3",
+        "tema": "clavada",
+        "posicion": "li-3gkkm",
+        "enunciado": "Juegan las negras. Gana material con una clavada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a6b7",
+            "f3e2",
+            "b7c6"
+          ]
+        },
+        "pistas": [
+          "La torre de c6 está en la misma línea que su rey.",
+          "Lleva el alfil de a6 a esa línea."
+        ],
+        "exito": "La torre de c6 queda clavada: detrás está el rey. No puede escapar y la capturas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l03-e4",
+        "tema": "clavada",
+        "posicion": "li-4jhwu",
+        "enunciado": "Juegan las blancas. Gana material con una clavada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h3e6",
+            "g8g7",
+            "e6f7"
+          ]
+        },
+        "pistas": [
+          "La dama de f7 está en la misma línea que su rey.",
+          "Lleva el alfil de h3 a esa línea."
+        ],
+        "exito": "La dama de f7 queda clavada: detrás está el rey. No puede escapar y la capturas."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Pieza y rey en la misma línea: busca la clavada."
+    }
+  ]
+}

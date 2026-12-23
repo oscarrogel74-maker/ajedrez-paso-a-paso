@@ -2,9 +2,10 @@ import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { leerContenido } from '../scripts/validar/leer.ts';
 import { avanzarExamen, calificar, ejerciciosDe, iniciarExamen, sortear, type AccionExamen, type CtxExamen } from '../src/domain/exam.ts';
-import { solucionDe } from '../src/domain/judge.ts';
+import { siguienteJugada, solucionDe } from '../src/domain/judge.ts';
 import { avanzarLeccion, ejercicioDe, iniciarLeccion, retomarLeccion, type CtxLeccion } from '../src/domain/lesson.ts';
 import type { Contenido, Ejercicio } from '../src/domain/schema.ts';
+import type { PasoRun } from '../src/domain/step.ts';
 
 let c: Contenido;
 beforeAll(() => { c = leerContenido(join(import.meta.dirname, '..', 'content')).contenido; });
@@ -19,16 +20,23 @@ function resolver(ej: Ejercicio): Respuesta[] {
     return [...o.correctas.map((casilla) => ({ tipo: 'tocar', casilla }) as const), ...(o.correctas.length > 1 ? [{ tipo: 'comprobar' } as const] : [])];
   return solucionDe(ej, c.posiciones.get(ej.posicion)!).jugadas.map((jugada) => ({ tipo: 'mover', jugada }));
 }
+/** Resuelve la pantalla. En las líneas y los finales, cada jugada depende de lo que respondió el rival. */
+function completar<R extends { paso: PasoRun }>(ej: Ejercicio, run: R, avanzar: (r: R, a: Respuesta) => R): R {
+  if (ej.objetivo.tipo !== 'linea' && ej.objetivo.tipo !== 'tecnica') return resolver(ej).reduce(avanzar, run);
+  const pos = c.posiciones.get(ej.posicion)!;
+  for (let n = 0; n < 40 && run.paso.estado === 'activo'; n++) run = avanzar(run, { tipo: 'mover', jugada: siguienteJugada(ej, pos, run.paso)! });
+  return run;
+}
 
 describe('motor de lecciones', () => {
-  it('las 15 lecciones se completan resolviendo cada pantalla', () => {
-    expect(c.lecciones).toHaveLength(15);
+  it('las 37 lecciones se completan resolviendo cada pantalla', () => {
+    expect(c.lecciones).toHaveLength(37);
     for (const l of c.lecciones) {
       const x = ctx(l.id);
       let run = iniciarLeccion(x);
       for (const p of l.pasos) {
         const ej = ejercicioDe(p);
-        if (ej) for (const a of resolver(ej)) run = avanzarLeccion(x, run, a);
+        if (ej) run = completar(ej, run, (r, a) => avanzarLeccion(x, r, a));
         expect(run.paso.estado, `${l.id}/${p.id}`).toBe('resuelto');
         run = avanzarLeccion(x, run, { tipo: 'siguiente' });
       }
@@ -41,8 +49,9 @@ describe('motor de lecciones', () => {
       const x = ctx(l.id);
       let run = iniciarLeccion(x);
       for (let i = 0; i < l.pasos.length; i++) {
-        run = avanzarLeccion(x, run, { tipo: 'revelar' });
-        expect(run.paso.estado).toBe('resuelto');
+        // En una línea, cada "Ver solución" muestra solo la jugada que toca.
+        for (let n = 0; n < 40 && run.paso.estado !== 'resuelto'; n++) run = avanzarLeccion(x, run, { tipo: 'revelar' });
+        expect(run.paso.estado, l.id).toBe('resuelto');
         run = avanzarLeccion(x, run, { tipo: 'siguiente' });
       }
     }
@@ -80,7 +89,7 @@ describe('motor de lecciones', () => {
 });
 
 describe('examen', () => {
-  const cx = (): CtxExamen => ({ examen: c.examenes[0]!, version: 'v1', posiciones: c.posiciones });
+  const cx = (nivel = 0): CtxExamen => ({ examen: c.examenes.find((e) => e.nivel === nivel)!, version: 'v1', posiciones: c.posiciones });
   it('sortea 20 preguntas, reproducibles por semilla y con todos los temas', () => {
     const x = cx().examen;
     expect(sortear(x, 5)).toEqual(sortear(x, 5));
@@ -102,6 +111,23 @@ describe('examen', () => {
     }
     expect(run.terminado).toBe(true);
     expect(calificar(x.examen, run)).toMatchObject({ aciertos: bien, total: 20, minimo: 16, aprobado });
+  });
+  it.each([0, 1, 2])('todas las preguntas del examen %i se pueden responder bien', (nivel) => {
+    const x = cx(nivel);
+    const vistas = new Set<string>();
+    for (let semilla = 0; semilla < 12; semilla++) {
+      let run = iniciarExamen(x, semilla);
+      expect(run.orden).toHaveLength(20);
+      while (!run.terminado) {
+        const id = run.orden[run.indice]!;
+        vistas.add(id);
+        run = completar(ejerciciosDe(x.examen).get(id)!, run, (r, a) => avanzarExamen(x, r, a));
+        expect(run.respuestas[id], id).toBe(true);
+        run = avanzarExamen(x, run, { tipo: 'siguiente' });
+      }
+      expect(calificar(x.examen, run).aciertos).toBe(20);
+    }
+    expect(vistas.size).toBeGreaterThan(24);
   });
   it('un error cierra la pregunta; una jugada ilegal no', () => {
     const x = cx();

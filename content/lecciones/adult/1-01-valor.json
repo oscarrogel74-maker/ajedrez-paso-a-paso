@@ -1,0 +1,154 @@
+{
+  "id": "1-01-valor",
+  "concepto": "valor",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 1,
+  "titulo": "Cuánto vale cada pieza",
+  "corto": "Valor",
+  "pieza": "wQ",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Elige lo que más vale",
+      "texto": "Tu caballo ataca dos piezas. Para elegir, compara su valor: el peón vale 1; el caballo y el alfil, 3; la torre, 5; la dama, 9.",
+      "ejercicio": {
+        "id": "n1l01-p1",
+        "tema": "valor",
+        "posicion": "valor-doble",
+        "enunciado": "Captura la pieza más valiosa.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Nxd7"
+          ]
+        },
+        "pistas": [
+          "Compara: ¿cuánto vale el alfil y cuánto la torre?",
+          "Lleva el caballo de e5 a d7."
+        ],
+        "exito": "La torre vale 5 y el alfil, 3. Te llevas la más valiosa."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Una medida, no una ley",
+      "texto": "El {t:material} es la suma de tus piezas. Sirve para saber quién va mejor y si un cambio conviene. El rey no tiene número: si lo pierdes, pierdes la partida. Estos valores orientan; la posición también cuenta.",
+      "posicion": "valor-tabla"
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l01-e1",
+        "tema": "valor",
+        "posicion": "lp-08f9i",
+        "enunciado": "¿Quién tiene más material?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Están iguales"
+          ],
+          "correcta": 1,
+          "regla": {
+            "tipo": "material",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Suma cada bando por separado, sin contar los reyes.",
+          "Blancas: una dama y un peón. Ahora suma las negras."
+        ],
+        "exito": "Las blancas suman 10 y las negras, 13. La dama es fuerte, pero tres piezas juntas valen más."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l01-e2",
+        "tema": "valor",
+        "posicion": "valor-igual",
+        "enunciado": "¿Quién tiene más material?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Las blancas",
+            "Las negras",
+            "Están iguales"
+          ],
+          "correcta": 2,
+          "regla": {
+            "tipo": "material",
+            "valores": [
+              "w",
+              "b",
+              "igual"
+            ]
+          }
+        },
+        "pistas": [
+          "Una torre vale 5; un alfil, 3.",
+          "Las negras compensan con peones. Cuéntalos."
+        ],
+        "exito": "Siete y siete: los dos peones de más compensan la diferencia entre torre y alfil."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l01-e3",
+        "tema": "valor",
+        "posicion": "valor-alfil",
+        "enunciado": "Tu alfil puede capturar dos piezas. Elige la mejor.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "Bxf6"
+          ]
+        },
+        "pistas": [
+          "Mira las dos diagonales del alfil.",
+          "Un caballo en a5 y una torre en f6. ¿Cuál vale más?"
+        ],
+        "exito": "Una torre por nada: ganas 5."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l01-e4",
+        "tema": "valor",
+        "posicion": "valor-peon",
+        "enunciado": "Tu peón puede capturar dos piezas. Elige la mejor.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "exf5"
+          ]
+        },
+        "pistas": [
+          "El peón captura en diagonal, hacia los dos lados.",
+          "A un lado hay un alfil; al otro, la dama."
+        ],
+        "exito": "El peón, que vale 1, se lleva la dama, que vale 9."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Peón 1, caballo y alfil 3, torre 5, dama 9."
+    }
+  ]
+}

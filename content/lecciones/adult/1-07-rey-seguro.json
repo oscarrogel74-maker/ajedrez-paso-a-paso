@@ -1,0 +1,157 @@
+{
+  "id": "1-07-rey-seguro",
+  "concepto": "rey-seguro",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 7,
+  "titulo": "Cuida a tu rey",
+  "corto": "Rey seguro",
+  "pieza": "wK",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Enroca pronto",
+      "texto": "En el centro el rey corre peligro cuando se abren las líneas. El enroque lo pone detrás de sus peones y activa una torre.",
+      "ejercicio": {
+        "id": "n1l07-p1",
+        "tema": "rey-seguro",
+        "posicion": "italiana-piano",
+        "enunciado": "Pon a salvo a tu rey: haz el enroque corto.",
+        "objetivo": {
+          "tipo": "enroque",
+          "lado": "corto",
+          "soluciones": [
+            "O-O"
+          ]
+        },
+        "pistas": [
+          "Entre el rey y la torre de h1 no hay nada.",
+          "Lleva el rey de e1 a g1."
+        ],
+        "exito": "El rey queda protegido y la torre entra en juego."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El punto débil",
+      "texto": "Al empezar, a f7 y f2 solo los defiende el rey. Aquí la dama y el alfil apuntan juntos a f7: la dama amenaza capturar ese peón y dar mate, porque el alfil la protege.",
+      "posicion": "pastor-3",
+      "flechas": [
+        "h5f7",
+        "c4f7"
+      ],
+      "marcas": [
+        "f7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l07-e1",
+        "tema": "rey-seguro",
+        "posicion": "pastor-3",
+        "enunciado": "Juegan las negras. Evita el mate en f7.",
+        "objetivo": {
+          "tipo": "evitar-mate",
+          "soluciones": [
+            "Qe7",
+            "Qf6",
+            "Nh6",
+            "g6"
+          ]
+        },
+        "pistas": [
+          "Puedes tapar el camino de la dama o defender f7 otra vez.",
+          "El peón de g7 puede cortar la diagonal y atacar a la dama."
+        ],
+        "exito": "La amenaza desaparece."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l07-e2",
+        "tema": "rey-seguro",
+        "posicion": "pastor-4",
+        "enunciado": "La dama se movió a f3. ¿Las blancas amenazan mate otra vez?",
+        "objetivo": {
+          "tipo": "opcion",
+          "opciones": [
+            "Sí",
+            "No"
+          ],
+          "correcta": 0,
+          "regla": {
+            "tipo": "amenaza-mate",
+            "valores": [
+              true,
+              false
+            ]
+          }
+        },
+        "pistas": [
+          "Sigue la columna f desde la dama.",
+          "La dama y el alfil apuntan de nuevo a la misma casilla."
+        ],
+        "exito": "Sí: la dama vuelve a mirar f7 y el alfil la protege."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l07-e3",
+        "tema": "rey-seguro",
+        "posicion": "pastor-4",
+        "enunciado": "Ahora evita el mate, mejor desarrollando una pieza.",
+        "objetivo": {
+          "tipo": "evitar-mate",
+          "soluciones": [
+            "Qe7",
+            "Qf6",
+            "Nh6",
+            "Nf6",
+            "f6"
+          ]
+        },
+        "pistas": [
+          "Pon algo entre la dama y f7.",
+          "El caballo de g8 puede ir a f6."
+        ],
+        "exito": "Bien. Si además sacaste una pieza, ganaste tiempo: la dama blanca se movió dos veces."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l07-e4",
+        "tema": "rey-seguro",
+        "posicion": "italiana-o-o",
+        "enunciado": "Juegan las negras. Pon a salvo a tu rey.",
+        "objetivo": {
+          "tipo": "enroque",
+          "lado": "corto",
+          "soluciones": [
+            "O-O"
+          ]
+        },
+        "pistas": [
+          "Las blancas ya enrocaron.",
+          "Lleva el rey de e8 a g8."
+        ],
+        "exito": "Los dos reyes están seguros. Ahora puedes pensar en atacar."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Enroca pronto y vigila f7 y f2."
+    }
+  ]
+}

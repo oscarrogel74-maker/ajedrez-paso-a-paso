@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "vite",
     "validate:content": "node scripts/validate-content.ts",
+    "content:respuestas": "node scripts/respuestas.ts",
     "typecheck": "tsc -b",
     "test": "vitest run",
     "build": "npm run validate:content && tsc -b && vite build",

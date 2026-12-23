@@ -1,0 +1,151 @@
+{
+  "id": "2-11-mate-2",
+  "concepto": "mate-2",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 11,
+  "titulo": "Mate en dos",
+  "corto": "Mate en 2",
+  "pieza": "wK",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Pensar una jugada más",
+      "texto": "Ahora calcula: tu jugada, la respuesta del rival y el mate. Empieza por los jaques, porque dejan pocas respuestas.",
+      "ejercicio": {
+        "id": "n2l11-p1",
+        "tema": "mate-2",
+        "posicion": "li-2t0oh",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g7g8",
+            "f1f8",
+            "g8f8"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Empieza con un jaque que deje pocas respuestas.",
+          "La primera jugada es de la torre de g7."
+        ],
+        "exito": "Después de {m:Rg8+}, el rival solo puede retrasar el mate: {m:Rxf8#} termina la partida."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Calcular con orden",
+      "texto": "La torre dio jaque en la última fila. Al rival solo le queda poner su torre en medio, y ahí también la captura es mate. Para cada jaque pregúntate: ¿qué puede responder?, ¿y después?",
+      "posicion": "tras-2t0oh",
+      "flechas": [
+        "g8b8",
+        "f1f8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l11-e1",
+        "tema": "mate-2",
+        "posicion": "li-0he5m",
+        "enunciado": "Juegan las negras. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g5f3",
+            "h2h1",
+            "g8g1"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Revisa cada jaque y todas las respuestas del rival.",
+          "La primera jugada es del caballo de g5."
+        ],
+        "exito": "Después de {m:Nf3+}, el rival solo puede retrasar el mate: {m:Rg1#} termina la partida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l11-e2",
+        "tema": "mate-2",
+        "posicion": "li-4bqte",
+        "enunciado": "Juegan las negras. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f3f2",
+            "c2e4",
+            "b7e4"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "¿Qué jaque deja al rey en una casilla peor?",
+          "La primera jugada es del peón de f3."
+        ],
+        "exito": "Después de {m:f2+}, el rival solo puede retrasar el mate: {m:Bxe4#} termina la partida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l11-e3",
+        "tema": "mate-2",
+        "posicion": "li-1bpzg",
+        "enunciado": "Juegan las blancas. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f7f8",
+            "g8f8",
+            "c4f7"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Empieza con un jaque que deje pocas respuestas.",
+          "La primera jugada es de la torre de f7."
+        ],
+        "exito": "Después de {m:Rxf8+}, el rival solo puede retrasar el mate: {m:Qf7#} termina la partida."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l11-e4",
+        "tema": "mate-2",
+        "posicion": "li-3uehu",
+        "enunciado": "Juegan las negras. Da jaque mate en dos jugadas.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c4b3",
+            "e1d2",
+            "a3a2"
+          ],
+          "mate": 2
+        },
+        "pistas": [
+          "Aquí no hace falta empezar con jaque: quita salidas.",
+          "La primera jugada es del rey de c4."
+        ],
+        "exito": "Después de {m:Kb3}, el rival solo puede retrasar el mate: {m:a2#} termina la partida."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Mira primero los jaques y todas sus respuestas."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "1-08-mate-dama",
+  "concepto": "mate-dama",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 8,
+  "titulo": "Mate con la dama",
+  "corto": "Mate dama",
+  "pieza": "bQ",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "La dama necesita apoyo",
+      "texto": "Si la dama se acerca sola, el rey la captura. Si otra pieza la protege, el rey no puede tocarla.",
+      "ejercicio": {
+        "id": "n1l08-p1",
+        "tema": "mate-dama",
+        "posicion": "dama-apoyo",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qg7#"
+          ]
+        },
+        "pistas": [
+          "Busca una casilla pegada al rey negro que tu rey proteja.",
+          "Tu rey protege g7."
+        ],
+        "exito": "Tu rey protege la dama y ella vigila todas las salidas."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Cómo buscarlo",
+      "texto": "La dama ataca al rey y todas las casillas que lo rodean. El rey blanco la protege, así que no la pueden capturar. Pregúntate: ¿a qué casilla junto al rey rival llega mi dama con apoyo?",
+      "posicion": "dama-apoyo-mate",
+      "flechas": [
+        "f6g7"
+      ],
+      "marcas": [
+        "f7",
+        "f8",
+        "h7",
+        "h8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l08-e1",
+        "tema": "mate-dama",
+        "posicion": "li-1z1dz",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qh7#"
+          ]
+        },
+        "pistas": [
+          "Tu dama tiene apoyo en la columna h.",
+          "La torre de h1 protege h7."
+        ],
+        "exito": "La torre de h1 protege la dama: el rey no la puede capturar ni escapar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l08-e2",
+        "tema": "mate-dama",
+        "posicion": "li-1u0ym",
+        "enunciado": "Juegan las negras. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qf1#"
+          ]
+        },
+        "pistas": [
+          "Uno de tus alfiles puede proteger a la dama.",
+          "El alfil de h3 protege f1."
+        ],
+        "exito": "El alfil de h3 protege la dama en f1."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l08-e3",
+        "tema": "mate-dama",
+        "posicion": "li-0kcr3",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qg8#"
+          ]
+        },
+        "pistas": [
+          "La dama da jaque desde la última fila. ¿Quién la protege?",
+          "El alfil de c4 llega hasta g8."
+        ],
+        "exito": "El alfil de c4 protege la dama en g8."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l08-e4",
+        "tema": "mate-dama",
+        "posicion": "li-225rz",
+        "enunciado": "Juegan las negras. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qh1#"
+          ]
+        },
+        "pistas": [
+          "Aquí la dama da mate de lejos, sin apoyo.",
+          "El rey está en h3. Busca la columna h por detrás."
+        ],
+        "exito": "La dama ataca por detrás y el rey no tiene adónde ir."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "La dama da mate cerca del rey si otra pieza la protege."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "2-04-atacar-clavada",
+  "concepto": "atacar-clavada",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 4,
+  "titulo": "Aprovecha la clavada",
+  "corto": "Clavada 2",
+  "pieza": "wP",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un blanco fijo",
+      "texto": "Una pieza clavada no puede huir. Atácala otra vez, mejor con algo que valga menos, como un peón.",
+      "ejercicio": {
+        "id": "n2l04-p1",
+        "tema": "atacar-clavada",
+        "posicion": "clavada-peon",
+        "enunciado": "El alfil clava el caballo de c6. Atácalo otra vez.",
+        "objetivo": {
+          "tipo": "mejor-jugada",
+          "soluciones": [
+            "d5"
+          ]
+        },
+        "pistas": [
+          "Busca una jugada de peón.",
+          "El peón de d4 puede avanzar y atacar c6."
+        ],
+        "exito": "El caballo no puede irse sin dejar a su rey en jaque. Lo capturarás en la jugada siguiente."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tampoco defiende",
+      "texto": "El peón de f7 parece defender el caballo de g6. Pero si captura ahí, su rey queda en jaque del alfil. Una pieza clavada defiende mucho menos de lo que parece.",
+      "posicion": "clavada-f7",
+      "flechas": [
+        "c4f7",
+        "f4g6"
+      ],
+      "marcas": [
+        "g8"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l04-e1",
+        "tema": "atacar-clavada",
+        "posicion": "li-0gzne",
+        "enunciado": "Juegan las negras. Una de las piezas que defienden está clavada. Aprovéchalo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d4f3",
+            "h2g3",
+            "f3e1"
+          ]
+        },
+        "pistas": [
+          "El peón de g2 parece defender, pero está clavado.",
+          "Entonces el caballo de d4 puede capturar en f3."
+        ],
+        "exito": "El peón de g2 no podía recapturar: su rey habría quedado en jaque. Por eso la captura en f3 funciona."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l04-e2",
+        "tema": "atacar-clavada",
+        "posicion": "li-3tsib",
+        "enunciado": "Juegan las negras. Aprovecha una pieza clavada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e5e4",
+            "f1e2",
+            "e4f3"
+          ]
+        },
+        "pistas": [
+          "El alfil de f3 no puede apartarse: detrás está su rey.",
+          "Atácalo otra vez, con el peón de e5."
+        ],
+        "exito": "El alfil de f3 estaba clavado. Lo atacaste otra vez y no pudo huir."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l04-e3",
+        "tema": "atacar-clavada",
+        "posicion": "li-4eyh0",
+        "enunciado": "Juegan las blancas. Una de las piezas que defienden está clavada. Aprovéchalo.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "d4e6",
+            "g7g8",
+            "e6d8"
+          ]
+        },
+        "pistas": [
+          "El peón de f7 parece defender, pero está clavado.",
+          "Entonces el caballo de d4 puede capturar en e6."
+        ],
+        "exito": "El peón de f7 no podía recapturar: su rey habría quedado en jaque. Por eso la captura en e6 funciona."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l04-e4",
+        "tema": "atacar-clavada",
+        "posicion": "li-4wl51",
+        "enunciado": "Juegan las negras. Aprovecha una pieza clavada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h7g6",
+            "c7d6",
+            "g6h5"
+          ]
+        },
+        "pistas": [
+          "El caballo de h5 no puede apartarse: detrás está su rey.",
+          "Atácalo otra vez, con el rey de h7."
+        ],
+        "exito": "El caballo de h5 estaba clavado. Lo atacaste otra vez y no pudo huir."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "La pieza clavada no huye y casi no defiende."
+    }
+  ]
+}

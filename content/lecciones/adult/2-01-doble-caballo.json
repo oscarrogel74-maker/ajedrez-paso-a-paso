@@ -1,0 +1,146 @@
+{
+  "id": "2-01-doble-caballo",
+  "concepto": "doble-caballo",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 1,
+  "titulo": "Ataque doble del caballo",
+  "corto": "Caballo",
+  "pieza": "bN",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un salto, dos objetivos",
+      "texto": "Un {t:ataque-doble|ataque doble} amenaza dos piezas a la vez. El rival solo puede mover una; tú capturas la otra.",
+      "ejercicio": {
+        "id": "n2l01-p1",
+        "tema": "doble-caballo",
+        "posicion": "li-4eyii",
+        "enunciado": "Juegan las blancas. Gana material con un ataque doble.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b2d3",
+            "b4c3",
+            "d3e5"
+          ]
+        },
+        "pistas": [
+          "Empieza por los jaques: ¿cuál toca también otra pieza?",
+          "Mira el caballo de b2: ¿desde dónde ataca al rey y al alfil de e5?"
+        ],
+        "exito": "Desde d3, el caballo ataca al rey y al alfil a la vez. El rey se aparta y capturas el alfil."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Por qué el caballo",
+      "texto": "El caballo ataca al rey y al alfil. Nadie puede taparlo, porque salta. El rey debe salir del jaque y el alfil se queda sin ayuda. Un ataque doble con jaque es el más fuerte.",
+      "posicion": "tras-4eyii",
+      "flechas": [
+        "d3b4",
+        "d3e5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l01-e1",
+        "tema": "doble-caballo",
+        "posicion": "li-2ovqi",
+        "enunciado": "Juegan las blancas. Gana material con un ataque doble.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b5d6",
+            "f5e6",
+            "d6b7"
+          ]
+        },
+        "pistas": [
+          "¿Qué pieza rival no tiene defensa? Atácala con jaque.",
+          "Mira el caballo de b5: ¿desde dónde ataca al rey y al alfil de b7?"
+        ],
+        "exito": "Desde d6, el caballo ataca al rey y al alfil a la vez. Primero hay que salvar al rey y capturas el alfil."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l01-e2",
+        "tema": "doble-caballo",
+        "posicion": "li-1ar2g",
+        "enunciado": "Juegan las blancas. Gana material con un ataque doble.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e2d4",
+            "f3g4",
+            "d4f5"
+          ]
+        },
+        "pistas": [
+          "Un jaque puede tener un segundo objetivo.",
+          "Mira el caballo de e2: ¿desde dónde ataca al rey y a la dama de f5?"
+        ],
+        "exito": "Desde d4, el caballo ataca al rey y a la dama a la vez. El rey no puede hacer nada más que moverse y capturas la dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l01-e3",
+        "tema": "doble-caballo",
+        "posicion": "li-4zwd3",
+        "enunciado": "Juegan las negras. Gana material con un ataque doble.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4f2",
+            "h1g1",
+            "f2d1"
+          ]
+        },
+        "pistas": [
+          "Busca un jaque que ataque otra pieza al mismo tiempo.",
+          "Mira el caballo de e4: ¿desde dónde ataca al rey y a la torre de d1?"
+        ],
+        "exito": "Desde f2, el caballo ataca al rey y a la torre a la vez. El rival atiende el jaque y capturas la torre."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l01-e4",
+        "tema": "doble-caballo",
+        "posicion": "li-0myww",
+        "enunciado": "Juegan las blancas. Gana material con un ataque doble.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "a4b6",
+            "d7c7",
+            "b6c8"
+          ]
+        },
+        "pistas": [
+          "No hace falta dar jaque: busca una casilla que ataque dos piezas a la vez.",
+          "Mira el caballo de a4: ¿desde dónde ataca a las dos torres?"
+        ],
+        "exito": "Desde b6, el caballo ataca a las dos torres a la vez. El rival solo salva una y capturas la torre."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Busca saltos de caballo que ataquen dos piezas, mejor si uno es jaque."
+    }
+  ]
+}

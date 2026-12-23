@@ -1,0 +1,114 @@
+{
+  "id": "1-10-dama-rey",
+  "concepto": "dama-rey",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 10,
+  "titulo": "Ganar con dama y rey",
+  "corto": "Dama y rey",
+  "pieza": "wQ",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Un final que debes saber",
+      "texto": "Con dama y rey contra rey siempre puedes ganar, si conoces el método. Empieza por el final: el rey negro ya está en el borde.",
+      "ejercicio": {
+        "id": "n1l10-p1",
+        "tema": "dama-rey",
+        "posicion": "dama-final-2",
+        "enunciado": "Da mate en 4 jugadas o menos.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 4
+        },
+        "pistas": [
+          "Tu rey ya vigila la fila 7. Quítale espacio al rey con la dama.",
+          "Primero limita al rey; el mate llega en la jugada siguiente."
+        ],
+        "exito": "Dama y rey juntos: así termina siempre este final."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El método",
+      "texto": "Pon la dama a un salto de caballo del rey rival y síguelo: cada jugada le quita espacio. Cuando llegue al borde, deja quieta la dama y acerca tu rey. Cuidado con el ahogado: déjale siempre una casilla hasta dar mate.",
+      "posicion": "dama-metodo",
+      "marcas": [
+        "c4",
+        "d6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l10-e1",
+        "tema": "dama-rey",
+        "posicion": "dama-ahogado",
+        "enunciado": "Da mate en una jugada, sin ahogar al rey.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Qa6#",
+            "Qb7#",
+            "Qb8#",
+            "Qa4#",
+            "Qa5#"
+          ]
+        },
+        "pistas": [
+          "Si la dama va a b6, el rey no tiene jugadas ni jaque: ahogado.",
+          "Busca un jaque por la columna a o pegado al rey."
+        ],
+        "exito": "Jaque y sin salida. En b6 habrían sido tablas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l10-e2",
+        "tema": "dama-rey",
+        "posicion": "dama-final-4",
+        "enunciado": "Da mate en 8 jugadas o menos.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 8
+        },
+        "pistas": [
+          "Primero la dama: ciérrale la fila 7.",
+          "La dama en la fila 7 lo encierra. Luego sube tu rey."
+        ],
+        "exito": "Primero la dama encierra y luego llega el rey."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l10-e3",
+        "tema": "dama-rey",
+        "posicion": "dama-final-8",
+        "enunciado": "El rey está en el centro. Da mate en 20 jugadas o menos.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 20
+        },
+        "pistas": [
+          "Quédate a un salto de caballo del rey y síguelo.",
+          "No des jaques sin plan: quítale espacio."
+        ],
+        "exito": "Ya sabes ganar este final desde cualquier posición."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Encierra al rey con la dama y luego acerca tu rey."
+    }
+  ]
+}

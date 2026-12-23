@@ -1,0 +1,165 @@
+{
+  "id": "1-03-salvar",
+  "concepto": "salvar",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 3,
+  "titulo": "Cuando te atacan una pieza",
+  "corto": "Salvar",
+  "pieza": "wR",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Muévela",
+      "texto": "El alfil negro ataca tu torre. Lo más simple es llevarla a una casilla que el rival no vigile.",
+      "ejercicio": {
+        "id": "n1l03-p1",
+        "tema": "salvar",
+        "posicion": "salvar-torre",
+        "enunciado": "Pon a salvo la torre: muévela a una casilla segura.",
+        "objetivo": {
+          "tipo": "a-salvo",
+          "pieza": "d4",
+          "metodo": "mover",
+          "soluciones": [
+            "Rd5",
+            "Rd6",
+            "Rd7",
+            "Re4",
+            "Rf4",
+            "Rg4",
+            "Rd3",
+            "Rd2",
+            "Rd1",
+            "Rc4",
+            "Rb4",
+            "Ra4"
+          ]
+        },
+        "pistas": [
+          "Antes de soltar la torre, mira qué casillas vigilan las piezas negras.",
+          "El alfil solo vigila sus diagonales. Por la columna d hay varias casillas seguras."
+        ],
+        "exito": "La torre queda fuera del alcance de las piezas negras."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tres maneras",
+      "texto": "Puedes mover la pieza, defenderla o capturar a quien la ataca. Las flechas muestran las tres. Ojo: defender solo sirve si el atacante vale lo mismo o más. Contra un peón, una pieza defendida igual se pierde.",
+      "posicion": "salvar-tres",
+      "flechas": [
+        "e4c5",
+        "f2f3",
+        "b1b7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l03-e1",
+        "tema": "salvar",
+        "posicion": "salvar-defender",
+        "enunciado": "La torre negra ataca tu alfil. Esta vez, defiéndelo con otra pieza.",
+        "objetivo": {
+          "tipo": "a-salvo",
+          "pieza": "d4",
+          "metodo": "defender",
+          "soluciones": [
+            "c3",
+            "Ra4",
+            "Rd1"
+          ]
+        },
+        "pistas": [
+          "Si te capturan el alfil, debes poder capturar la torre.",
+          "El peón de c2 o la torre de a1 pueden protegerlo."
+        ],
+        "exito": "Si la torre captura tu alfil, tú capturas la torre. Al rival no le conviene."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l03-e2",
+        "tema": "salvar",
+        "posicion": "salvar-capturar",
+        "enunciado": "El alfil negro ataca tu dama. Resuélvelo capturando.",
+        "objetivo": {
+          "tipo": "a-salvo",
+          "pieza": "d2",
+          "metodo": "capturar",
+          "soluciones": [
+            "axb4",
+            "Qxb4"
+          ]
+        },
+        "pistas": [
+          "¿Quién puede llegar a b4?",
+          "El peón de a3 captura en diagonal."
+        ],
+        "exito": "Sin atacante no hay amenaza, y además ganas un alfil."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l03-e3",
+        "tema": "salvar",
+        "posicion": "salvar-caballo",
+        "enunciado": "Un peón ataca tu caballo, que ya está defendido. ¿Qué haces?",
+        "objetivo": {
+          "tipo": "a-salvo",
+          "pieza": "c3",
+          "soluciones": [
+            "Na4",
+            "Nb5",
+            "Nd5",
+            "Ne4",
+            "Ne2",
+            "Nd1",
+            "Nb1"
+          ]
+        },
+        "pistas": [
+          "Un peón vale 1 y tu caballo, 3. ¿Alcanza con la defensa?",
+          "Mueve el caballo a cualquier casilla segura."
+        ],
+        "exito": "Bien. Aunque estaba defendido, cambiar un caballo por un peón es perder."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l03-e4",
+        "tema": "salvar",
+        "posicion": "salvar-alfil",
+        "enunciado": "Un peón ataca tu alfil. Ponlo a salvo.",
+        "objetivo": {
+          "tipo": "a-salvo",
+          "pieza": "h4",
+          "soluciones": [
+            "Bg3"
+          ]
+        },
+        "pistas": [
+          "Si capturas el peón de g5, ¿quién te captura?",
+          "Queda una sola casilla segura, hacia atrás."
+        ],
+        "exito": "En g3 el alfil está seguro y defendido."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Pieza atacada: muévela, defiéndela o captura al atacante."
+    }
+  ]
+}

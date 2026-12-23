@@ -1,0 +1,148 @@
+{
+  "id": "2-05-enfilada",
+  "concepto": "enfilada",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 5,
+  "titulo": "La enfilada",
+  "corto": "Enfilada",
+  "pieza": "bR",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "La clavada al revés",
+      "texto": "En una {t:enfilada}, la pieza valiosa está delante. Le das jaque al rey, se aparta y capturas lo que había detrás.",
+      "ejercicio": {
+        "id": "n2l05-p1",
+        "tema": "enfilada",
+        "posicion": "li-4n2rm",
+        "enunciado": "Juegan las blancas. Gana material con una enfilada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "b5b6",
+            "d6d5",
+            "b6h6"
+          ]
+        },
+        "pistas": [
+          "El rey y la torre están en la misma línea.",
+          "Da jaque con la torre de b5 en esa línea."
+        ],
+        "exito": "El rey se aparta del jaque y deja sola a la torre de h6, que estaba detrás."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Rey delante, pieza detrás",
+      "texto": "La torre da jaque por la fila 6. El rey no puede quedarse, y detrás está la torre de h6 sin defensa. Busca al rey y a otra pieza en la misma fila, columna o diagonal.",
+      "posicion": "tras-4n2rm",
+      "flechas": [
+        "b6d6"
+      ],
+      "marcas": [
+        "h6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l05-e1",
+        "tema": "enfilada",
+        "posicion": "li-33ggh",
+        "enunciado": "Juegan las negras. Gana material con una enfilada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h6h3",
+            "f3g4",
+            "h3c3"
+          ]
+        },
+        "pistas": [
+          "El rey y la torre están en la misma línea.",
+          "Da jaque con la torre de h6 en esa línea."
+        ],
+        "exito": "El rey se aparta del jaque y deja sola a la torre de c3, que estaba detrás."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l05-e2",
+        "tema": "enfilada",
+        "posicion": "li-0yulu",
+        "enunciado": "Juegan las blancas. Gana material con una enfilada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g4g6",
+            "e6e7",
+            "g6b6"
+          ]
+        },
+        "pistas": [
+          "El rey y la dama están en la misma línea.",
+          "Da jaque con la dama de g4 en esa línea."
+        ],
+        "exito": "El rey se aparta del jaque y deja sola a la dama de b6, que estaba detrás."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l05-e3",
+        "tema": "enfilada",
+        "posicion": "li-1bx4y",
+        "enunciado": "Juegan las blancas. Gana material con una enfilada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g5f4",
+            "e5d5",
+            "f4b8"
+          ]
+        },
+        "pistas": [
+          "El rey y la torre están en la misma línea.",
+          "Da jaque con el alfil de g5 en esa línea."
+        ],
+        "exito": "El rey se aparta del jaque y deja sola a la torre de b8, que estaba detrás."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l05-e4",
+        "tema": "enfilada",
+        "posicion": "li-1dxyv",
+        "enunciado": "Juegan las negras. Gana material con una enfilada.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g7g1",
+            "e1d2",
+            "g1a1"
+          ]
+        },
+        "pistas": [
+          "El rey y la torre están en la misma línea.",
+          "Da jaque con la dama de g7 en esa línea."
+        ],
+        "exito": "El rey se aparta del jaque y deja sola a la torre de a1, que estaba detrás."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Rey delante y pieza detrás: jaque y captura."
+    }
+  ]
+}

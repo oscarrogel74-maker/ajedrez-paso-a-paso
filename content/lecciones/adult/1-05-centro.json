@@ -1,0 +1,146 @@
+{
+  "id": "1-05-centro",
+  "concepto": "centro",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 5,
+  "titulo": "El centro del tablero",
+  "corto": "Centro",
+  "pieza": "wP",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Cuatro casillas",
+      "texto": "Las casillas e4, d4, e5 y d5 forman el centro. La primera regla para empezar una partida: pon ahí un peón.",
+      "ejercicio": {
+        "id": "n1l05-p1",
+        "tema": "centro",
+        "posicion": "inicial",
+        "enunciado": "Ocupa el centro con un peón.",
+        "objetivo": {
+          "tipo": "centro",
+          "soluciones": [
+            "d4",
+            "e4"
+          ]
+        },
+        "pistas": [
+          "Desde su casilla inicial, un peón puede avanzar dos.",
+          "Mueve el peón de e2 o el de d2."
+        ],
+        "exito": "Ya ocupas el centro y abriste camino a un alfil."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Por qué importa",
+      "texto": "Desde el centro las piezas llegan más lejos. El caballo de e5 tiene ocho saltos; el de la esquina, solo dos. Tus peones en el centro, además, le quitan buenas casillas al rival.",
+      "posicion": "centro-caballos",
+      "marcas": [
+        "b3",
+        "c2",
+        "c4",
+        "c6",
+        "d3",
+        "d7",
+        "f3",
+        "f7",
+        "g4",
+        "g6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l05-e1",
+        "tema": "centro",
+        "posicion": "tras-e4",
+        "enunciado": "Juegan las negras. Ocupa el centro con un peón.",
+        "objetivo": {
+          "tipo": "centro",
+          "soluciones": [
+            "d5",
+            "e5"
+          ]
+        },
+        "pistas": [
+          "Las negras también quieren su parte del centro.",
+          "Prueba con el peón de e7 o el de d7."
+        ],
+        "exito": "Así las blancas no se quedan solas con el centro."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l05-e2",
+        "tema": "centro",
+        "posicion": "tras-d4",
+        "enunciado": "Juegan las negras. Ocupa el centro con un peón, sin perderlo.",
+        "objetivo": {
+          "tipo": "centro",
+          "soluciones": [
+            "d5"
+          ]
+        },
+        "pistas": [
+          "El peón de d4 vigila e5 y c5.",
+          "Avanza el peón de la dama."
+        ],
+        "exito": "En d5 el peón está defendido por la dama. En e5 lo habrías perdido."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l05-e3",
+        "tema": "centro",
+        "posicion": "philidor",
+        "enunciado": "Juegan las blancas. Pon un segundo peón en el centro.",
+        "objetivo": {
+          "tipo": "centro",
+          "soluciones": [
+            "d4"
+          ]
+        },
+        "pistas": [
+          "Tu peón de e4 ya ocupa una casilla. ¿Qué otro puede llegar?",
+          "El caballo de f3 defiende d4."
+        ],
+        "exito": "Si las negras capturan en d4, tu caballo recaptura."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l05-e4",
+        "tema": "centro",
+        "posicion": "india-e6",
+        "enunciado": "Juegan las negras. Ocupa el centro sin perder el peón.",
+        "objetivo": {
+          "tipo": "centro",
+          "soluciones": [
+            "d5"
+          ]
+        },
+        "pistas": [
+          "El peón de e6 ya defiende una casilla del centro.",
+          "Avanza el peón de d7 dos casillas."
+        ],
+        "exito": "El peón de d5 queda bien defendido por el de e6, el caballo y la dama."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Empieza la partida con un peón en el centro."
+    }
+  ]
+}

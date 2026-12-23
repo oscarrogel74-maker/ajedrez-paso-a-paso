@@ -1,0 +1,153 @@
+{
+  "id": "1-02-colgadas",
+  "concepto": "colgadas",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 2,
+  "titulo": "Piezas colgadas",
+  "corto": "Colgadas",
+  "pieza": "bN",
+  "minutos": 5,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Sin nadie que la cuide",
+      "texto": "Una pieza está {t:colgada} si la atacan y ninguna compañera la defiende. Capturarla es ganar material sin dar nada a cambio.",
+      "ejercicio": {
+        "id": "n1l02-p1",
+        "tema": "colgadas",
+        "posicion": "colgada-torre",
+        "enunciado": "Captura la pieza colgada.",
+        "objetivo": {
+          "tipo": "ganar-material",
+          "soluciones": [
+            "Rxd6"
+          ]
+        },
+        "pistas": [
+          "Hay dos piezas negras atacadas. ¿Cuál no tiene defensa?",
+          "Mira la columna d."
+        ],
+        "exito": "Nadie defendía el caballo: lo ganas completo."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Atacada no es colgada",
+      "texto": "El peón de c6 también está atacado, pero el peón de b7 lo defiende: si capturas ahí, te capturan. El caballo de d6 no tiene defensa. En cada turno busca piezas colgadas del rival y también las tuyas.",
+      "posicion": "colgada-torre",
+      "flechas": [
+        "f3c6",
+        "b7c6",
+        "d1d6"
+      ],
+      "marcas": [
+        "d6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l02-e1",
+        "tema": "colgadas",
+        "posicion": "lp-04not",
+        "enunciado": "Toca la pieza blanca que está colgada.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "f4"
+          ],
+          "regla": {
+            "tipo": "colgadas",
+            "bando": "w"
+          }
+        },
+        "pistas": [
+          "Busca primero qué piezas blancas atacan las negras.",
+          "La torre negra de f1 mira hacia arriba por su columna."
+        ],
+        "exito": "La torre de f1 ataca el alfil de f4 y ninguna pieza blanca lo defiende."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l02-e2",
+        "tema": "colgadas",
+        "posicion": "colgadas-dos",
+        "enunciado": "Toca las dos piezas negras colgadas.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "a6",
+            "c8"
+          ],
+          "regla": {
+            "tipo": "colgadas",
+            "bando": "b"
+          }
+        },
+        "pistas": [
+          "Tres piezas negras están atacadas. Una tiene defensa.",
+          "El peón de c7 defiende el alfil de d6. Busca las otras dos."
+        ],
+        "exito": "El caballo de a6 y la torre de c8 no tienen defensa."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l02-e3",
+        "tema": "colgadas",
+        "posicion": "li-22obc",
+        "enunciado": "La dama blanca te da jaque. ¿Está defendida?",
+        "objetivo": {
+          "tipo": "ganar-material",
+          "soluciones": [
+            "Kxb4"
+          ]
+        },
+        "pistas": [
+          "El rey también puede capturar, si la casilla no está vigilada.",
+          "Mira b4: ninguna otra pieza blanca llega ahí."
+        ],
+        "exito": "La dama estaba colgada y el rey la captura. Un jaque también puede ser un error."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l02-e4",
+        "tema": "colgadas",
+        "posicion": "lp-2uzqn",
+        "enunciado": "Juegan las blancas. Toca la pieza negra colgada.",
+        "objetivo": {
+          "tipo": "casillas",
+          "correctas": [
+            "h2"
+          ],
+          "regla": {
+            "tipo": "colgadas",
+            "bando": "b"
+          }
+        },
+        "pistas": [
+          "Mira qué piezas negras puede capturar tu rey.",
+          "El rey blanco está al lado del alfil de h2."
+        ],
+        "exito": "El rey ataca el alfil de h2 y nadie lo defiende."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "En cada turno, busca piezas sin defensa: las del rival y las tuyas."
+    }
+  ]
+}

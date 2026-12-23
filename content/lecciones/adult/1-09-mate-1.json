@@ -1,0 +1,147 @@
+{
+  "id": "1-09-mate-1",
+  "concepto": "mate-1",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 9,
+  "titulo": "Mate en una con cualquier pieza",
+  "corto": "Mate en 1",
+  "pieza": "bK",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dos torres en escalera",
+      "texto": "Una torre le cierra una fila al rey y la otra le da jaque en la siguiente.",
+      "ejercicio": {
+        "id": "n1l09-p1",
+        "tema": "mate-1",
+        "posicion": "escalera",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Rg8#"
+          ]
+        },
+        "pistas": [
+          "La torre de h7 ya vigila la fila 7.",
+          "Lleva la torre de g1 a la última fila."
+        ],
+        "exito": "Una torre da jaque y la otra cierra la salida."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "Tres preguntas",
+      "texto": "Antes de dar jaque, pregúntate: ¿puede huir el rey?, ¿puede alguien capturar a quien da jaque?, ¿puede alguien ponerse en medio? Si las tres respuestas son no, es mate.",
+      "posicion": "escalera-mate",
+      "flechas": [
+        "g8d8",
+        "h7d7"
+      ],
+      "marcas": [
+        "c7",
+        "d7",
+        "e7"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l09-e1",
+        "tema": "mate-1",
+        "posicion": "li-3lt8k",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Re8#"
+          ]
+        },
+        "pistas": [
+          "Tu rey ya le quita al rival las casillas de adelante.",
+          "La torre de e7 puede subir a la última fila."
+        ],
+        "exito": "La torre da jaque y tu rey cierra la fila 7."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l09-e2",
+        "tema": "mate-1",
+        "posicion": "li-1bjcc",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Nf7#"
+          ]
+        },
+        "pistas": [
+          "Uno de tus caballos puede dar jaque.",
+          "El caballo de e5 llega a f7."
+        ],
+        "exito": "Un caballo da jaque; el otro caballo y tu rey vigilan las salidas."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l09-e3",
+        "tema": "mate-1",
+        "posicion": "li-2pss8",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Bc3#"
+          ]
+        },
+        "pistas": [
+          "El rey negro está rodeado. Falta el jaque.",
+          "El alfil de a1 puede llegar a c3."
+        ],
+        "exito": "El alfil da jaque desde c3 y tu rey lo protege."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n1l09-e4",
+        "tema": "mate-1",
+        "posicion": "li-28rzl",
+        "enunciado": "Juegan las blancas. Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "h8=R#",
+            "h8=Q#"
+          ]
+        },
+        "pistas": [
+          "Un peón también puede dar mate, si se transforma.",
+          "El peón de h7 está a un paso de coronar."
+        ],
+        "exito": "Coronar puede dar mate en la misma jugada."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Jaque mate: sin huida, sin captura y sin defensa en medio."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "1-11-torre-rey",
+  "concepto": "torre-rey",
+  "audience": "adult",
+  "nivel": 1,
+  "orden": 11,
+  "titulo": "Ganar con torre y rey",
+  "corto": "Torre y rey",
+  "pieza": "wR",
+  "minutos": 8,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Los reyes frente a frente",
+      "texto": "La torre sola no basta: necesita al rey. Cuando los reyes quedan frente a frente, con una casilla en medio, la torre da mate en el borde.",
+      "ejercicio": {
+        "id": "n1l11-p1",
+        "tema": "torre-rey",
+        "posicion": "torre-final-1",
+        "enunciado": "Da jaque mate en una jugada.",
+        "objetivo": {
+          "tipo": "mate",
+          "en": 1,
+          "soluciones": [
+            "Ra8#"
+          ]
+        },
+        "pistas": [
+          "Tu rey ya vigila las tres casillas de adelante.",
+          "Lleva la torre a la última fila."
+        ],
+        "exito": "El rey quita las salidas y la torre da el jaque."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "La torre es una pared",
+      "texto": "La torre cierra una fila y el rey rival no puede cruzarla. Tu rey avanza hasta quedar frente a él. Entonces la torre da jaque y el rival retrocede una fila. Si te atacan la torre, llévala lejos por la misma fila.",
+      "posicion": "torre-metodo",
+      "marcas": [
+        "a5",
+        "b5",
+        "c5",
+        "d5",
+        "e5",
+        "f5",
+        "g5"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n1l11-e1",
+        "tema": "torre-rey",
+        "posicion": "torre-final-3",
+        "enunciado": "Da mate en 5 jugadas o menos.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 5
+        },
+        "pistas": [
+          "Los reyes no están frente a frente. Haz que el rival se ponga ahí.",
+          "Una jugada tranquila de torre por la fila 7 obliga al rey a moverse."
+        ],
+        "exito": "A veces la mejor jugada es esperar."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n1l11-e2",
+        "tema": "torre-rey",
+        "posicion": "torre-final-6",
+        "enunciado": "Da mate en 14 jugadas o menos.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 14
+        },
+        "pistas": [
+          "La torre ya cierra la fila 7. Déjala ahí y acerca tu rey.",
+          "Lleva tu rey a la fila 6, frente al rival."
+        ],
+        "exito": "Pared, rey y jaque: ese es el método."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n1l11-e3",
+        "tema": "torre-rey",
+        "posicion": "torre-final-11",
+        "enunciado": "El rey está en el centro. Da mate en 28 jugadas o menos.",
+        "objetivo": {
+          "tipo": "tecnica",
+          "tope": 28
+        },
+        "pistas": [
+          "Corta al rey con la torre y trae el tuyo.",
+          "Da jaque solo cuando los reyes estén frente a frente."
+        ],
+        "exito": "Con paciencia, el rey siempre termina en el borde."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "La torre es la pared; el rey empuja."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { examenes, huella, lecciones, NIVELES, posiciones } from '../../content/index.ts';
+import { examenes, huella, lecciones, NIVELES, nivelesListos, posiciones } from '../../content/index.ts';
 import { registrarAvance, registrarIntento } from '../../data/db.ts';
 import { avanzarExamen, calificar, ejerciciosDe, iniciarExamen, preguntaActual, type AccionExamen, type CtxExamen, type ExamenRun } from '../../domain/exam.ts';
 import type { Examen as TExamen } from '../../domain/schema.ts';
@@ -8,12 +8,12 @@ import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Cerrar } from '../components/Marco.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
+import { SiAbierto } from './Nivel.tsx';
 
 export function Examen({ nivel }: { nivel: number }) {
   const perfil = usePerfil();
   const examen = examenes.find((x) => x.nivel === nivel && x.audience === perfil.audience);
-  if (!examen) return <main className="contenido"><h1>Este examen todavía no existe</h1><a className="boton" href="#/">Volver al inicio</a></main>;
-  return <Reproductor examen={examen} />;
+  return <SiAbierto nivel={nivel}>{examen && <Reproductor key={nivel} examen={examen} />}</SiAbierto>;
 }
 
 function Reproductor({ examen }: { examen: TExamen }) {
@@ -43,12 +43,13 @@ function Reproductor({ examen }: { examen: TExamen }) {
   if (run.terminado) {
     const c = calificar(examen, run);
     const siguiente = NIVELES[examen.nivel + 1];
+    const listo = nivelesListos(examen.audience).includes(examen.nivel + 1);
     return (
       <main className="cierre">
         <p className="nota"><strong>{c.aciertos}</strong> de {c.total}</p>
         <h1>{c.aprobado ? `Aprobaste ${NIVELES[examen.nivel]!.nombre}` : `Te faltaron ${c.minimo - c.aciertos} para aprobar`}</h1>
         <p>{c.aprobado
-          ? `Desbloqueaste el nivel ${siguiente?.n}: ${siguiente?.nombre}. Sus lecciones todavía están en preparación.`
+          ? `Abriste el nivel ${siguiente?.n}: ${siguiente?.nombre}.${listo ? '' : ' Sus lecciones todavía están en preparación.'}`
           : `Se aprueba con ${c.minimo}. Repasa estos temas y vuelve cuando quieras: las preguntas cambian.`}</p>
         {c.repasar.length > 0 && (
           <>

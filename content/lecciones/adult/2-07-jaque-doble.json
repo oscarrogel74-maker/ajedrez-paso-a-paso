@@ -1,0 +1,146 @@
+{
+  "id": "2-07-jaque-doble",
+  "concepto": "jaque-doble",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 7,
+  "titulo": "El jaque doble",
+  "corto": "Jaque doble",
+  "pieza": "wN",
+  "minutos": 6,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Dos jaques en uno",
+      "texto": "En un {t:jaque-doble|jaque doble}, dos piezas atacan al rey a la vez. No se pueden capturar ni tapar las dos: el rey está obligado a moverse.",
+      "ejercicio": {
+        "id": "n2l07-p1",
+        "tema": "jaque-doble",
+        "posicion": "li-28fyd",
+        "enunciado": "Juegan las blancas. Da jaque con dos piezas a la vez.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g4f5",
+            "g6f5",
+            "e3f2"
+          ]
+        },
+        "pistas": [
+          "¿Qué pieza tapa la línea hacia el rey? Muévela con jaque.",
+          "Mira el peón de g4: ¿adónde puede ir con jaque?"
+        ],
+        "exito": "Dan jaque el peón de f5 y la torre de g3. El rey está obligado a moverse y capturas la torre."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El jaque más fuerte",
+      "texto": "El peón y la torre dan jaque juntos. Aunque el rival pudiera capturar una de las dos, la otra seguiría atacando. Por eso puedes dejar piezas atacadas: no tendrá tiempo de capturarlas.",
+      "posicion": "tras-28fyd",
+      "flechas": [
+        "f5g6",
+        "g3g6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l07-e1",
+        "tema": "jaque-doble",
+        "posicion": "li-19yio",
+        "enunciado": "Juegan las blancas. Da jaque con dos piezas a la vez.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g3e5",
+            "g7f8",
+            "e5d4"
+          ]
+        },
+        "pistas": [
+          "Busca una pieza tuya que esté entre el rey y otra pieza tuya.",
+          "Mira el alfil de g3: ¿adónde puede ir con jaque?"
+        ],
+        "exito": "Dan jaque el alfil de e5 y la torre de g1. El rey está obligado a moverse y capturas el alfil."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l07-e2",
+        "tema": "jaque-doble",
+        "posicion": "li-0h2ei",
+        "enunciado": "Juegan las blancas. Da jaque con dos piezas a la vez.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "g6f8",
+            "h7g8",
+            "f8e6"
+          ]
+        },
+        "pistas": [
+          "Una pieza da jaque y, al irse, destapa otro jaque.",
+          "Mira el caballo de g6: ¿adónde puede ir con jaque?"
+        ],
+        "exito": "Dan jaque el caballo de f8 y la dama de f5. El rey está obligado a moverse y capturas la dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l07-e3",
+        "tema": "jaque-doble",
+        "posicion": "li-2pr6h",
+        "enunciado": "Juegan las blancas. Da jaque con dos piezas a la vez.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "f4e6",
+            "f8e7",
+            "e6g7"
+          ]
+        },
+        "pistas": [
+          "¿Qué pieza tapa la línea hacia el rey? Muévela con jaque.",
+          "Mira el caballo de f4: ¿adónde puede ir con jaque?"
+        ],
+        "exito": "Dan jaque el caballo de e6 y la torre de f1. El rey está obligado a moverse y capturas la dama."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l07-e4",
+        "tema": "jaque-doble",
+        "posicion": "li-1hzfn",
+        "enunciado": "Juegan las negras. Da jaque con dos piezas a la vez.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e4f2",
+            "h1h2",
+            "f2h3"
+          ]
+        },
+        "pistas": [
+          "Busca una pieza tuya que esté entre el rey y otra pieza tuya.",
+          "Mira el caballo de e4: ¿adónde puede ir con jaque?"
+        ],
+        "exito": "Dan jaque la dama de d5 y el caballo de f2. El rey está obligado a moverse y capturas la dama."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Ante un jaque doble, el rey siempre tiene que moverse."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "2-09-desviacion",
+  "concepto": "desviacion",
+  "audience": "adult",
+  "nivel": 2,
+  "orden": 9,
+  "titulo": "La desviación",
+  "corto": "Desviar",
+  "pieza": "wR",
+  "minutos": 7,
+  "pasos": [
+    {
+      "tipo": "practica",
+      "id": "p1",
+      "titulo": "Sácalo de su puesto",
+      "texto": "En una {t:desviacion|desviación} no capturas al defensor: lo obligas a irse. Un jaque es la forma más segura, porque el rey tiene que responder.",
+      "ejercicio": {
+        "id": "n2l09-p1",
+        "tema": "desviacion",
+        "posicion": "li-1rr3w",
+        "enunciado": "Juegan las negras. Gana material alejando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "h2e2",
+            "e5f4",
+            "e7d6"
+          ]
+        },
+        "pistas": [
+          "Solo el rey de e5 cuida d6.",
+          "Oblígalo a irse con un jaque de torre."
+        ],
+        "exito": "El jaque obliga al rey a apartarse. La casilla d6 queda sin defensa y capturas la torre."
+      }
+    },
+    {
+      "tipo": "explicacion",
+      "id": "x1",
+      "titulo": "El rey también defiende",
+      "texto": "En los finales, el rey suele cuidar sus piezas. La torre da jaque en la columna e; el rey debe dejar e5 y ya no protege la torre de d6.",
+      "posicion": "tras-1rr3w",
+      "flechas": [
+        "e2e5",
+        "e7d6"
+      ],
+      "marcas": [
+        "d6"
+      ]
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e1",
+      "ejercicio": {
+        "id": "n2l09-e1",
+        "tema": "desviacion",
+        "posicion": "li-1jygq",
+        "enunciado": "Juegan las blancas. Gana material alejando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "c8c5",
+            "f5e6",
+            "e3f4"
+          ]
+        },
+        "pistas": [
+          "Solo el rey de f5 cuida f4.",
+          "Oblígalo a irse con un jaque de torre."
+        ],
+        "exito": "El jaque obliga al rey a apartarse. La casilla f4 queda sin defensa y capturas la torre."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e2",
+      "ejercicio": {
+        "id": "n2l09-e2",
+        "tema": "desviacion",
+        "posicion": "li-2gaaq",
+        "enunciado": "Juegan las blancas. Gana material alejando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e5e7",
+            "f7f8",
+            "g5f6"
+          ]
+        },
+        "pistas": [
+          "Solo el rey de f7 cuida f6.",
+          "Oblígalo a irse con un jaque de torre."
+        ],
+        "exito": "El jaque obliga al rey a apartarse. La casilla f6 queda sin defensa y capturas la torre."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e3",
+      "ejercicio": {
+        "id": "n2l09-e3",
+        "tema": "desviacion",
+        "posicion": "li-2acbj",
+        "enunciado": "Juegan las negras. Gana material alejando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e5e1",
+            "f2f1",
+            "e1d2"
+          ]
+        },
+        "pistas": [
+          "Solo la torre de f2 cuida d2.",
+          "Oblígala a irse con un jaque de dama."
+        ],
+        "exito": "La torre de f2 tuvo que dejar su puesto. La casilla d2 queda sin defensa y capturas la torre."
+      }
+    },
+    {
+      "tipo": "ejercicio",
+      "id": "e4",
+      "ejercicio": {
+        "id": "n2l09-e4",
+        "tema": "desviacion",
+        "posicion": "li-0y9hq",
+        "enunciado": "Juegan las blancas. Gana material alejando al defensor.",
+        "objetivo": {
+          "tipo": "linea",
+          "jugadas": [
+            "e7f7",
+            "f3e2",
+            "h2g3"
+          ]
+        },
+        "pistas": [
+          "Solo el rey de f3 cuida g3.",
+          "Oblígalo a irse con un jaque de torre."
+        ],
+        "exito": "El jaque obliga al rey a apartarse. La casilla g3 queda sin defensa y capturas la torre."
+      }
+    },
+    {
+      "tipo": "conclusion",
+      "id": "fin",
+      "texto": "Si no puedes capturar al defensor, oblígalo a irse."
+    }
+  ]
+}

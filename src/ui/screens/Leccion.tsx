@@ -5,11 +5,13 @@ import { avanzarLeccion, ejercicioDe, retomarLeccion, type AccionLeccion, type C
 import type { Leccion as TLeccion } from '../../domain/schema.ts';
 import { Tablero } from '../board/Tablero.tsx';
 import { Pieza } from '../board/Pieza.tsx';
+import { BotonesEjercicio } from '../components/Botones.tsx';
 import { Ejercitar } from '../components/Ejercitar.tsx';
 import { Bocina, Cerrar } from '../components/Marco.tsx';
 import { Texto } from '../components/Texto.tsx';
 import { useEstado, useMotor, usePerfil } from '../estado.tsx';
 import { ir } from '../ruta.ts';
+import { SiAbierto } from './Nivel.tsx';
 import { usePausaSugerida } from '../sesion.ts';
 import { callar, hayVoz, narrar } from '../voz.ts';
 
@@ -22,7 +24,7 @@ function proporcion(l: TLeccion, run: LeccionRun): number {
 export function Leccion({ id }: { id: string }) {
   const leccion = lecciones.find((l) => l.id === id);
   if (!leccion) return <main className="contenido"><h1>Esta lección no existe</h1><a className="boton" href="#/">Volver al inicio</a></main>;
-  return <Reproductor key={id} leccion={leccion} />;
+  return <SiAbierto nivel={leccion.nivel}><Reproductor key={id} leccion={leccion} /></SiAbierto>;
 }
 
 function Reproductor({ leccion }: { leccion: TLeccion }) {
@@ -135,17 +137,7 @@ function Reproductor({ leccion }: { leccion: TLeccion }) {
   const pie = (
     <>
       {aviso}
-      <div className="acciones">
-        {r.estado === 'resuelto' && continuar}
-        {r.estado === 'refutado' && <button type="button" className="boton" onClick={() => despachar({ tipo: 'reintentar' })}>Intentar de nuevo</button>}
-        {r.estado === 'activo' && ej!.objetivo.tipo === 'casillas' && ej!.objetivo.correctas.length > 1 && (
-          <button type="button" className="boton" disabled={r.marcadas.length === 0} onClick={() => despachar({ tipo: 'comprobar' })}>Comprobar</button>
-        )}
-        {r.estado === 'activo' && (r.pistas < 2
-          ? <button type="button" className="boton boton-suave" onClick={() => despachar({ tipo: 'pista' })}>{r.pistas === 0 ? 'Pista' : 'Otra pista'}</button>
-          : <button type="button" className="boton boton-suave" onClick={() => despachar({ tipo: 'revelar' })}>Ver solución</button>)}
-        {anterior}
-      </div>
+      <BotonesEjercicio ej={ej!} run={r} despachar={despachar} resuelto={continuar}>{anterior}</BotonesEjercicio>
     </>
   );
   return (
