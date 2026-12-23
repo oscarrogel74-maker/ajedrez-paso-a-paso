@@ -38,6 +38,7 @@ export const Posicion = z.strictObject({
 
 const Soluciones = z.array(San).min(1);
 const PiezaColor = z.string().regex(/^[wb][KQRBNP]$/);
+const Bando = z.enum(['w', 'b']);
 
 export const Objetivo = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('jugada'), soluciones: Soluciones }),
@@ -52,6 +53,18 @@ export const Objetivo = z.discriminatedUnion('tipo', [
   z.strictObject({ tipo: z.literal('enroque'), lado: z.enum(['corto', 'largo']), soluciones: Soluciones }),
   z.strictObject({ tipo: z.literal('al-paso'), soluciones: Soluciones }),
   z.strictObject({ tipo: z.literal('coronar'), pieza: z.enum(['q', 'r', 'b', 'n']).optional(), soluciones: Soluciones }),
+  /** Captura que gana material contando las recapturas en esa casilla. */
+  z.strictObject({ tipo: z.literal('ganar-material'), soluciones: Soluciones }),
+  /** Ocupar d4, e4, d5 o e5 con un peón, sin perderlo. */
+  z.strictObject({ tipo: z.literal('centro'), soluciones: Soluciones }),
+  /** Sacar un caballo o un alfil de su casilla inicial, sin perderlo; `defiende` pide además cubrir una casilla. */
+  z.strictObject({ tipo: z.literal('desarrollar'), defiende: Casilla.optional(), soluciones: Soluciones }),
+  /** El rival amenaza mate en una: impedirlo sin perder la pieza que se mueve. */
+  z.strictObject({ tipo: z.literal('evitar-mate'), soluciones: Soluciones }),
+  /** Varias jugadas seguidas: las pares son del alumno y las impares, del rival (se juegan solas). */
+  z.strictObject({ tipo: z.literal('linea'), jugadas: z.array(Uci).min(1).max(7), mate: z.union([z.literal(1), z.literal(2)]).optional() }),
+  /** Dar mate con dama o torre contra rey solo; el rival se defiende con la tabla exacta. */
+  z.strictObject({ tipo: z.literal('tecnica'), tope: z.number().int().min(1).max(40) }),
   z.strictObject({
     tipo: z.literal('recorrido'),
     /** Casilla de la pieza que se practica: solo ella puede moverse. */
@@ -67,6 +80,14 @@ export const Objetivo = z.discriminatedUnion('tipo', [
       z.strictObject({ tipo: z.literal('movimientos'), desde: Casilla }),
       z.strictObject({ tipo: z.literal('piezas'), pieza: PiezaColor }),
       z.strictObject({ tipo: z.literal('inicial'), pieza: PiezaColor }),
+      /** Atacadas y sin defensa. */
+      z.strictObject({ tipo: z.literal('colgadas'), bando: Bando }),
+      /** Piezas de un bando que atacan (o defienden) una casilla. */
+      z.strictObject({ tipo: z.literal('vigilan'), casilla: Casilla, bando: Bando }),
+      /** Piezas rivales que ataca una pieza. */
+      z.strictObject({ tipo: z.literal('atacadas-por'), desde: Casilla }),
+      z.strictObject({ tipo: z.literal('clavadas'), bando: Bando }),
+      z.strictObject({ tipo: z.literal('sin-desarrollar'), bando: Bando }),
     ]),
   }),
   z.strictObject({
@@ -82,6 +103,11 @@ export const Objetivo = z.discriminatedUnion('tipo', [
       z.strictObject({ tipo: z.literal('casilla-de'), pieza: PiezaColor, valores: z.array(z.string()) }),
       z.strictObject({ tipo: z.literal('notacion'), jugada: Uci, valores: z.array(z.string()) }),
       z.strictObject({ tipo: z.literal('turno'), valores: z.array(z.enum(['w', 'b'])) }),
+      z.strictObject({ tipo: z.literal('material'), valores: z.array(z.enum(['w', 'b', 'igual'])) }),
+      z.strictObject({ tipo: z.literal('desarrollo'), valores: z.array(z.enum(['w', 'b', 'igual'])) }),
+      /** Resultado de una captura contando las recapturas. */
+      z.strictObject({ tipo: z.literal('cambio'), jugada: Uci, valores: z.array(z.enum(['gana', 'pierde', 'igual'])) }),
+      z.strictObject({ tipo: z.literal('amenaza-mate'), valores: z.array(z.boolean()) }),
     ]),
   }),
 ]);
@@ -158,9 +184,27 @@ export const Termino = z.strictObject({
   leccion: Id,
 });
 
+/** Temas del entrenador de táctica. Cada problema tiene uno solo. */
+export const TemaTactica = z.enum([
+  'mate-1', 'colgada', 'doble', 'clavada', 'enfilada', 'descubierto', 'jaque-doble', 'quitar-defensor', 'desviacion', 'pasillo', 'mate-2',
+]);
+export const Problema = z.strictObject({
+  /** Identificador en la base de Lichess. */
+  id: z.string().regex(/^[A-Za-z0-9]{5}$/),
+  /** Posición ANTES de la jugada del rival. */
+  fen: z.string(),
+  /** Jugadas UCI separadas por espacios: la primera es del rival. */
+  jugadas: z.string(),
+  rating: z.number().int().min(600).max(1800),
+  tema: TemaTactica,
+});
+/** Mejor respuesta del rival a cada jugada equivocada, calculada con Stockfish: posición → SAN → UCI ("*" si aun así se gana). */
+export const Respuestas = z.record(Id, z.record(San, z.string().regex(/^[a-h][1-8][a-h][1-8][qrbn]?\*?$/)));
+
 export type Casilla = string;
 export type Audiencia = z.infer<typeof Audiencia>;
-export type Posicion = z.infer<typeof Posicion>;
+/** `respuestas` no se escribe en los archivos de posiciones: se agrega al cargar el contenido. */
+export type Posicion = z.infer<typeof Posicion> & { respuestas?: Record<string, string> };
 export type Objetivo = z.infer<typeof Objetivo>;
 export type Ejercicio = z.infer<typeof Ejercicio>;
 export type Paso = z.infer<typeof Paso>;
@@ -168,6 +212,9 @@ export type Leccion = z.infer<typeof Leccion>;
 export type Concepto = z.infer<typeof Concepto>;
 export type Examen = z.infer<typeof Examen>;
 export type Termino = z.infer<typeof Termino>;
+export type TemaTactica = z.infer<typeof TemaTactica>;
+export type Problema = z.infer<typeof Problema>;
+export type Respuestas = z.infer<typeof Respuestas>;
 
 export interface Contenido {
   posiciones: Map<string, Posicion>;
@@ -175,4 +222,6 @@ export interface Contenido {
   lecciones: Leccion[];
   examenes: Examen[];
   glosario: Termino[];
+  tactica: Problema[];
+  respuestas: Respuestas;
 }

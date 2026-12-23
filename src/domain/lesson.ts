@@ -1,5 +1,5 @@
 import type { Ejercicio, Leccion, Paso, Posicion } from './schema.ts';
-import { avanzarPaso, iniciarPaso, type AccionPaso, type PasoRun } from './step.ts';
+import { avanzarPaso, iniciarPaso, pistasUsadas, type AccionPaso, type PasoRun } from './step.ts';
 
 export interface Resultado {
   errores: number;
@@ -74,6 +74,6 @@ export function avanzarLeccion(ctx: CtxLeccion, run: LeccionRun, a: AccionLeccio
   // Cuenta la primera vez que se resuelve: repetir una pantalla no borra ni mejora el resultado.
   return {
     ...run, paso,
-    resultados: { ...run.resultados, [ej.id]: { errores: paso.errores, pistas: paso.pistas, revelado: paso.revelado } },
+    resultados: { ...run.resultados, [ej.id]: { errores: paso.errores, pistas: pistasUsadas(paso), revelado: paso.revelado } },
   };
 }

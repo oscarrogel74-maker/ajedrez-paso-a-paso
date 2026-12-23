@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
-import { Concepto, Examen, Leccion, Posicion, Termino, type Contenido } from '../../src/domain/schema.ts';
+import { Concepto, Examen, Leccion, Posicion, Problema, Respuestas, Termino, type Contenido } from '../../src/domain/schema.ts';
 
 /** Lee /content y lo valida contra el esquema. Un archivo mal formado se reporta con su nombre y su campo. */
 export function leerContenido(dir: string): { contenido: Contenido; errores: string[] } {
@@ -32,6 +32,8 @@ export function leerContenido(dir: string): { contenido: Contenido; errores: str
       lecciones: lista('lecciones', Leccion) as Leccion[],
       examenes: lista('examenes', Examen) as Examen[],
       glosario: leer('glosario.json', z.array(Termino)) ?? [],
+      tactica: leer('tactica.json', z.array(Problema)) ?? [],
+      respuestas: leer('respuestas.json', Respuestas) ?? {},
     },
   };
 }

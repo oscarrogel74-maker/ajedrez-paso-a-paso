@@ -40,7 +40,7 @@ export const Intento = z.object({
   perfilId: z.string(),
   ejercicioId: z.string(),
   tema: z.string(),
-  origen: z.enum(['leccion', 'examen', 'coordenadas']),
+  origen: z.enum(['leccion', 'examen', 'coordenadas', 'tactica', 'repaso']),
   errores: z.number().int(),
   pistas: z.number().int(),
   revelado: z.boolean(),
@@ -57,13 +57,27 @@ export const Sesion = z.object({
 });
 export type Sesion = z.infer<typeof Sesion>;
 
+export const Repaso = z.object({
+  perfilId: z.string(),
+  clave: z.string(),
+  grupo: z.string(),
+  vence: z.number(),
+  ultimo: z.number(),
+  estabilidad: z.number().positive(),
+  dificultad: z.number().positive(),
+  veces: z.number().int(),
+  fallos: z.number().int(),
+});
+
+/** La versión 1 (fase 1) no tenía repasos: se importa igual, con la lista vacía. */
 export const Respaldo = z.object({
   app: z.literal('ajedrez-paso-a-paso'),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   fecha: z.number(),
   perfiles: z.array(Perfil),
   avances: z.array(Avance),
   intentos: z.array(Intento),
   sesiones: z.array(Sesion),
+  repasos: z.array(Repaso).default([]),
 });
 export type Respaldo = z.infer<typeof Respaldo>;

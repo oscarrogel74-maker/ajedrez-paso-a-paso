@@ -1,4 +1,5 @@
-import { explicarOpcion } from './judge.ts';
+import { abrir, intentar } from './board.ts';
+import { explicarOpcion, seMueve, siguienteJugada, type Retro } from './judge.ts';
 import type { Ejercicio, Examen, Posicion } from './schema.ts';
 import { avanzarPaso, iniciarPaso, type AccionPaso, type PasoRun } from './step.ts';
 
@@ -78,11 +79,19 @@ export function avanzarExamen(ctx: CtxExamen, run: ExamenRun, a: AccionExamen): 
   if (paso === run.paso) return run;
   if (paso.errores > run.paso.errores) {
     // Hay un solo intento: la explicación ya puede decir cuál era la respuesta.
-    const retro = ej.objetivo.tipo === 'opcion' ? explicarOpcion(ej.objetivo.regla, run.paso.fen) : paso.retro;
+    const retro = ej.objetivo.tipo === 'opcion' ? explicarOpcion(ej.objetivo.regla, run.paso.fen) : conRespuesta(ej, pos, run.paso, paso.retro);
     return { ...run, paso: { ...paso, retro, estado: 'resuelto' }, respuestas: { ...run.respuestas, [ej.id]: false } };
   }
   if (paso.estado === 'resuelto') return { ...run, paso, respuestas: { ...run.respuestas, [ej.id]: true } };
   return { ...run, paso };
+}
+
+/** Agrega la jugada correcta a la explicación del error, para que fallar en el examen también enseñe. */
+function conRespuesta(ej: Ejercicio, pos: Posicion, antes: PasoRun, retro: Retro | null): Retro | null {
+  if (!retro || !seMueve(ej.objetivo) || ej.objetivo.tipo === 'recorrido') return retro;
+  const j = siguienteJugada(ej, pos, antes);
+  const san = j && intentar(abrir(antes.fen), j)?.san;
+  return san ? { ...retro, texto: `${retro.texto} La respuesta era {m:${san}}.` } : retro;
 }
 
 export interface ResultadoExamen {

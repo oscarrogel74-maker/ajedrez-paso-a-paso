@@ -1,6 +1,8 @@
 import type { Chess, Move, PieceSymbol, Square } from 'chess.js';
 import { abrir, aUci, casillasDe, conTurno, deUci, INICIAL, inicioDe, intentar, minimoRecorrido, piezaDeRecorrido, reyDe, turnoDe, type Jugada } from './board.ts';
-import { bando, conArticulo, escapeDeMate, explicarEnroque, explicarIlegal, metodoSalida, nombrePieza, otroColor } from './explain.ts';
+import { bando, conArticulo, escapeDeMate, explicarEnroque, explicarIlegal, mayus, metodoSalida, nombrePieza, otroColor } from './explain.ts';
+import { defensa, jugadasParaMate, leerFinal, mejorFinal } from './finales.ts';
+import { amenazaMate, atacadasPor, balance, causaDelError, CENTRO, clavadas, colgadas, contarMaterial, mateEnUna, sinDesarrollar } from './material.ts';
 import type { Ejercicio, Objetivo, Posicion } from './schema.ts';
 
 export interface Retro {
@@ -10,15 +12,23 @@ export interface Retro {
   casilla?: string;
   /** Posición justo después del error, antes de la respuesta del rival. */
   fenError?: string;
+  /** El ejercicio sigue: es un aviso de avance, no un error. */
+  sigue?: true;
 }
 
 export type Juicio =
   | { tipo: 'ilegal'; retro: Retro }
-  | { tipo: 'correcta'; fen: string; san: string; completo: boolean; visitadas: string[] }
+  | {
+      tipo: 'correcta'; fen: string; san: string; completo: boolean; visitadas: string[];
+      /** En una línea: posición antes de la respuesta del rival, la respuesta y qué decir para seguir. */
+      sigue?: { tras: string; respuesta: Jugada; retro: Retro };
+    }
   | { tipo: 'incorrecta'; fen: string; ultima: Jugada; retro: Retro };
 
 type ObjetivoJugada = Extract<Objetivo, { soluciones: string[] }>;
 export const esDeJugada = (o: Objetivo): o is ObjetivoJugada => 'soluciones' in o;
+/** Se responde moviendo piezas (y no tocando casillas ni eligiendo una opción). */
+export const seMueve = (o: Objetivo): boolean => o.tipo !== 'casillas' && o.tipo !== 'opcion';
 
 /** ¿Cumple esta jugada el objetivo? Se calcula con las reglas, no comparando con la lista escrita. */
 export function cumple(o: ObjetivoJugada, fenAntes: string, m: Move): boolean {
@@ -38,8 +48,19 @@ export function cumple(o: ObjetivoJugada, fenAntes: string, m: Move): boolean {
       return m.isEnPassant();
     case 'coronar':
       return m.promotion !== undefined && (o.pieza === undefined || m.promotion === o.pieza);
+    case 'ganar-material':
+      return m.captured !== undefined && balance(m) > 0;
+    case 'centro':
+      return m.piece === 'p' && CENTRO.includes(m.to) && balance(m) >= 0;
+    case 'desarrollar':
+      return sinDesarrollar(fenAntes, m.color).includes(m.from) && !enElBorde(m) && balance(m) >= 0 &&
+        (o.defiende === undefined || abrir(m.after).attackers(o.defiende as Square, m.color).includes(m.to));
+    case 'evitar-mate':
+      return mateEnUna(m.after) === null && balance(m) >= 0;
   }
 }
+
+const enElBorde = (m: Move) => m.piece === 'n' && (m.to[0] === 'a' || m.to[0] === 'h');
 
 export function necesitaCorona(fen: string, from: string, to: string): boolean {
   return abrir(fen).moves({ square: from as Square, verbose: true }).some((m) => m.to === to && m.promotion);
@@ -48,7 +69,20 @@ export function necesitaCorona(fen: string, from: string, to: string): boolean {
 const METODO = { mover: 'moviendo el rey', capturar: 'capturando la pieza que da jaque', bloquear: 'poniendo una pieza en medio' };
 
 /** Por qué una jugada legal no cumple el objetivo, con la refutación que se dibuja en el tablero. */
-function refutar(ej: Ejercicio, o: ObjetivoJugada, m: Move): { texto: string; respuesta?: Move; flechas: string[] } {
+type Refutada = { texto: string; respuesta?: Move; flechas: string[] };
+
+/** Causa comprobable; si no la hay, la mejor respuesta que calculó Stockfish; si tampoco, se dice sin inventar un motivo. */
+function porCausa(m: Move, respuestas?: Record<string, string>): Refutada {
+  const causa = causaDelError(m);
+  if (causa) return { ...causa, flechas: [aUci(causa.respuesta)] };
+  const guardada = respuestas?.[m.san];
+  const r = guardada ? abrir(m.after).moves({ verbose: true }).find((x) => aUci(x) === guardada.replace('*', '')) : undefined;
+  if (!r) return { texto: 'No hay un castigo inmediato, pero dejas pasar una jugada mejor.', flechas: [] };
+  if (guardada!.endsWith('*')) return { texto: `{m:${m.san}} no es mala, pero hay una jugada que consigue más.`, respuesta: r, flechas: [aUci(r)] };
+  return { texto: `Después de {m:${m.san}}, el rival responde {m:${r.san}} y la oportunidad pasa.`, respuesta: r, flechas: [aUci(r)] };
+}
+
+function refutar(ej: Ejercicio, o: ObjetivoJugada, m: Move, respuestas?: Record<string, string>): Refutada {
   const escrita = ej.refutaciones?.find((r) => r.jugada === m.san);
   const tras = abrir(m.after);
   if (escrita) {
@@ -79,8 +113,88 @@ function refutar(ej: Ejercicio, o: ObjetivoJugada, m: Move): { texto: string; re
     case 'jugada':
       return nada(`Moviste {m:${m.san}}. Lee otra vez la letra de la pieza y la casilla de llegada.`);
     case 'mejor-jugada':
-      return nada('Esa jugada es legal, pero hay una claramente mejor.');
+      return porCausa(m, respuestas);
+    case 'ganar-material':
+      if (!m.captured) return nada('Esa jugada no captura nada. Busca una pieza que puedas llevarte sin perder más.');
+      return porCausa(m, respuestas);
+    case 'evitar-mate':
+      return porCausa(m, respuestas);
+    case 'centro': {
+      if (m.piece === 'p' && CENTRO.includes(m.to)) return porCausa(m, respuestas);
+      return nada(m.piece === 'p' ? `El peón queda en ${m.to}, fuera del centro.` : 'Esa jugada es legal, pero aquí buscamos ocupar el centro con un peón.');
+    }
+    case 'desarrollar': {
+      if (balance(m) < 0) return porCausa(m, respuestas);
+      if (m.piece !== 'n' && m.piece !== 'b') return nada(`Moviste ${conArticulo(m.piece)}. Aquí buscamos sacar un caballo o un alfil.`);
+      if (enElBorde(m)) return nada(`Desde ${m.to}, en el borde, el caballo llega a pocas casillas. Más cerca del centro llega a más.`);
+      if (o.defiende && sinDesarrollar(m.before, m.color).includes(m.from)) return nada(`Sacaste una pieza, pero desde ${m.to} no defiende ${o.defiende}.`);
+      return nada('Esa pieza ya había salido. Saca una que siga en su casilla inicial.');
+    }
   }
+}
+
+/** En un mate en dos, la primera respuesta del rival tras la que ya no hay mate en la jugada siguiente. */
+export function escapeDeMateEnDos(fenTras: string): Move | null {
+  const orden = (m: Move) => (m.captured ? 0 : m.piece === 'k' ? 1 : 2);
+  return abrir(fenTras).moves({ verbose: true }).sort((a, b) => orden(a) - orden(b)).find((r) => !mateEnUna(r.after)) ?? null;
+}
+
+type Linea = Extract<Objetivo, { tipo: 'linea' }>;
+
+function juzgarLinea(o: Linea, pos: Posicion, run: { fen: string; jugadas: string[]; visitadas: string[] }, m: Move): Juicio {
+  const i = run.jugadas.length;
+  const ultima = i >= o.jugadas.length - 1;
+  // Cualquier jaque mate gana, aunque no sea el previsto.
+  if (m.san.endsWith('#') || (aUci(m) === o.jugadas[i] && ultima)) return { tipo: 'correcta', fen: m.after, san: m.san, completo: true, visitadas: run.visitadas };
+  if (aUci(m) === o.jugadas[i]) {
+    const c = abrir(m.after);
+    const r = intentar(c, deUci(o.jugadas[i + 1]!));
+    if (!r) throw new Error(`Respuesta ilegal en ${pos.id}`);
+    return {
+      tipo: 'correcta', fen: r.after, san: m.san, completo: false, visitadas: run.visitadas,
+      sigue: { tras: m.after, respuesta: deUci(aUci(r)), retro: { texto: `Bien. El rival responde {m:${r.san}}. Ahora sigue.`, flechas: [], sigue: true } },
+    };
+  }
+  const mal = (x: Refutada): Juicio => ({
+    tipo: 'incorrecta', fen: x.respuesta ? x.respuesta.after : m.after, ultima: x.respuesta ?? deUci(aUci(m)),
+    retro: { texto: x.texto, flechas: x.flechas, casilla: m.to, ...(x.respuesta ? { fenError: m.after } : {}) },
+  });
+  if (abrir(m.after).isStalemate()) return mal({ texto: 'Ahogado: el rival no está en jaque y no tiene ninguna jugada legal. La partida termina en tablas.', flechas: [] });
+  if (o.mate && ultima) {
+    if (!abrir(m.after).isCheck()) return mal({ texto: `Después de {m:${m.san}} el rey no está atacado. Sin jaque no hay mate.`, flechas: [] });
+    const e = escapeDeMate(m.after);
+    if (e) return mal({ texto: e.texto, respuesta: e.jugada, flechas: [aUci(e.jugada)] });
+  } else if (o.mate) {
+    const e = escapeDeMateEnDos(m.after);
+    if (e) return mal({ texto: `Después de {m:${m.san}}, el rival responde {m:${e.san}} y ya no hay mate en la jugada siguiente.`, respuesta: e, flechas: [aUci(e)] });
+  }
+  return mal(porCausa(m, i === 0 ? pos.respuestas : undefined));
+}
+
+function juzgarTecnica(tope: number, run: { fen: string; jugadas: string[]; visitadas: string[] }, m: Move): Juicio {
+  const hechas = Math.floor(run.jugadas.length / 2) + 1;
+  const tras = abrir(m.after);
+  const ok = { tipo: 'correcta' as const, san: m.san, visitadas: run.visitadas };
+  if (tras.isCheckmate()) return { ...ok, fen: m.after, completo: true };
+  const mal = (texto: string, respuesta?: Jugada): Juicio => {
+    const r = respuesta ? intentar(abrir(m.after), respuesta) : null;
+    return {
+      tipo: 'incorrecta', fen: r ? r.after : m.after, ultima: r ?? deUci(aUci(m)),
+      retro: { texto, flechas: r ? [aUci(r)] : [], casilla: m.to, ...(r ? { fenError: m.after } : {}) },
+    };
+  };
+  if (tras.isStalemate()) return mal('Ahogado: el rey no está en jaque y no tiene ninguna jugada legal. Son tablas.');
+  const d = defensa(m.after);
+  if (jugadasParaMate(m.after) === null) return mal(`El rey captura tu ${nombrePieza(leerFinal(run.fen)!.fuerte)} y ya no puedes dar mate.`, d ?? undefined);
+  if (hechas >= tope) return mal(`Van ${hechas} jugadas y todavía no es mate. Empieza de nuevo: se puede en ${jugadasParaMate(run.fen) ?? ''} desde donde estabas.`);
+  const r = intentar(abrir(m.after), d!)!;
+  const antes = jugadasParaMate(run.fen)!;
+  const faltan = jugadasParaMate(r.after)!;
+  const cuantas = faltan === 1 ? 'Ahora hay mate en una.' : `Faltan ${faltan} jugadas con el mejor juego.`;
+  return {
+    ...ok, fen: r.after, completo: false,
+    sigue: { tras: m.after, respuesta: deUci(aUci(r)), retro: { texto: faltan < antes ? `Bien. ${cuantas}` : `Esa jugada no acerca el mate. ${cuantas}`, flechas: [], sigue: true } },
+  };
 }
 
 export function juzgarJugada(
@@ -115,9 +229,11 @@ export function juzgarJugada(
     }
     return { tipo: 'correcta', fen, san: m.san, completo, visitadas };
   }
+  if (o.tipo === 'linea') return juzgarLinea(o, pos, run, m);
+  if (o.tipo === 'tecnica') return juzgarTecnica(o.tope, run, m);
   if (!esDeJugada(o)) throw new Error(`${ej.id} no se responde moviendo`);
   if (cumple(o, run.fen, m)) return { tipo: 'correcta', fen: m.after, san: m.san, completo: true, visitadas: run.visitadas };
-  const r = refutar(ej, o, m);
+  const r = refutar(ej, o, m, pos.respuestas);
   return {
     tipo: 'incorrecta',
     fen: r.respuesta ? r.respuesta.after : m.after,
@@ -142,6 +258,16 @@ export function casillasCorrectas(regla: ReglaCasillas, fen: string): string[] |
       return casillasDe(fen, regla.pieza);
     case 'inicial':
       return casillasDe(INICIAL, regla.pieza);
+    case 'colgadas':
+      return colgadas(fen, regla.bando);
+    case 'vigilan':
+      return abrir(fen).attackers(regla.casilla as Square, regla.bando).map(String).sort();
+    case 'atacadas-por':
+      return atacadasPor(fen, regla.desde);
+    case 'clavadas':
+      return clavadas(fen, regla.bando);
+    case 'sin-desarrollar':
+      return sinDesarrollar(fen, regla.bando);
   }
 }
 
@@ -189,8 +315,26 @@ export function valorOpcion(regla: ReglaOpcion, fen: string): string | boolean {
       return intentar(c, deUci(regla.jugada))?.san ?? '';
     case 'turno':
       return c.turn();
+    case 'material': {
+      const t = contarMaterial(fen);
+      return t.w === t.b ? 'igual' : t.w > t.b ? 'w' : 'b';
+    }
+    case 'desarrollo': {
+      const w = sinDesarrollar(fen, 'w').length;
+      const b = sinDesarrollar(fen, 'b').length;
+      return w === b ? 'igual' : w < b ? 'w' : 'b';
+    }
+    case 'cambio': {
+      const m = intentar(c, deUci(regla.jugada));
+      const n = m ? balance(m) : 0;
+      return n > 0 ? 'gana' : n < 0 ? 'pierde' : 'igual';
+    }
+    case 'amenaza-mate':
+      return amenazaMate(fen);
   }
 }
+
+const FALTAN = (n: number) => (n === 0 ? 'todas sus piezas menores fuera' : n === 1 ? '1 pieza sin salir' : `${n} piezas sin salir`);
 
 /** Explicación calculada cuando se elige mal una opción. */
 /** Por qué falla la respuesta elegida, sin decir cuál es la correcta. */
@@ -208,6 +352,12 @@ export function refutarOpcion(regla: ReglaOpcion, fen: string, elegido: string |
     if (real === 'ahogado') return { texto: `${quien} no tienen ninguna jugada legal.`, flechas };
     return { texto: 'Mira la flecha: una pieza ataca al rey.', flechas };
   }
+  if (regla.tipo === 'material') {
+    const t = contarMaterial(fen);
+    return { texto: `Cuenta otra vez: peón 1, caballo y alfil 3, torre 5, dama 9. Las blancas suman ${t.w}.`, flechas: [] };
+  }
+  if (regla.tipo === 'desarrollo')
+    return { texto: `Mira los caballos y alfiles en su casilla inicial: las blancas tienen ${FALTAN(sinDesarrollar(fen, 'w').length)}.`, flechas: [] };
   if (regla.tipo === 'casilla-de' && typeof elegido === 'string')
     return {
       texto: /^[a-h][1-8]$/.test(elegido) ? `La casilla ${elegido} está en la columna ${elegido[0]} y la fila ${elegido[1]}. Compárala con la pieza.` : 'El orden es otro: primero la letra de la columna, después el número de la fila.',
@@ -262,9 +412,34 @@ export function explicarOpcion(regla: ReglaOpcion, fen: string): Retro {
     }
     case 'turno':
       return solo('Las blancas siempre hacen la primera jugada.');
+    case 'material': {
+      const t = contarMaterial(fen);
+      return solo(`Las blancas suman ${t.w} y las negras, ${t.b}.`);
+    }
+    case 'desarrollo':
+      return solo(`Las blancas tienen ${FALTAN(sinDesarrollar(fen, 'w').length)}; las negras, ${FALTAN(sinDesarrollar(fen, 'b').length)}.`);
+    case 'cambio': {
+      const m = intentar(c, deUci(regla.jugada))!;
+      const flecha = [regla.jugada.slice(0, 4)];
+      const r = abrir(m.after).moves({ verbose: true }).filter((x) => x.to === m.to).sort((a, b) => VALOR_ORDEN.indexOf(a.piece) - VALOR_ORDEN.indexOf(b.piece))[0];
+      const n = balance(m);
+      if (!r) return { texto: `Nadie defiende ${m.to}: capturas ${conArticulo(m.captured!)} sin perder nada.`, flechas: flecha };
+      const fin = n > 0 ? 'ganas material' : n < 0 ? 'pierdes material' : 'quedan iguales';
+      return { texto: `Capturas ${conArticulo(m.captured!)} y ${conArticulo(r.piece)} de ${r.from} recaptura ${conArticulo(m.piece)}: ${fin}.`, flechas: [...flecha, aUci(r).slice(0, 4)] };
+    }
+    case 'amenaza-mate': {
+      if (!valorOpcion(regla, fen)) return solo('No: si el rival jugara dos veces seguidas, tampoco habría jaque mate.');
+      const p = fen.split(' ');
+      p[1] = p[1] === 'w' ? 'b' : 'w';
+      p[3] = '-';
+      const x = mateEnUna(p.join(' '))!;
+      return { texto: `Sí: si no haces nada, sigue {m:${x.san}}.`, flechas: [aUci(x)] };
+    }
   }
   return solo('');
 }
+
+const VALOR_ORDEN: PieceSymbol[] = ['p', 'n', 'b', 'r', 'q', 'k'];
 
 /** Qué decir cuando se marca una casilla que no corresponde. */
 export function explicarCasilla(regla: ReglaCasillas, fen: string, casilla: string, correctas: string[]): string {
@@ -273,7 +448,35 @@ export function explicarCasilla(regla: ReglaCasillas, fen: string, casilla: stri
     const [buena = ''] = correctas;
     return `Esa casilla es ${casilla}. Busca la columna ${buena[0]} y sube hasta la fila ${buena[1]}.`;
   }
-  return `${casilla} no es una de las casillas que buscas.`;
+  const p = abrir(fen).get(casilla as Square);
+  if (regla.tipo === 'piezas' || regla.tipo === 'inicial') return `${casilla} no es una de las casillas que buscas.`;
+  if (!p) return `En ${casilla} no hay ninguna pieza.`;
+  const quien = `${mayus(conArticulo(p.type))} de ${casilla}`;
+  switch (regla.tipo) {
+    case 'colgadas': {
+      if (p.color !== regla.bando) return `${quien} es de las ${bando(p.color)}. Busca entre las ${bando(regla.bando)}.`;
+      const c = abrir(fen);
+      const [d] = c.attackers(casilla as Square, p.color);
+      if (!c.isAttacked(casilla as Square, otroColor(p.color))) return `Ninguna pieza ataca ${conArticulo(p.type)} de ${casilla}.`;
+      return d ? `${quien} tiene defensa: ${conArticulo(c.get(d)!.type)} de ${d}.` : `${quien} no cuenta aquí.`;
+    }
+    case 'vigilan':
+      return p.color !== regla.bando ? `${quien} es de las ${bando(p.color)}. Busca entre las ${bando(regla.bando)}.` : `${quien} no llega a ${regla.casilla}.`;
+    case 'atacadas-por':
+      return `Desde ${regla.desde} no se ataca ${conArticulo(p.type)} de ${casilla}.`;
+    case 'clavadas':
+      return p.color !== regla.bando ? `${quien} es de las ${bando(p.color)}. Busca entre las ${bando(regla.bando)}.` : `Si ${conArticulo(p.type)} de ${casilla} se aparta, su rey no queda en jaque.`;
+    case 'sin-desarrollar':
+      return p.type === 'n' || p.type === 'b' ? `${quien} no está en su casilla inicial o es del otro bando.` : `${quien} no es caballo ni alfil.`;
+  }
+}
+
+/** Siguiente jugada correcta desde el estado actual, para pistas y para mostrar la solución. */
+export function siguienteJugada(ej: Ejercicio, pos: Posicion, run: { fen: string; jugadas: string[] }): Jugada | null {
+  const o = ej.objetivo;
+  if (o.tipo === 'linea') return deUci(o.jugadas[run.jugadas.length] ?? o.jugadas[0]!);
+  if (o.tipo === 'tecnica') return mejorFinal(run.fen);
+  return solucionDe(ej, pos).jugadas[0] ?? null;
 }
 
 /** Jugadas de la solución, para "Ver solución" y para resaltar la pieza en la segunda pista. */
