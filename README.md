@@ -47,6 +47,10 @@ Cada lección pertenece a un `concepto` y a una `audience` (`adult` o `child`). 
 
 Las posiciones de tipo `sandbox` pueden no tener reyes y solo sirven para practicar movimientos. Todas las demás deben ser legales.
 
+## Publicación
+
+Cada cambio en `main` se valida, se prueba y se publica en GitHub Pages (`.github/workflows/publicar.yml`). El trabajo en curso va en otra rama hasta que se revise. En el repositorio, Settings → Pages → Source debe estar en «GitHub Actions».
+
 ## Licencias
 
 - Código: GPL-3.0-or-later (ver `LICENSE`), compatible con Stockfish.
